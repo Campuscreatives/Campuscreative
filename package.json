@@ -1,0 +1,34 @@
+{
+  "name": "campuscreatives",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CampusCreatives — digital services & website development studio.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run sitemap && vite build",
+    "preview": "vite preview",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "logos": "node scripts/logo-assets.mjs inspect",
+    "logos:prepare": "node scripts/logo-assets.mjs prepare"
+  },
+  "dependencies": {
+    "lucide-react": ">=0.469.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.0.7"
+  }
+}

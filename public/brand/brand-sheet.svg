@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+  <title>CampusCreatives — Brand Identity System</title>
+  <desc>
+    CampusCreatives brand presentation: the CC monogram, primary and reversed
+    lockups, the stacked lockup, monochrome version, Instagram profile icon,
+    favicon, colour palette and type system.
+  </desc>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap');
+      .display { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+      .body { font-family: 'Inter', sans-serif; }
+      .label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; fill: #62748a; }
+      .meta { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; fill: #62748a; }
+    </style>
+
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#102c50"/>
+      <stop offset="0.55" stop-color="#245b91"/>
+      <stop offset="1" stop-color="#65a9dd"/>
+    </linearGradient>
+    <linearGradient id="ruleDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#93c4e8"/>
+      <stop offset="0.6" stop-color="#65a9dd"/>
+      <stop offset="1" stop-color="#65a9dd" stop-opacity="0"/>
+    </linearGradient>
+
+    <g id="mark">
+      <path d="M 50.85 21.15 A 21 21 0 1 0 50.85 50.85 A 15.77 15.77 0 1 1 52.96 74.92"
+            fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="tile">
+      <rect width="100" height="100" rx="22" fill="#102c50"/>
+      <g transform="translate(10.1 10.1) scale(0.86)" color="#ffffff">
+        <path d="M 50.85 21.15 A 21 21 0 1 0 50.85 50.85 A 15.77 15.77 0 1 1 52.96 74.92"
+              fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- ===== Canvas ===== -->
+  <rect width="1600" height="1100" fill="#f5f8fc"/>
+
+  <!-- ===== Header ===== -->
+  <g>
+    <text x="80" y="72" class="label" fill="#245b91">CAMPUSCREATIVES — VISUAL IDENTITY</text>
+    <text x="80" y="122" class="display" font-size="46" fill="#102c50">Brand Identity System</text>
+    <text x="80" y="152" class="meta">The Linked Crescents · CC monogram · Version 1.0 · Coimbatore, India</text>
+    <rect x="1420" y="96" width="100" height="4" rx="2" fill="url(#rule)"/>
+  </g>
+
+  <!-- ===== P1 · Primary lockup on light ===== -->
+  <g>
+    <rect x="80" y="190" width="720" height="300" rx="20" fill="#ffffff"/>
+    <text x="108" y="228" class="label">01 · PRIMARY LOCKUP</text>
+
+    <g transform="translate(128 268) scale(0.92)" color="#102c50"><use href="#mark"/></g>
+    <text x="252" y="330" class="display" font-size="46" fill="#102c50">Campus<tspan fill="#245b91">Creatives</tspan></text>
+    <rect x="252" y="352" width="104" height="3" rx="1.5" fill="url(#rule)"/>
+
+    <text x="108" y="452" class="meta">Wordmark — Bricolage Grotesque ExtraBold · tracking −0.03em</text>
+  </g>
+
+  <!-- ===== P2 · Reversed on dark ===== -->
+  <g>
+    <rect x="820" y="190" width="340" height="300" rx="20" fill="#102c50"/>
+    <text x="848" y="228" class="label" fill="#93c4e8">02 · REVERSED</text>
+
+    <g transform="translate(880 262) scale(0.62)" color="#ffffff"><use href="#mark"/></g>
+    <text x="848" y="360" class="display" font-size="30" fill="#ffffff">Campus<tspan fill="#93c4e8">Creatives</tspan></text>
+    <rect x="848" y="378" width="70" height="3" rx="1.5" fill="url(#ruleDark)"/>
+    <text x="848" y="424" class="meta" fill="#93c4e8" opacity="0.75">Navy #102C50 ground</text>
+  </g>
+
+  <!-- ===== P3 · Icons ===== -->
+  <g>
+    <rect x="1180" y="190" width="340" height="300" rx="20" fill="#ffffff"/>
+    <text x="1208" y="228" class="label">03 · ICONS</text>
+
+    <g transform="translate(1216 258) scale(0.78)"><use href="#tile"/></g>
+    <g transform="translate(1310 258) scale(0.78)">
+      <circle cx="39" cy="39" r="39" fill="#102c50"/>
+      <g transform="translate(4.2 4.2) scale(0.70)" color="#ffffff"><use href="#mark"/></g>
+    </g>
+    <g transform="translate(1404 258) scale(0.78)">
+      <rect width="100" height="100" rx="22" fill="#f5f8fc" stroke="#dee7f0"/>
+      <g transform="translate(6 6) scale(0.62)" color="#102c50"><use href="#mark"/></g>
+    </g>
+
+    <text x="1216" y="372" class="meta">App tile</text>
+    <text x="1310" y="372" class="meta">Instagram</text>
+    <text x="1404" y="372" class="meta">Favicon</text>
+
+    <text x="1216" y="440" class="meta">Circle-safe: artwork scaled 86%</text>
+    <text x="1216" y="460" class="meta">and re-centred for Instagram crop.</text>
+  </g>
+
+  <!-- ===== P4 · Stacked lockup ===== -->
+  <g>
+    <rect x="80" y="510" width="560" height="300" rx="20" fill="#ffffff"/>
+    <text x="108" y="548" class="label">04 · STACKED LOCKUP</text>
+
+    <g transform="translate(228 566) scale(0.72)" color="#102c50"><use href="#mark"/></g>
+    <text x="360" y="628" class="display" font-size="34" fill="#102c50" text-anchor="middle">Campus<tspan fill="#245b91">Creatives</tspan></text>
+    <text x="360" y="662" class="body" font-size="11" font-weight="500" letter-spacing="3.4" fill="#62748a" text-anchor="middle">WEBSITE DEVELOPMENT &amp; DIGITAL SERVICES</text>
+    <rect x="308" y="684" width="104" height="3" rx="1.5" fill="url(#rule)"/>
+
+    <text x="108" y="768" class="meta">For posters, social posts, business cards.</text>
+  </g>
+
+  <!-- ===== P5 · Monochrome ===== -->
+  <g>
+    <rect x="660" y="510" width="300" height="300" rx="20" fill="#ffffff"/>
+    <text x="688" y="548" class="label">05 · MONOCHROME</text>
+
+    <g transform="translate(752 566) scale(0.56)" color="#14243a"><use href="#mark"/></g>
+    <text x="810" y="668" class="display" font-size="20" fill="#14243a" text-anchor="middle">Campus<tspan>Creatives</tspan></text>
+
+    <text x="688" y="768" class="meta">Single colour · print &amp; emboss</text>
+  </g>
+
+  <!-- ===== P6 · Construction & clearspace ===== -->
+  <g>
+    <rect x="980" y="510" width="540" height="300" rx="20" fill="#ffffff"/>
+    <text x="1008" y="548" class="label">06 · CONSTRUCTION &amp; CLEARSPACE</text>
+
+    <!-- Construction diagram -->
+    <g transform="translate(1030 578) scale(1.16)" color="#102c50">
+      <use href="#mark"/>
+      <circle cx="50.85" cy="50.85" r="3.2" fill="#65a9dd"/>
+    </g>
+    <circle cx="1088" cy="637" r="62" fill="none" stroke="#dee7f0" stroke-dasharray="4 4"/>
+    <text x="1008" y="742" class="meta">One continuous stroke. Two arcs,</text>
+    <text x="1008" y="762" class="meta">one shared joint point.</text>
+    <text x="1008" y="782" class="meta">Clearspace = ¼ of the mark height.</text>
+
+    <!-- Clear space diagram -->
+    <g transform="translate(1330 570)">
+      <rect x="0" y="0" width="150" height="150" fill="none" stroke="#dcebfa" stroke-dasharray="4 4"/>
+      <g transform="translate(18 18) scale(1.14)" color="#102c50"><use href="#mark"/></g>
+    </g>
+    <text x="1330" y="742" class="meta">Min. size 24 px digital /</text>
+    <text x="1330" y="762" class="meta">8 mm print.</text>
+  </g>
+
+  <!-- ===== P7 · Colour palette ===== -->
+  <g>
+    <rect x="80" y="830" width="900" height="230" rx="20" fill="#ffffff"/>
+    <text x="108" y="868" class="label">07 · COLOUR</text>
+
+    <!-- Row 1 -->
+    <g>
+      <rect x="108" y="890" width="120" height="76" rx="12" fill="#102c50"/>
+      <text x="108" y="988" class="meta" fill="#14243a">Navy</text>
+      <text x="108" y="1006" class="body" font-size="11" fill="#62748a">#102C50</text>
+
+      <rect x="244" y="890" width="120" height="76" rx="12" fill="#245b91"/>
+      <text x="244" y="988" class="meta" fill="#14243a">Blue</text>
+      <text x="244" y="1006" class="body" font-size="11" fill="#62748a">#245B91</text>
+
+      <rect x="380" y="890" width="120" height="76" rx="12" fill="#65a9dd"/>
+      <text x="380" y="988" class="meta" fill="#14243a">Accent</text>
+      <text x="380" y="1006" class="body" font-size="11" fill="#62748a">#65A9DD</text>
+
+      <rect x="516" y="890" width="120" height="76" rx="12" fill="#dcebfa"/>
+      <text x="516" y="988" class="meta" fill="#14243a">Light</text>
+      <text x="516" y="1006" class="body" font-size="11" fill="#62748a">#DCEBFA</text>
+
+      <rect x="652" y="890" width="120" height="76" rx="12" fill="#f5f8fc" stroke="#dee7f0"/>
+      <text x="652" y="988" class="meta" fill="#14243a">Canvas</text>
+      <text x="652" y="1006" class="body" font-size="11" fill="#62748a">#F5F8FC</text>
+
+      <rect x="788" y="890" width="120" height="76" rx="12" fill="#ffffff" stroke="#dee7f0"/>
+      <text x="788" y="988" class="meta" fill="#14243a">White</text>
+      <text x="788" y="1006" class="body" font-size="11" fill="#62748a">#FFFFFF</text>
+    </g>
+
+    <text x="108" y="1040" class="meta">Text contrast — Ink #14243A on white 16.1:1 · Blue #245B91 on white 7.1:1 · Ink-soft #4D5F75 on white 6.5:1</text>
+  </g>
+
+  <!-- ===== P8 · Typography ===== -->
+  <g>
+    <rect x="1000" y="830" width="520" height="230" rx="20" fill="#ffffff"/>
+    <text x="1028" y="868" class="label">08 · TYPOGRAPHY</text>
+
+    <text x="1028" y="946" class="display" font-size="76" fill="#102c50">Aa</text>
+    <text x="1132" y="918" class="meta" fill="#14243a" font-weight="600">Bricolage Grotesque</text>
+    <text x="1132" y="940" class="meta">Wordmark &amp; headings</text>
+    <text x="1132" y="960" class="meta">600 / 700 / 800</text>
+
+    <text x="1028" y="1030" class="body" font-size="46" font-weight="600" fill="#245b91">Aa</text>
+    <text x="1132" y="1004" class="meta" fill="#14243a" font-weight="600">Inter</text>
+    <text x="1132" y="1026" class="meta">Body &amp; interface</text>
+    <text x="1132" y="1046" class="meta">400 / 500 / 600 / 700</text>
+  </g>
+</svg>

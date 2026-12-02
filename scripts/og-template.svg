@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102C50" />
+      <stop offset="1" stop-color="#245B91" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#93C4E8" />
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.55" stop-color="#65A9DD" />
+      <stop offset="1" stop-color="#65A9DD" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.08" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <circle cx="1090" cy="80" r="220" fill="#3E80B8" opacity="0.28" />
+  <circle cx="110" cy="610" r="200" fill="#65A9DD" opacity="0.16" />
+
+  <!-- CC monogram -->
+  <g transform="translate(80 78) scale(0.78)" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 50.85 21.15 A 21 21 0 1 0 50.85 50.85 A 15.77 15.77 0 1 1 52.96 74.92" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="176" y="118" fill="#FFFFFF" font-size="34" font-weight="800" letter-spacing="-1">Campus<tspan fill="#93C4E8">Creatives</tspan></text>
+  <text x="178" y="148" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">WEBSITE DEVELOPMENT &amp; DIGITAL SERVICES</text>
+
+  <!-- Headline -->
+  <text x="80" y="300" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Your Ideas Deserve a</text>
+  <text x="80" y="382" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Powerful Digital Presence.</text>
+
+  <!-- Supporting line -->
+  <text x="80" y="448" fill="#DCEBFA" font-size="23" font-weight="400">Modern, responsive and creative websites for</text>
+  <text x="80" y="480" fill="#DCEBFA" font-size="23" font-weight="400">individuals, entrepreneurs, startups and businesses.</text>
+
+  <!-- Accent rule -->
+  <rect x="80" y="522" width="180" height="3" rx="1.5" fill="url(#rule)" />
+
+  <!-- Footer -->
+  <text x="80" y="572" fill="#FFFFFF" font-size="19" font-weight="600">campuscreatives.in</text>
+  <text x="300" y="572" fill="#93C4E8" font-size="17" font-weight="400">Coimbatore, Tamil Nadu, India</text>
+</svg>
