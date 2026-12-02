@@ -32,9 +32,7 @@ const SECTIONS = [
       'To understand how the website is used so we can improve its performance and content.',
       'To meet our legal, tax and record-keeping obligations.',
     ],
-    paragraphs: [
-      'We do not sell your personal information, and we do not share it with third parties for their own marketing purposes.',
-    ],
+    note: 'We do not sell your personal information, and we do not share it with third parties for their own marketing purposes.',
   },
   {
     heading: '4. Cookies and analytics',
@@ -99,7 +97,7 @@ const SECTIONS = [
   {
     heading: '11. Changes to this policy',
     paragraphs: [
-      'We may update this policy as the site or our services change. When we do, we will revise the "last updated" date at the bottom of this page. Material changes affecting how we use your information will be brought to your attention where appropriate.',
+      'We may update this policy as the site or our services change. When we do, we will revise the “last updated” date at the bottom of this page. Material changes affecting how we use your information will be brought to your attention where appropriate.',
     ],
   },
 ]

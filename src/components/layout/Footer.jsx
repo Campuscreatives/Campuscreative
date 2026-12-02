@@ -4,7 +4,7 @@ import { FOOTER_NAV, LEGAL_NAV, SITE } from '../../config/site.js'
 import { services } from '../../data/services.js'
 import Container from '../ui/Container.jsx'
 import { LogoMark } from '../shared/Logo.jsx'
-import { Wordmark, BrandDescriptor } from '../../brand/Wordmark.jsx'
+import Wordmark, { BrandDescriptor } from '../../brand/Wordmark.jsx'
 import { InstagramIcon, WhatsAppIcon } from '../shared/BrandIcons.jsx'
 
 const WHATSAPP_LINK = `https://wa.me/${SITE.whatsapp}`

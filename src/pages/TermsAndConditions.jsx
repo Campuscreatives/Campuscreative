@@ -35,7 +35,9 @@ const SECTIONS = [
   },
   {
     heading: '4. Your responsibilities',
-    paragraphs: ['We can only deliver a good result if we have good inputs. During a project you agree to:'],
+    paragraphs: [
+      'We can only deliver a good result if we have good inputs. During a project you agree to:',
+    ],
     list: [
       'Provide accurate information about your business, products and services.',
       'Supply copy, images, logos and other materials, or tell us clearly that you would like us to prepare them.',
@@ -43,9 +45,7 @@ const SECTIONS = [
       'Respond to requests for feedback and approvals within a reasonable timeframe.',
       'Tell us promptly about any legal, regulatory or contractual requirements that affect the work.',
     ],
-    paragraphs: [
-      'Where content or approvals are outstanding, delivery dates may need to move. We will raise this with you as soon as it becomes a risk rather than letting it slip silently.',
-    ],
+    note: 'Where content or approvals are outstanding, delivery dates may need to move. We will raise this with you as soon as it becomes a risk rather than letting it slip silently.',
   },
   {
     heading: '5. Intellectual property',

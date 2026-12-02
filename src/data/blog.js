@@ -58,7 +58,7 @@ export const posts = [
       { type: 'h2', text: 'Start with the job, not the design' },
       {
         type: 'p',
-        text: 'Before you look at any template or portfolio, finish this sentence: "After someone finds my website, I want them to ___." The answer determines the type of site you need, and it is almost always one of five things — call me, fill in a form, buy something, book a slot, or understand what I do.',
+        text: 'Before you look at any template or portfolio, finish this sentence: “After someone finds my website, I want them to ___.” The answer determines the type of site you need, and it is almost always one of five things — call me, fill in a form, buy something, book a slot, or understand what I do.',
       },
       {
         type: 'callout',
@@ -156,7 +156,7 @@ export const posts = [
         type: 'p',
         text: 'The good news is that most of the difference between a slow site and a fast one comes down to a small number of decisions, and most of them are made during development rather than after launch.',
       },
-      { type: 'h2', text: 'What "slow" actually means' },
+      { type: 'h2', text: 'What “slow” actually means' },
       {
         type: 'p',
         text: 'Google measures speed using Core Web Vitals. Two of them matter most for a business site: Largest Contentful Paint, which measures how long the main content takes to appear, and Interaction to Next Paint, which measures how quickly the page responds when someone taps or clicks.',
@@ -222,7 +222,7 @@ export const posts = [
       {
         type: 'ol',
         items: [
-          'Open Chrome DevTools, go to the Network tab, throttle to "Slow 4G" and reload.',
+          'Open Chrome DevTools, go to the Network tab, throttle to “Slow 4G” and reload.',
           'Look at the total transferred size and how many requests were made.',
           'Run Lighthouse and read the Performance and Core Web Vitals sections.',
           'Check on a real phone if you have one — a desktop test hides a lot.',
@@ -257,7 +257,7 @@ export const posts = [
     content: [
       {
         type: 'p',
-        text: 'If your business serves a specific area, then when someone searches "near me" or searches for your service plus their city, you want to appear in the map results. That is local SEO, and for many small businesses it produces more customers than any other marketing activity available.',
+        text: 'If your business serves a specific area, then when someone searches “near me” or searches for your service plus their city, you want to appear in the map results. That is local SEO, and for many small businesses it produces more customers than any other marketing activity available.',
       },
       {
         type: 'p',
@@ -291,7 +291,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'The formatting point catches people out. Writing "+91 63748 52487" on one site and "6374852487" on another, or "2nd Floor, Sunrise Arcade" on one and "Sunrise Arcade, 2nd Floor" on another, creates inconsistency that search engines treat as separate entities.',
+        text: 'The formatting point catches people out. Writing “+91 63748 52487” on one site and “6374852487” on another, or “2nd Floor, Sunrise Arcade” on one and “Sunrise Arcade, 2nd Floor” on another, creates inconsistency that search engines treat as separate entities.',
       },
       {
         type: 'p',
@@ -483,17 +483,17 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'If the answer required more than five seconds — or if the headline is something like "Innovating solutions for tomorrow" — that is your first problem. A visitor who does not understand you within seconds is a visitor who does not contact you.',
+        text: 'If the answer required more than five seconds — or if the headline is something like “Innovating solutions for tomorrow” — that is your first problem. A visitor who does not understand you within seconds is a visitor who does not contact you.',
       },
       {
         type: 'callout',
         title: 'The test',
-        text: 'Your headline should say what you do and who for, in plain words. "Modern websites for small businesses in Chennai" beats "Digital solutions for a digital world" every time.',
+        text: 'Your headline should say what you do and who for, in plain words. “Modern websites for small businesses in Chennai” beats “Digital solutions for a digital world” every time.',
       },
       { type: 'h2', text: '2. Is there one obvious next step?' },
       {
         type: 'p',
-        text: 'Look at your homepage buttons. Count them. If a visitor can click "Learn More", "Read More", "Our Services", "Get in Touch" and "Contact Us" and end up in five different places, you do not have a call to action — you have a menu.',
+        text: 'Look at your homepage buttons. Count them. If a visitor can click “Learn More”, “Read More”, “Our Services”, “Get in Touch” and “Contact Us” and end up in five different places, you do not have a call to action — you have a menu.',
       },
       {
         type: 'p',
@@ -530,7 +530,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'Vague claims like "quality service guaranteed" help nobody. Concrete evidence — "we have built and launched more than twenty websites since 2024" — is worth something, provided it is true.',
+        text: 'Vague claims like “quality service guaranteed” help nobody. Concrete evidence — “we have built and launched more than twenty websites since 2024” — is worth something, provided it is true.',
       },
       { type: 'h2', text: '6. Does the page answer the obvious objections?' },
       {
@@ -539,7 +539,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'You do not need a price list. But saying "projects are quoted individually, most engagements run between X and Y, and you will have a written quote within 48 hours" removes most of the hesitation for almost no effort.',
+        text: 'You do not need a price list. But saying “projects are quoted individually, most engagements run between X and Y, and you will have a written quote within 48 hours” removes most of the hesitation for almost no effort.',
       },
       { type: 'h2', text: '7. Is the page fast on a bad connection?' },
       {

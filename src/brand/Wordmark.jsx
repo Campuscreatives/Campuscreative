@@ -67,6 +67,14 @@ export default function Wordmark({
 }
 
 /**
+ * Also exported by name, so `import { Wordmark }` and
+ * `import Wordmark from` both work. Several modules import this component,
+ * and a mismatch between the two styles is a runtime error in ESM, not a
+ * build error — so both are supported deliberately.
+ */
+export { Wordmark }
+
+/**
  * The supporting descriptor used in the stacked lockup and on business
  * cards. Set small, wide-tracked and uppercase so it sits as a quiet second
  * tier rather than competing with the name.

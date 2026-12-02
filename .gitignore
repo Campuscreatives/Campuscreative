@@ -33,7 +33,14 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Generated assets (run `npm run og` to recreate)
-public/og-cover.png
-public/apple-touch-icon.png
+# Generated brand assets ARE committed on purpose.
+# `public/og-cover.png`, `public/apple-touch-icon.png` and
+# `public/brand/instagram-profile.png` are produced locally with
+# `npm run og` and `npm run logos:prepare`, then committed so the Vercel
+# deployment ships them — the build server cannot regenerate them.
+
+# Regenerable logo derivatives (rebuilt with `npm run logos:prepare`)
+public/logo/derived/
+
+# Never committed
 public/favicon.ico
