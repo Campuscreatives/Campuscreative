@@ -20,6 +20,9 @@ jobs:
     name: Build and deploy
     runs-on: ubuntu-latest
 
+    # Never deploy from a fork — only from the canonical repository.
+    if: github.repository == 'Campuscreatives/Campuscreative'
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,7 +41,11 @@ jobs:
           # Optional — analytics stays off when this is empty.
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
 
+      # The build above has already passed, so a broken build can never
+      # reach production. This step only runs once the secrets exist, which
+      # keeps the first pushes green while they are being set up.
       - name: Deploy to Vercel
+        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_PROJECT_ID != '' }}
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
