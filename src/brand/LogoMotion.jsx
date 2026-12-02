@@ -17,14 +17,18 @@
  * 3. LogoLoop — a slow, continuous loop for the website.
  *
  * Every version degrades to a static lockup when the visitor has
- * `prefers-reduced-motion: reduce` set, and when JavaScript has not yet
- * painted (the static fallback is the first thing rendered).
+ * `prefers-reduced-motion: reduce` set, and the static markup is what the
+ * server renders first, so the logo is never missing.
+ *
+ * Note: each animated element uses explicit `initial` / `animate` props with
+ * its own delay rather than variant propagation. That keeps the timings
+ * readable and removes any dependency on a parent `variants` object.
  */
 
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '../lib/cn.js'
 import { CC_ARC_LARGE, CC_ARC_SMALL, CC_VIEWBOX } from './CCMark.jsx'
-import Wordmark, { AccentRule } from './Wordmark.jsx'
+import Wordmark from './Wordmark.jsx'
 
 const EASE_OUT = [0.16, 1, 0.3, 1]
 const EASE_SOFT = [0.22, 1, 0.36, 1]
@@ -45,6 +49,20 @@ function KineticWord({ children, delay, className }) {
   )
 }
 
+/** The full mark as one path, for static fallbacks. */
+function StaticMark({ className }) {
+  return (
+    <svg viewBox={CC_VIEWBOX} fill="none" className={className} aria-hidden="true">
+      <path
+        d={`${CC_ARC_LARGE} ${CC_ARC_SMALL}`}
+        stroke="currentColor"
+        strokeWidth={13}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 /* -------------------------------------------------------------------------- */
 /* 1. Full brand reveal                                                        */
 /* -------------------------------------------------------------------------- */
@@ -53,18 +71,13 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
   const reduceMotion = useReducedMotion()
 
   const markSize = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'
+  const shell = tone === 'light' ? 'text-white' : 'text-brand-900'
+  const accent = tone === 'light' ? 'text-brand-300' : 'text-brand-600'
 
   if (reduceMotion) {
     return (
       <span className={cn('inline-flex items-center gap-3', className)}>
-        <svg viewBox={CC_VIEWBOX} fill="none" className={markSize} aria-hidden="true">
-          <path
-            d={`${CC_ARC_LARGE} ${CC_ARC_SMALL}`}
-            stroke="currentColor"
-            strokeWidth={13}
-            strokeLinecap="round"
-          />
-        </svg>
+        <StaticMark className={markSize} />
         <Wordmark tone={tone} size={size} />
       </span>
     )
@@ -73,16 +86,11 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
   return (
     <motion.span
       className={cn('inline-flex flex-col items-start gap-2', className)}
-      initial="hidden"
-      animate="visible"
+      initial={{ scale: 0.985 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 0.7, delay: 2.3, ease: EASE_OUT }}
     >
-      <motion.span
-        className="inline-flex items-center gap-3"
-        variants={{
-          hidden: { opacity: 0 },
-          visible: { opacity: 1, transition: { delay: 0.05, duration: 0.2 } },
-        }}
-      >
+      <span className="inline-flex items-center gap-3">
         <svg viewBox={CC_VIEWBOX} fill="none" className={markSize} aria-hidden="true">
           {/* The large C draws itself in. */}
           <motion.path
@@ -95,7 +103,7 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
             transition={{ duration: 0.95, delay: 0.1, ease: EASE_SOFT }}
           />
 
-          {/* The small C travels in and locks onto the joint. */}
+          {/* The small C travels in from below-right and locks onto the joint. */}
           <motion.path
             d={CC_ARC_SMALL}
             stroke="currentColor"
@@ -104,28 +112,21 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{ duration: 0.85, delay: 0.62, ease: EASE_SOFT }}
-            style={{ originX: '0.5px', originY: '0.5px' }}
           />
         </svg>
 
         <span className="flex items-baseline overflow-hidden">
-          <KineticWord delay={1.15} className="text-brand-900">
-            <span className={tone === 'light' ? 'text-white' : undefined}>Campus</span>
+          <KineticWord delay={1.15} className={shell}>
+            Campus
           </KineticWord>
-          <KineticWord delay={1.32} className="text-brand-600">
-            <span className={tone === 'light' ? 'text-brand-300' : undefined}>Creatives</span>
+          <KineticWord delay={1.32} className={accent}>
+            Creatives
           </KineticWord>
         </span>
-      </motion.span>
+      </span>
 
       {showRule ? (
-        <motion.span
-          className="block h-[3px] w-24 overflow-hidden rounded-full bg-brand-100"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1, transition: { delay: 2.1 } },
-          }}
-        >
+        <span className="block h-[3px] w-24 overflow-hidden rounded-full bg-brand-100">
           <motion.span
             className={
               tone === 'light'
@@ -136,16 +137,8 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.9, delay: 2.15, ease: EASE_OUT }}
           />
-        </motion.span>
+        </span>
       ) : null}
-
-      {/* The lockup settles. */}
-      <motion.span
-        className="absolute inset-0"
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0 }}
-      />
     </motion.span>
   )
 }
@@ -160,14 +153,7 @@ export function LogoIntro({ className, tone = 'dark', markSize = 'h-10 w-10' }) 
   if (reduceMotion) {
     return (
       <span className={cn('inline-flex items-center gap-2.5', className)}>
-        <svg viewBox={CC_VIEWBOX} fill="none" className={markSize} aria-hidden="true">
-          <path
-            d={`${CC_ARC_LARGE} ${CC_ARC_SMALL}`}
-            stroke="currentColor"
-            strokeWidth={13}
-            strokeLinecap="round"
-          />
-        </svg>
+        <StaticMark className={markSize} />
         <Wordmark tone={tone} size="sm" />
       </span>
     )
@@ -197,11 +183,11 @@ export function LogoIntro({ className, tone = 'dark', markSize = 'h-10 w-10' }) 
       </svg>
 
       <span className="flex items-baseline overflow-hidden">
-        <KineticWord delay={0.55}>
-          <span className={tone === 'light' ? 'text-white' : 'text-brand-900'}>Campus</span>
+        <KineticWord delay={0.55} className={tone === 'light' ? 'text-white' : 'text-brand-900'}>
+          Campus
         </KineticWord>
-        <KineticWord delay={0.68}>
-          <span className={tone === 'light' ? 'text-brand-300' : 'text-brand-600'}>Creatives</span>
+        <KineticWord delay={0.68} className={tone === 'light' ? 'text-brand-300' : 'text-brand-600'}>
+          Creatives
         </KineticWord>
       </span>
     </span>
@@ -216,16 +202,7 @@ export function LogoLoop({ className, markSize = 'h-8 w-8', tone = 'dark' }) {
   const reduceMotion = useReducedMotion()
 
   if (reduceMotion) {
-    return (
-      <svg viewBox={CC_VIEWBOX} fill="none" className={cn(markSize, className)} aria-hidden="true">
-        <path
-          d={`${CC_ARC_LARGE} ${CC_ARC_SMALL}`}
-          stroke="currentColor"
-          strokeWidth={13}
-          strokeLinecap="round"
-        />
-      </svg>
-    )
+    return <StaticMark className={cn(markSize, className)} />
   }
 
   return (
@@ -241,23 +218,25 @@ export function LogoLoop({ className, markSize = 'h-8 w-8', tone = 'dark' }) {
         stroke="currentColor"
         strokeWidth={13}
         strokeLinecap="round"
-        animate={{ rotate: [-1.4, 1.4, -1.4], transformOrigin: '50.85px 50.85px' }}
+        animate={{ rotate: [-1.4, 1.4, -1.4] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ originX: '50.85px', originY: '50.85px' }}
       />
       <motion.path
         d={CC_ARC_SMALL}
         stroke="currentColor"
         strokeWidth={13}
         strokeLinecap="round"
-        animate={{ rotate: [1.8, -1.8, 1.8], transformOrigin: '50.85px 50.85px' }}
+        animate={{ rotate: [1.8, -1.8, 1.8] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ originX: '50.85px', originY: '50.85px' }}
       />
     </svg>
   )
 }
 
 /* -------------------------------------------------------------------------- */
-/* Website loading animation                                                  */
+/* Website loading animation                                                    */
 /* -------------------------------------------------------------------------- */
 
 /**
@@ -270,14 +249,7 @@ export function LogoLoader({ className, markSize = 'h-14 w-14', tone = 'dark' })
   if (reduceMotion) {
     return (
       <span className={cn('inline-flex flex-col items-center gap-3', className)}>
-        <svg viewBox={CC_VIEWBOX} fill="none" className={markSize} aria-hidden="true">
-          <path
-            d={`${CC_ARC_LARGE} ${CC_ARC_SMALL}`}
-            stroke="currentColor"
-            strokeWidth={13}
-            strokeLinecap="round"
-          />
-        </svg>
+        <StaticMark className={markSize} />
         <span className="sr-only">Loading…</span>
       </span>
     )
@@ -306,12 +278,7 @@ export function LogoLoader({ className, markSize = 'h-14 w-14', tone = 'dark' })
         />
       </svg>
 
-      <motion.span
-        className="block h-[3px] w-16 overflow-hidden rounded-full bg-brand-100"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.3 }}
-      >
+      <span className="block h-[3px] w-16 overflow-hidden rounded-full bg-brand-100">
         <motion.span
           className={
             tone === 'light'
@@ -322,7 +289,7 @@ export function LogoLoader({ className, markSize = 'h-14 w-14', tone = 'dark' })
           animate={{ scaleX: [0, 1, 0.35] }}
           transition={{ duration: 1.6, delay: 0.9, repeat: Infinity, ease: 'easeInOut' }}
         />
-      </motion.span>
+      </span>
 
       <span className="sr-only">Loading…</span>
     </span>

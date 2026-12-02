@@ -1,11 +1,13 @@
 # CampusCreatives — Website
 
-Multi-page marketing website for **CampusCreatives**, a digital services and website
-development studio. Built with React, Vite, Tailwind CSS v4, React Router and Motion.
+Multi-page marketing website for **CampusCreatives**, a website development and digital
+services studio based in Coimbatore, Tamil Nadu. Built with React, Vite, Tailwind CSS v4,
+React Router and Motion.
 
 - **Domain:** https://campuscreatives.in
-- **Stack:** React 19 · Vite 6 · Tailwind CSS 4 · React Router 7 · Lucide React · Motion 12 · EmailJS
-- **Deploy target:** Vercel
+- **Founder:** Hemalekha — MERN Stack developer
+- **Stack:** React 19 · Vite 6 · Tailwind CSS 4 · React Router 7 · Lucide React 1.x · Motion 12 · Resend
+- **Deploy target:** Vercel (SPA + a serverless function for the contact form)
 
 ---
 
@@ -19,7 +21,7 @@ npm run dev          # start the dev server at http://localhost:5173
 `npm run dev` will fail with `'vite' is not recognized` if dependencies have not been
 installed yet — run `npm install` first.
 
-### Other commands
+### All commands
 
 | Command | What it does |
 |---|---|
@@ -27,56 +29,187 @@ installed yet — run `npm install` first.
 | `npm run build` | Generates `sitemap.xml`, then produces the production build in `dist/` |
 | `npm run preview` | Serves the production build locally to verify it |
 | `npm run sitemap` | Regenerates `public/sitemap.xml` from the content data files |
-| `npm run og` | Renders `public/og-cover.png` and `public/apple-touch-icon.png` |
+| `npm run og` | Renders `public/og-cover.png` (1200×630) and `public/apple-touch-icon.png` (180×180) |
+| `npm run logos` | Reports on every logo file in `public/logo/` — dimensions, alpha, dominant colour |
+| `npm run logos:prepare` | Generates transparent, WebP and favicon-sized derivatives of those logos |
 
 ---
 
 ## 2. Environment variables
 
-Copy `.env.example` to `.env` and fill in what you have. **Anything left blank simply
-disables that feature** — the site never fakes a result it did not produce.
+There are two separate groups, and the split matters.
 
-```bash
-cp .env.example .env
-```
+### Frontend (public)
+
+Set in `.env` locally, and in Vercel under **Settings → Environment Variables**.
 
 | Variable | Purpose | Required? |
 |---|---|---|
-| `VITE_GA_MEASUREMENT_ID` | Google Analytics 4 (format `G-XXXXXXXXXX`) | No — analytics stays off without it |
-| `VITE_EMAILJS_SERVICE_ID` | EmailJS service that sends the contact form | Only for the contact form |
-| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template used for enquiries | Only for the contact form |
-| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key | Only for the contact form |
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics 4 (format `G-XXXXXXXXXX`) | No — analytics stays completely off without it |
 
-> Every `VITE_` variable is bundled into the browser code. Never put a private API secret
-> in `.env`. EmailJS public keys are designed to be public.
+### Server only (never reaches the browser)
 
-### EmailJS setup
+Set **only** in Vercel's environment. Never put these in `.env` and never prefix them
+with `VITE_`.
 
-1. Create an account at <https://www.emailjs.com> and add an **Email Service** (Gmail, SMTP…).
-2. Create a **Template** with these variables — the form sends exactly these names:
+| Variable | Purpose | Required? |
+|---|---|---|
+| `RESEND_API_KEY` | Resend API key, from <https://resend.com/api-keys> | Yes, for the contact form |
+| `RESEND_FROM_EMAIL` | The verified sender, e.g. `CampusCreatives <website@campuscreatives.in>` | Yes |
+| `CONTACT_TO_EMAIL` | Where enquiries are delivered. Defaults to `hello@campuscreatives.in` | No |
 
-   | Variable | Example |
-   |---|---|
-   | `from_name` | Priya Sharma |
-   | `reply_to` | priya@example.com |
-   | `email` | priya@example.com |
-   | `phone` | +91 98765 43210 |
-   | `business_name` | Acme Studio |
-   | `service` | Business Website Development |
-   | `budget` | ₹25,000 – ₹75,000 |
-   | `preferred_contact` | email |
-   | `message` | The project description |
-   | `source` | CampusCreatives website — contact form |
+> The Resend key lives only inside the `/api/contact` function's server environment.
+> It is never bundled into the browser code and can never be read by a visitor.
 
-3. Copy the **Public Key** from Account → API Keys into `.env`.
-4. Set the template's "To Email" to `hello@campuscreatives.in`.
+### Resend setup
 
-Until these are set, the contact form shows a clear "not connected yet" panel with
-WhatsApp and email fallbacks — it never displays a false success message.
+1. Create an account at <https://resend.com> and add a **domain** — `campuscreatives.in`.
+2. Resend gives you DNS records (usually two `TXT` records plus two `MX` records).
+   Add them at your domain registrar. Verification usually completes within minutes,
+   occasionally a few hours.
+3. Create an **API key** and copy it into `RESEND_API_KEY` in Vercel.
+4. Set `RESEND_FROM_EMAIL` to an address on the verified domain, e.g.
+   `CampusCreatives <website@campuscreatives.in>`.
+5. Deploy, then send a test enquiry from `/contact` to confirm real delivery.
+
+Until `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set, the endpoint responds `503` and
+the form shows an honest "not connected yet" message with WhatsApp and email
+fallbacks. **It never displays a success it did not produce.**
 
 ---
 
-## 3. Content you need to add
+## 3. Contact form architecture
+
+The form does not talk to Resend from the browser. It POSTs to our own endpoint:
+
+```
+Browser  ──POST /api/contact──▶  Vercel serverless function  ──▶  Resend  ──▶  hello@campuscreatives.in
+```
+
+- `api/contact.js` — the serverless function. Validates the payload, applies the spam
+  checks, and sends the email from the server with `reply_to` set to the visitor's
+  address.
+- `src/components/forms/ContactForm.jsx` — the client. Validation, loading, success and
+  error states.
+
+**Spam protection** (applied on both sides): a hidden honeypot field, a minimum
+completion time, server-side field validation, payload length caps, and a rate limit of
+5 requests per 10 minutes per IP.
+
+The rate limiter is in-memory, which is a deterrent rather than a hard guarantee —
+serverless instances are ephemeral. For a hard limit, add Vercel WAF rules or use a
+shared store.
+
+---
+
+## 4. Brand identity
+
+### The CC monogram — "The Linked Crescents"
+
+One continuous stroke that resolves into two connected C forms. A large C sweeps in from
+the upper right, opens to the right, and travels counter-clockwise around the top, left
+and bottom before arriving at the optical centre. From that shared joint the stroke
+continues into a smaller C that opens the opposite way, over its top, down its right side
+and around to a free, open tail at the lower left.
+
+Both arcs share the exact same coordinate at the joint, so the two C forms read as a
+single ribbon handing over from one curve to the next — a chain link, a URL path and a
+creative partner in one gesture.
+
+| Geometry | Value |
+|---|---|
+| ViewBox | `0 0 100 100` |
+| Arc 1 | centre `(36, 36)`, radius `21`, gap centred on +x |
+| Arc 2 | centre `(62, 62)`, radius `15.77`, gap centred on −x |
+| Joint | `(50.85, 50.85)` — shared by both arcs |
+| Stroke | `13`, round caps |
+
+Source: `src/brand/CCMark.jsx`. The same path is exported as static SVG in
+`public/brand/`.
+
+### Lockups
+
+| Component | File | Use |
+|---|---|---|
+| `LogoHorizontal` | `src/brand/LogoLockup.jsx` | Navigation, headers, email signatures |
+| `LogoStacked` | `src/brand/LogoLockup.jsx` | Posters, social posts, business cards |
+| `LogoMonogram` | `src/brand/LogoLockup.jsx` | Favicon, app tile, avatar |
+| `Wordmark` | `src/brand/Wordmark.jsx` | Wordmark on its own |
+| `LogoReveal` | `src/brand/LogoMotion.jsx` | Full 3.4s brand reveal |
+| `LogoIntro` | `src/brand/LogoMotion.jsx` | 1.4s social intro |
+| `LogoLoop` | `src/brand/LogoMotion.jsx` | Small looping web animation |
+| `LogoLoader` | `src/brand/LogoMotion.jsx` | Website loading animation |
+
+All of them honour `prefers-reduced-motion` and fall back to a static lockup.
+
+### Static exports
+
+| File | Purpose |
+|---|---|
+| `public/brand/cc-mark.svg` | The mark, navy, transparent background |
+| `public/brand/cc-mark-dark.svg` | The mark, white, for dark backgrounds |
+| `public/brand/cc-mark-mono.svg` | Single-colour, for print |
+| `public/brand/cc-monogram.svg` | The mark inside a navy tile |
+| `public/brand/cc-instagram.svg` | 1:1, circular-safe profile icon |
+| `public/brand/brand-sheet.svg` | The full brand presentation board |
+| `public/favicon.svg` | Browser favicon |
+
+### Colour
+
+| Name | Hex | Use |
+|---|---|---|
+| Navy | `#102C50` | Primary. The anchor of the identity |
+| Blue | `#245B91` | Secondary. Carries the second half of the wordmark |
+| Accent | `#65A9DD` | Highlights and the accent rule — graphics only |
+| Light blue | `#DCEBFA` | Tints, chips, soft fills |
+| Canvas | `#F5F8FC` | Page background |
+| White | `#FFFFFF` | Paper |
+
+The full ramp lives in `src/index.css` under `@theme` and is mirrored in
+`src/brand/tokens.js` for inline SVG work.
+
+Text contrast on white: ink `#14243A` 16.1:1 · blue `#245B91` 7.1:1 ·
+ink-soft `#4D5F75` 6.5:1 · ink-faint `#62748A` 4.8:1.
+
+### Typography
+
+- **Display / wordmark — Bricolage Grotesque.** An editorial grotesque with real
+  character that still holds up at navigation size. Variable axes `opsz 12–96`,
+  `wght 600–800`. Tracking −0.03em.
+- **Body / UI — Inter.** Neutral, highly legible, pairs without competing.
+
+Both load in a single Google Fonts request.
+
+### The existing retro badges
+
+`public/logo/` holds two original PNG assets. **They are unchanged** and are not used by
+the website — the site runs on the new vector identity. The circular
+`Campus Creatives Retro Tech Badge` is the chosen **Instagram profile image**.
+
+To use it:
+
+```bash
+npm run logos:prepare
+```
+
+This writes `public/brand/instagram-profile.png` (512×512) and
+`public/brand/instagram-profile.webp`. Upload the PNG as your Instagram profile
+picture.
+
+The same command also produces, for every file in `public/logo/`:
+
+- a transparent-background PNG (the cream field is removed with a feathered edge)
+- a WebP at roughly a third of the size
+- favicon and app-icon sizes at 32, 180, 192 and 512 px
+
+All derivatives go to `public/logo/derived/`. **The originals are never modified.**
+
+Run `npm run logos` first to see dimensions, colour type, alpha channel and dominant
+colour for each file.
+
+---
+
+## 5. Content you need to add
 
 All copy lives in `src/data/`. You can edit it without touching any component code.
 
@@ -85,14 +218,22 @@ All copy lives in `src/data/`. You can edit it without touching any component co
 | `src/data/services.js` | The nine services — copy, features, FAQs, timeline |
 | `src/data/portfolio.js` | **Add your real completed projects** (see below) |
 | `src/data/blog.js` | The five articles — **these need editorial review before launch** |
-| `src/data/testimonials.js` | **Add real customer reviews** — the homepage switches to a testimonial carousel automatically |
-| `src/config/site.js` | Brand name, contact details, social links, nav, CTA labels |
+| `src/data/testimonials.js` | **Add real customer reviews** — the homepage switches to a testimonial carousel automatically. Until then the "Our commitment" section stands in |
+| `src/config/site.js` | Contact details, social links, nav, CTA labels |
 | `src/data/whyUs.js` | The six "Why choose us" strengths |
 | `src/data/commitments.js` | The "Our commitment" section (stands in for testimonials) |
 
-### Adding a real project
+### The portfolio
 
-Append to the `projects` array in `src/data/portfolio.js`:
+**Subwikha's Hub** is published as a confirmed project — Business Website category,
+React + Vite, live at <https://subwikha.campuscreatives.in/>.
+
+Its description, the list of features implemented and screenshots are still being
+confirmed, so the entry carries `pendingDetails: true`. That renders a "write-up in
+progress" badge on the card and a short honest note on the detail page. Once you have
+the details, fill them in and remove the flag.
+
+To publish another project, append to the `projects` array in `src/data/portfolio.js`:
 
 ```js
 {
@@ -106,13 +247,14 @@ Append to the `projects` array in `src/data/portfolio.js`:
   year: '2026',
   role: 'Design & Development',
   highlights: ['What it does', 'What it solved'],
+  pendingDetails: false,
   isDemo: false,
 }
 ```
 
-Real projects appear in the portfolio grid and filters automatically. Demo concepts live
-in the separate `demoProjects` array and are always badged "Demo concept" — they can
-never be mistaken for client work.
+Real projects appear in the grid and filters automatically. Demo concepts live in the
+separate `demoProjects` array and are always badged "Demo concept" — they can never be
+mistaken for client work.
 
 ### Blog articles need review
 
@@ -126,51 +268,76 @@ to `reviewed: true`.
 placeholders — `[Your legal business name]`, `[Jurisdiction]`, `[30]`, and so on. Replace
 them and have a qualified adviser review both documents before relying on them.
 
+The privacy policy already covers the contact form's real data flow — what is collected,
+that it is transmitted to our own server, and that Resend is the processor that delivers
+it to our inbox.
+
 ---
 
-## 4. Social preview image
+## 6. Social preview image
 
-Facebook, WhatsApp, LinkedIn and X do not render SVG preview images, so a PNG must be
-generated. After `npm install`:
+Facebook, WhatsApp, LinkedIn and X do not render SVG preview images, so a PNG has to be
+generated.
 
 ```bash
 npm run og
 ```
 
-This writes `public/og-cover.png` (1200×630), `public/apple-touch-icon.png` (180×180) and
-`public/og-cover.svg`. Edit `scripts/og-template.svg` to change the design, then re-run.
+This writes `public/og-cover.png` (1200×630), `public/apple-touch-icon.png` (180×180,
+rendered from `favicon.svg`) and `public/og-cover.svg`. Edit `scripts/og-template.svg` to
+change the design, then re-run.
 
 ---
 
-## 5. SEO
+## 7. SEO
 
 Implemented in `src/config/seo.js` and `src/hooks/useSeo.js`:
 
 - Unique title and meta description per page
 - Canonical URLs, Open Graph and Twitter card tags
-- `Organization` + `WebSite` schema sitewide, `Service` + `FAQPage` on service pages,
-  `Article` on blog posts, `BreadcrumbList` in the navigation trail
+- `Organization` + `WebSite` + `ProfessionalService` schema sitewide (the local
+  business schema carries the Coimbatore location), `Service` + `FAQPage` on service
+  pages, `Article` on blog posts, `BreadcrumbList` in the navigation trail
 - `public/sitemap.xml` (regenerated on every build) and `public/robots.txt`
 - Semantic HTML, a single `h1` per page, and a logical heading order
 - Descriptive `alt` text on every image
 
 ---
 
-## 6. Deployment to Vercel
+## 8. Version control
 
-`vercel.json` is already configured with the SPA rewrite so direct navigation and page
-refreshes work on any route.
+The folder is not yet a git repository. From `c:\Users\HEMA\OneDrive\Desktop\campus`:
+
+```bash
+git init
+git add .
+git commit -m "Initial CampusCreatives website"
+git branch -M main
+git remote add origin https://github.com/<your-username>/campuscreatives.git
+git push -u origin main
+```
+
+`.gitignore` already excludes `node_modules`, `dist`, `.env` and the generated image
+files.
+
+---
+
+## 9. Deployment to Vercel
+
+`vercel.json` is already configured: the SPA rewrite excludes `/api/` so the serverless
+function keeps working, and every other route falls back to `index.html` so direct
+navigation and page refreshes work.
 
 ### Via the Vercel dashboard
 
-1. Push this project to a Git repository (GitHub, GitLab or Bitbucket).
+1. Push this project to a Git repository (see section 8).
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Vercel detects Vite automatically. Keep:
    - Build command: `npm run build`
    - Output directory: `dist`
    - Install command: `npm install`
-4. Add the environment variables from section 2 under **Settings → Environment Variables**
-   for both Production and Preview.
+4. Add the environment variables from section 2 — **all** of them, including the
+   server-only Resend ones — for both Production and Preview.
 5. Click **Deploy**.
 
 ### Via the Vercel CLI
@@ -187,43 +354,61 @@ vercel --prod
 2. Vercel shows the required DNS records. At your domain registrar, add:
    - `A` record → `76.76.21.21` (or the `cname.vercel-dns.com` CNAME Vercel gives you)
    - `www` → `cname.vercel-dns.com`
-3. Add `www.campuscreatives.in` as a second domain and set it to redirect to the
-   apex domain (or the other way around — pick one and redirect the other).
-4. SSL is issued automatically by Vercel once DNS propagates, usually within minutes.
+3. Add `www.campuscreatives.in` as a second domain and redirect one to the other.
+4. SSL is issued automatically by Vercel once DNS propagates.
+
+### Subdomains
+
+`subwikha.campuscreatives.in` is a separate Vercel project. Add it as its own domain in
+that project, with an `A` record pointing at `76.76.21.21`.
 
 ### Other hosts
 
-Any static host works. Build with `npm run build` and serve the `dist/` folder, with a
-fallback to `index.html` for all routes so client-side routing works on refresh.
+Any static host works for the frontend. Build with `npm run build` and serve `dist/`
+with a fallback to `index.html`. Note that the contact form needs a Node serverless
+runtime for `/api/contact` — on a purely static host, use a provider that supports
+functions (Vercel, Netlify, Cloudflare Pages) or point the form at an external service.
 
 ---
 
-## 7. Project structure
+## 10. Project structure
 
 ```
 campuscreatives/
+├── api/
+│   └── contact.js            Vercel serverless function → Resend
 ├── public/
+│   ├── brand/                cc-mark, cc-mark-dark, cc-mark-mono, cc-monogram,
+│   │                         cc-instagram, brand-sheet, instagram-profile
+│   ├── logo/                 the two original retro badges (never modified)
+│   │   └── derived/          ← generated
 │   ├── favicon.svg
 │   ├── robots.txt
-│   └── sitemap.xml          ← generated
+│   └── sitemap.xml           ← generated
 ├── scripts/
 │   ├── generate-sitemap.mjs
 │   ├── generate-og.mjs
-│   └── og-template.svg
+│   ├── og-template.svg
+│   └── logo-assets.mjs       inspect + optimise the original logo assets
 ├── src/
+│   ├── brand/                CCMark, Wordmark, LogoLockup, LogoMotion, tokens
 │   ├── components/
-│   │   ├── forms/           ContactForm
-│   │   ├── layout/          Navbar, Footer, Layout, PageHero, PageTransition, ScrollToTop, Analytics
-│   │   ├── sections/        Homepage sections
-│   │   ├── shared/          ServiceCard, ProjectCard, BlogCard, FaqAccordion, Breadcrumbs, icons
-│   │   └── ui/              Button, Card, Container, Section, SectionHeading, Badge, Reveal, Field
-│   ├── config/              site.js (brand + nav), env.js (env access), seo.js (schema builders)
-│   ├── data/                services, portfolio, blog, testimonials, process, whyUs, commitments, faq
-│   ├── hooks/               useSeo
-│   ├── lib/                 cn.js, links.js
-│   ├── pages/               13 routes
-│   ├── App.jsx              routes + code splitting
-│   └── main.jsx             entry point
+│   │   ├── forms/            ContactForm
+│   │   ├── layout/           Navbar, Footer, Layout, PageHero, LegalPage,
+│   │   │                     PageTransition, ScrollToTop, Analytics
+│   │   ├── sections/         Homepage sections
+│   │   ├── shared/           ServiceCard, ProjectCard, BlogCard, ProjectExplorer,
+│   │   │                     FaqAccordion, Breadcrumbs, Logo, BrandIcons
+│   │   └── ui/               Button, Card, Container, Section, SectionHeading,
+│   │                         Badge, Reveal, Field
+│   ├── config/               site.js (brand + nav), env.js (env access), seo.js
+│   ├── data/                 services, portfolio, blog, testimonials, process,
+│   │                         whyUs, commitments, faq
+│   ├── hooks/                useSeo
+│   ├── lib/                  cn.js, links.js
+│   ├── pages/                13 routes
+│   ├── App.jsx               routes + code splitting
+│   └── main.jsx              entry point
 └── vercel.json
 ```
 
@@ -234,7 +419,7 @@ campuscreatives/
 | `/` | Home |
 | `/services` | Services overview |
 | `/services/:slug` | Individual service (9 pages) |
-| `/portfolio` | Portfolio with category filters |
+| `/portfolio` | Portfolio with scope and category filters |
 | `/portfolio/:slug` | Project detail |
 | `/about` | About |
 | `/pricing` | Pricing & quotation |
@@ -244,13 +429,14 @@ campuscreatives/
 | `/privacy-policy` | Privacy policy |
 | `/terms-and-conditions` | Terms and conditions |
 | `/*` | Custom 404 |
+| `/api/contact` | Serverless function (not a page) |
 
 ---
 
-## 8. Accessibility and performance
+## 11. Accessibility and performance
 
 - Skip-to-content link, visible focus states, `aria-expanded` / `aria-controls` on all
-  disclosures, `role="alert"` on form errors, and a `sr-only` label on the search input
+  disclosures, `role="alert"` on form errors, and an `sr-only` label on the search input
 - All animation respects `prefers-reduced-motion`, both in CSS and via Motion's
   `useReducedMotion`
 - Route-level code splitting, `loading="lazy"` on below-the-fold images, explicit
@@ -260,5 +446,3 @@ campuscreatives/
 ### Responsive breakpoints checked
 
 320px · 375px · 425px · 768px · 1024px · 1440px · 1920px
-#   C a m p u s c r e a t i v e  
- 

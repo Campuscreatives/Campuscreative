@@ -67,7 +67,7 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '6. Sharing your information',
+    heading: '7. Sharing your information',
     paragraphs: ['We share personal information only in these situations:'],
     list: [
       'With service providers who help us run the business, where they need the information to do so and are bound to protect it.',
@@ -76,14 +76,14 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '7. Data retention and security',
+    heading: '8. Data retention and security',
     paragraphs: [
       'Enquiry information is kept for as long as it is useful to us and you — typically until a project concludes and for a reasonable period afterwards so we can answer questions about it. Client project files are retained for the duration of the engagement and for a reasonable period afterwards for support and handover purposes.',
       'All measures are reasonable and appropriate to the size of our business, but no method of transmission or storage is completely secure. Please do not send us confidential information you would be unhappy to see lost or misdirected.',
     ],
   },
   {
-    heading: '8. Your rights',
+    heading: '9. Your rights',
     paragraphs: [
       'Depending on where you live, you may have the right to ask us to give you a copy of the personal information we hold about you, to correct inaccurate information, to delete information we no longer need, or to object to how we use it.',
       'To make any of these requests, email us. We will respond within the time required by applicable law and will not require an unreasonable amount of information to verify your request.',
@@ -91,12 +91,43 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '9. Children',
+    heading: '10. Children',
     paragraphs: [
       'This website is a business website and is not directed at children. We do not knowingly collect information from anyone under the age of 18.',
     ],
   },
   {
-    heading: '10. Changes to this policy',
+    heading: '11. Changes to this policy',
     paragraphs: [
-      'We may update this policy as the site or our services change. When we do, we will revise the "last updated" date at the bottom of this
+      'We may update this policy as the site or our services change. When we do, we will revise the "last updated" date at the bottom of this page. Material changes affecting how we use your information will be brought to your attention where appropriate.',
+    ],
+  },
+]
+
+export default function PrivacyPolicy() {
+  useSeo({
+    title: 'Privacy Policy',
+    description:
+      'How CampusCreatatives collects, uses and protects the personal information of visitors to campuscreatives.in — including cookies, analytics, third-party services and your rights.',
+    canonical: '/privacy-policy',
+    jsonLd: [
+      breadcrumbSchema([
+        { label: 'Home', to: '/' },
+        { label: 'Privacy Policy', to: '/privacy-policy' },
+      ]),
+    ],
+  })
+
+  return (
+    <LegalPage
+      title="Privacy Policy"
+      description="How we collect, use and protect the information you share with CampusCreatives."
+      updated={UPDATED}
+      sections={SECTIONS}
+      breadcrumbs={[
+        { label: 'Home', to: '/' },
+        { label: 'Privacy Policy', to: '/privacy-policy' },
+      ]}
+    />
+  )
+}
