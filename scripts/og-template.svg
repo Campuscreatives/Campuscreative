@@ -23,27 +23,32 @@
   <circle cx="1090" cy="80" r="220" fill="#3E80B8" opacity="0.28" />
   <circle cx="110" cy="610" r="200" fill="#65A9DD" opacity="0.16" />
 
-  <!-- CC monogram -->
-  <g transform="translate(80 78) scale(0.78)" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 50.85 21.15 A 21 21 0 1 0 50.85 50.85 A 15.77 15.77 0 1 1 52.96 74.92" />
+  <!--
+    CampusCreatives badge.
+    The artwork is injected by scripts/generate-og.mjs as a base64 data URI
+    from public/brand/badge-monogram.png, produced by `npm run logos:prepare`.
+  -->
+  <g transform="translate(80 74)">
+    <rect width="104" height="104" rx="24" fill="#F5F8FC" />
+    <image href="{{MARK_DATA_URI}}" x="6" y="6" width="92" height="92" preserveAspectRatio="xMidYMid meet" />
   </g>
 
-  <!-- Wordmark -->
-  <text x="176" y="118" fill="#FFFFFF" font-size="34" font-weight="800" letter-spacing="-1">Campus<tspan fill="#93C4E8">Creatives</tspan></text>
-  <text x="178" y="148" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">WEBSITE DEVELOPMENT &amp; DIGITAL SERVICES</text>
+  <!-- Descriptor, sitting alongside the badge -->
+  <text x="204" y="118" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">WEBSITE DEVELOPMENT</text>
+  <text x="204" y="146" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">&amp; DIGITAL SERVICES</text>
+  <text x="204" y="176" fill="#DCEBFA" font-size="14" font-weight="400">Coimbatore, Tamil Nadu, India</text>
 
   <!-- Headline -->
-  <text x="80" y="300" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Your Ideas Deserve a</text>
-  <text x="80" y="382" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Powerful Digital Presence.</text>
+  <text x="80" y="320" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Your Ideas Deserve a</text>
+  <text x="80" y="402" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Powerful Digital Presence.</text>
 
   <!-- Supporting line -->
-  <text x="80" y="448" fill="#DCEBFA" font-size="23" font-weight="400">Modern, responsive and creative websites for</text>
-  <text x="80" y="480" fill="#DCEBFA" font-size="23" font-weight="400">individuals, entrepreneurs, startups and businesses.</text>
+  <text x="80" y="468" fill="#DCEBFA" font-size="23" font-weight="400">Modern, responsive and creative websites for</text>
+  <text x="80" y="500" fill="#DCEBFA" font-size="23" font-weight="400">individuals, entrepreneurs, startups and businesses.</text>
 
   <!-- Accent rule -->
-  <rect x="80" y="522" width="180" height="3" rx="1.5" fill="url(#rule)" />
+  <rect x="80" y="540" width="180" height="3" rx="1.5" fill="url(#rule)" />
 
   <!-- Footer -->
-  <text x="80" y="572" fill="#FFFFFF" font-size="19" font-weight="600">campuscreatives.in</text>
-  <text x="300" y="572" fill="#93C4E8" font-size="17" font-weight="400">Coimbatore, Tamil Nadu, India</text>
+  <text x="80" y="590" fill="#FFFFFF" font-size="19" font-weight="600">campuscreatives.in</text>
 </svg>

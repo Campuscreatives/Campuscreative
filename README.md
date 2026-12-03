@@ -146,13 +146,46 @@ All of them honour `prefers-reduced-motion` and fall back to a static lockup.
 
 | File | Purpose |
 |---|---|
-| `public/brand/cc-mark.svg` | The mark, navy, transparent background |
-| `public/brand/cc-mark-dark.svg` | The mark, white, for dark backgrounds |
+| `public/brand/cc-mark.svg` | The CC mark, navy, transparent background |
+| `public/brand/cc-mark-dark.svg` | The CC mark, white, for dark backgrounds |
 | `public/brand/cc-mark-mono.svg` | Single-colour, for print |
-| `public/brand/cc-monogram.svg` | The mark inside a navy tile |
+| `public/brand/cc-monogram.svg` | The CC mark inside a navy tile |
 | `public/brand/cc-instagram.svg` | 1:1, circular-safe profile icon |
 | `public/brand/brand-sheet.svg` | The full brand presentation board |
-| `public/favicon.svg` | Browser favicon |
+| `public/brand/badge-monogram.png` | The original badge, square, transparent |
+| `public/brand/badge-horizontal.png` | The original badge, wide, transparent |
+| `public/favicon.png` | Browser tab icon — the badge, 512px |
+| `public/favicon.svg` | Browser tab icon — the badge, self-contained SVG |
+
+### Which logo the site shows
+
+The website runs on the **original CampusCreatives badge artwork**. The CC
+"Linked Crescents" identity is kept as a complete alternative, switched with one
+value in `src/config/site.js`:
+
+```js
+export const LOGO_SOURCE = 'badge'   // 'badge' | 'identity'
+```
+
+| Value | Navbar & footer | Favicon | Loading animation | Instagram |
+|---|---|---|---|---|
+| `'badge'` | The badge on a navy tile + the name beside it | The badge on a navy tile | Badge fades and scales in | The badge |
+| `'identity'` | The vector CC mark + live-text wordmark | The CC mark | Both arcs draw in | The badge |
+
+In `'badge'` mode the badge always sits on a **navy tile**. The badge artwork is
+cream, and a cream disc on a white navbar all but disappears — the tile gives
+it strong contrast in the navbar, in the browser tab, and on the dark footer
+alike. The readable "CampusCreatives" name sits beside the mark, because the
+retro script inside the badge is illegible below about 40px.
+
+The badge is raster artwork, so its loading animation preserves the original
+image exactly and animates only its entrance.
+
+**The badge files are generated, then committed.** `npm run logos:prepare`
+exports them from `public/logo/` into `public/brand/`, and `npm run og` renders
+the favicon, the Apple touch icon and the social preview card from the same
+source. Run `npm run og` before committing so the deployed site has them — it
+runs both steps for you.
 
 ### Colour
 
@@ -347,6 +380,35 @@ npm i -g vercel
 vercel
 vercel --prod
 ```
+
+### Auto-deploy via GitHub Actions (recommended)
+
+`.github/workflows/deploy.yml` deploys on every push to `main`. It authenticates
+with a **token** rather than a user session, so it is unaffected by Vercel's
+commit-author check — which is what blocks auto-deploys on a private repository
+under the Hobby plan.
+
+**One-time setup.** In GitHub → your repo → **Settings → Secrets and variables
+→ Actions**:
+
+*Secrets* tab — add:
+
+| Name | Value |
+|---|---|
+| `VERCEL_TOKEN` | a token from <https://vercel.com/account/tokens> |
+| `VERCEL_ORG_ID` | `orgId` in `.vercel/project.json` (after `npx vercel link`) |
+| `VERCEL_PROJECT_ID` | `projectId` in `.vercel/project.json` |
+
+*Variables* tab — add:
+
+| Name | Value |
+|---|---|
+| `DEPLOY_ENABLED` | `true` |
+| `VITE_GA_MEASUREMENT_ID` | your GA4 ID, or leave empty |
+
+`DEPLOY_ENABLED` exists because the `secrets` context is not permitted in a
+step-level `if`. Until it is set, the workflow still runs the build — so a
+broken build is caught — but skips the deployment, and the run explains why.
 
 ### Connecting the domain
 

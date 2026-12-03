@@ -50,6 +50,36 @@ export const SITE = {
   founderExperience: '1 year of MERN Stack development experience',
 }
 
+/**
+ * Which logo the website interface uses.
+ *
+ *   'identity' → the CC monogram (the "Linked Crescents") built in `src/brand/`.
+ *                 Vector, recolourable, animatable, crisp at 16px.
+ *   'badge'    → the original CampusCreatives badge artwork from `public/logo/`,
+ *                 exported to web-ready PNG and WebP by `npm run logos:prepare`.
+ *
+ * Flip this one value to move the whole site between the two identities.
+ * The Instagram profile image stays on the badge either way.
+ */
+export const LOGO_SOURCE = 'badge'
+
+export const LOGO_ASSETS = {
+  identity: {
+    favicon: '/favicon.svg',
+    appleTouchIcon: '/apple-touch-icon.png',
+  },
+  badge: {
+    /** Circular "Retro Tech" badge — 1:1, works as a navbar mark and a favicon. */
+    monogram: '/brand/badge-monogram.webp',
+    monogramPng: '/brand/badge-monogram.png',
+    favicon: '/favicon.png',
+    appleTouchIcon: '/apple-touch-icon.png',
+    /** Landscape "Logo Badge" — wide, with the tagline. For large placements. */
+    horizontal: '/brand/badge-horizontal.webp',
+    horizontalPng: '/brand/badge-horizontal.png',
+  },
+}
+
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services', hasDropdown: true },

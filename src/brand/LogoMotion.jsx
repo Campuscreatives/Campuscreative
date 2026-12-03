@@ -27,6 +27,7 @@
 
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '../lib/cn.js'
+import { LOGO_ASSETS, LOGO_SOURCE } from '../config/site.js'
 import { CC_ARC_LARGE, CC_ARC_SMALL, CC_VIEWBOX } from './CCMark.jsx'
 import Wordmark from './Wordmark.jsx'
 
@@ -245,6 +246,31 @@ export function LogoLoop({ className, markSize = 'h-8 w-8', tone = 'dark' }) {
  */
 export function LogoLoader({ className, markSize = 'h-14 w-14', tone = 'dark' }) {
   const reduceMotion = useReducedMotion()
+
+  // The badge is raster artwork, so it cannot be drawn on with a stroke.
+  // Instead its entrance is animated — the original artwork is preserved
+  // exactly, and only the arrival is animated.
+  if (LOGO_SOURCE === 'badge') {
+    return (
+      <span className={cn('inline-flex flex-col items-center gap-3', className)}>
+        <motion.span
+          className="grid h-20 w-20 place-items-center overflow-hidden rounded-[26%] bg-brand-900 p-2"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+        >
+          <img
+            src={LOGO_ASSETS.badge.monogram}
+            alt="CampusCreatives"
+            width="64"
+            height="64"
+            className="h-full w-full object-contain"
+          />
+        </motion.span>
+        <span className="sr-only">Loading…</span>
+      </span>
+    )
+  }
 
   if (reduceMotion) {
     return (

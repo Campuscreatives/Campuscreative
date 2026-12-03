@@ -3,7 +3,7 @@ import { ArrowRight, Gauge, Layers, Search } from 'lucide-react'
 import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import CCMark from '../../brand/CCMark.jsx'
-import { CTA } from '../../config/site.js'
+import { CTA, LOGO_ASSETS, LOGO_SOURCE } from '../../config/site.js'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -40,7 +40,19 @@ function BrowserMockup({ reduceMotion }) {
         {/* Fake page */}
         <div className="space-y-3 bg-white p-5">
           <div className="flex items-center justify-between">
-            <CCMark className="h-6 w-6 text-brand-900" />
+            {LOGO_SOURCE === 'badge' ? (
+              <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-[26%] bg-brand-900 p-1">
+                <img
+                  src={LOGO_ASSETS.badge.monogram}
+                  alt="CampusCreatives"
+                  width="24"
+                  height="24"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            ) : (
+              <CCMark className="h-6 w-6 text-brand-900" />
+            )}
             <div className="flex gap-2">
               <div className="h-2 w-10 rounded-full bg-line" />
               <div className="h-2 w-10 rounded-full bg-line" />

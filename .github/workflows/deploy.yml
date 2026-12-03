@@ -42,10 +42,14 @@ jobs:
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
 
       # The build above has already passed, so a broken build can never
-      # reach production. This step only runs once the secrets exist, which
-      # keeps the first pushes green while they are being set up.
+      # reach production.
+      #
+      # The `secrets` context is not available in a step-level `if`, so the
+      # opt-in is driven by a repository *variable* instead. Set
+      # DEPLOY_ENABLED to "true" once the three secrets below are in place;
+      # until then the build still runs (and stays green) but nothing ships.
       - name: Deploy to Vercel
-        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        if: ${{ vars.DEPLOY_ENABLED == 'true' }}
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -53,3 +57,15 @@ jobs:
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           vercel-args: '--prod --yes'
           working-directory: .
+
+      - name: Explain a skipped deploy
+        if: ${{ vars.DEPLOY_ENABLED != 'true' }}
+        run: |
+          echo "Build succeeded, deployment skipped."
+          echo ""
+          echo "To enable deployment, add these repository secrets under"
+          echo "Settings -> Secrets and variables -> Actions:"
+          echo "  VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID"
+          echo ""
+          echo "Then add the repository variable DEPLOY_ENABLED = true under"
+          echo "Settings -> Secrets and variables -> Actions -> Variables tab."

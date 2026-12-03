@@ -264,14 +264,42 @@ async function prepare() {
         .toFile(join(OUT_DIR, `${slug}-${size}.png`))
     }
 
-    // 4. The square 1:1 asset is the Instagram profile candidate.
+    // 4. Stable, committed copies in public/brand/.
+    //
+    //    The square 1:1 badge becomes the monogram (navbar mark, favicon,
+    //    Instagram avatar). The landscape badge becomes the horizontal
+    //    lockup (footer, wide placements).
+    //
+    //    These live in public/brand/ rather than public/logo/derived/ so they
+    //    are committed to git and ship with the deployment.
     const header = readPngHeader(readFileSync(logo.file))
     const isSquare = header && Math.abs(header.width - header.height) <= header.width * 0.05
 
-    if (isSquare) {
-      const brandDir = resolve(OUT_DIR, '../../brand')
-      mkdirSync(brandDir, { recursive: true })
+    const brandDir = resolve(OUT_DIR, '../../brand')
+    mkdirSync(brandDir, { recursive: true })
 
+    const stem = isSquare ? 'badge-monogram' : 'badge-horizontal'
+
+    await sharp(await transparent.toBuffer())
+      .resize(isSquare ? 512 : 1000, isSquare ? 512 : 667, {
+        fit: 'contain',
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .png({ compressionLevel: 9 })
+      .toFile(join(brandDir, `${stem}.png`))
+
+    await sharp(await transparent.toBuffer())
+      .webp({ quality: 90 })
+      .toFile(join(brandDir, `${stem}.webp`))
+
+    if (isSquare) {
+      // 512px square for the Apple touch icon and the Instagram avatar.
+      await sharp(await transparent.toBuffer())
+        .resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+        .png({ compressionLevel: 9 })
+        .toFile(join(brandDir, 'badge-monogram-512.png'))
+
+      // The Instagram profile image.
       await sharp(await transparent.toBuffer())
         .resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
         .png({ compressionLevel: 9 })
@@ -281,7 +309,11 @@ async function prepare() {
         .webp({ quality: 90 })
         .toFile(join(brandDir, 'instagram-profile.webp'))
 
+      console.log(`    monogram       → public/brand/badge-monogram.png / .webp`)
+      console.log(`    apple icon     → public/brand/badge-monogram-512.png`)
       console.log(`    instagram      → public/brand/instagram-profile.png (512)`)
+    } else {
+      console.log(`    horizontal     → public/brand/badge-horizontal.png / .webp`)
     }
 
     const original = formatBytes(logo.bytes)

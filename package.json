@@ -12,7 +12,7 @@
     "build": "npm run sitemap && vite build",
     "preview": "vite preview",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "og": "node scripts/generate-og.mjs",
+    "og": "node scripts/logo-assets.mjs prepare && node scripts/generate-og.mjs",
     "logos": "node scripts/logo-assets.mjs inspect",
     "logos:prepare": "node scripts/logo-assets.mjs prepare"
   },
