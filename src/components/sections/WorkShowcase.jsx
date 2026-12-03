@@ -7,6 +7,7 @@ import Section from '../ui/Section.jsx'
 import Button from '../ui/Button.jsx'
 import Badge from '../ui/Badge.jsx'
 import { BrowserWindow, Laptop } from '../visual/DeviceFrame.jsx'
+import DemoPreview from '../visual/DemoPreview.jsx'
 import { allProjects } from '../../data/portfolio.js'
 
 /**
@@ -158,7 +159,13 @@ export default function WorkShowcase() {
       <div className="mt-20">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="font-display text-xl font-bold text-ink">Everything else</h3>
+            <div className="max-w-xl">
+              <h3 className="font-display text-xl font-bold text-ink">Concepts we have drawn</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+                Design and build ideas, made to show how we would approach a project of that
+                shape. They are not client work, and no live site is attached to them.
+              </p>
+            </div>
             <Link
               to="/portfolio"
               className="inline-flex items-center gap-1.5 font-display text-[0.9375rem] font-semibold text-brand-700 transition-colors hover:text-brand-900"
@@ -172,44 +179,45 @@ export default function WorkShowcase() {
         <div
           ref={trackRef}
           onScroll={updateEdges}
-          className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:px-[max(2rem,calc((100vw-1200px)/2))] [&::-webkit-scrollbar]:hidden"
+          className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:scroll-px-[calc((100vw_-_1200px)/2_+_2rem)] lg:px-[calc((100vw_-_1200px)/2_+_2rem)] [&::-webkit-scrollbar]:hidden"
         >
           {demos.map((project) => (
             <article
               key={project.slug}
-              className="group w-[78vw] shrink-0 snap-start overflow-hidden rounded-card border border-line bg-canvas sm:w-[380px]"
+              className="group flex w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-line bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift sm:w-[380px]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-brand-900">
-                <div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-                    backgroundSize: '36px 36px',
-                  }}
-                  aria-hidden="true"
-                />
-                <span className="absolute inset-0 grid place-items-center font-display text-4xl font-extrabold text-white/25">
-                  {(project.title ?? '')
-                    .split(' ')
-                    .slice(0, 2)
-                    .map((word) => word[0])
-                    .join('')
-                    .toUpperCase()}
-                </span>
+              {/* The concept, drawn as a small interface */}
+              <div className="relative h-[218px] overflow-hidden border-b border-line bg-white">
+                <DemoPreview slug={project.slug} title={project.title} />
               </div>
 
-              <div className="p-5">
-                <Badge tone="demo">Demo concept</Badge>
+              <div className="flex flex-1 flex-col p-5">
+                <Badge tone="demo" className="self-start">
+                  Demo concept
+                </Badge>
+
                 <h4 className="mt-2.5 font-display text-[1.0625rem] leading-snug font-bold text-ink">
                   {project.title}
                 </h4>
+
                 <p className="mt-2 line-clamp-3 text-[0.875rem] leading-relaxed text-ink-soft">
                   {project.description}
                 </p>
+
+                <ul className="mt-3.5 flex flex-wrap gap-1.5">
+                  {project.tech.slice(0, 3).map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-md bg-white px-2 py-0.5 font-display text-[0.6875rem] font-medium text-ink-faint"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
                 <Link
                   to={`/portfolio/${project.slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 font-display text-[0.8125rem] font-semibold text-brand-700"
+                  className="mt-auto inline-flex items-center gap-1.5 pt-5 font-display text-[0.8125rem] font-semibold text-brand-700 transition-colors group-hover:text-brand-900"
                 >
                   See the concept
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

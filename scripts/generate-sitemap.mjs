@@ -46,6 +46,9 @@ const urls = [
     priority: '0.7',
   })),
   { loc: '/contact', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/demo/api', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/demo/crm', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/demo/hrm', changefreq: 'monthly', priority: '0.7' },
   { loc: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
   { loc: '/terms-and-conditions', changefreq: 'yearly', priority: '0.3' },
 ]

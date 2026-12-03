@@ -10,7 +10,7 @@ import { WhatsAppIcon } from '../shared/BrandIcons.jsx'
  * end of the page rather than another white band.
  */
 export default function CTABand({
-  title = 'Ready to Take Your Business Online?',
+  title = "Let's build something great.",
   description = 'Tell us what you are planning. We will give you an honest view of what it takes, how long it takes and what it costs, before you commit to anything.',
   primaryLabel = CTA.project.label,
   primaryTo = CTA.project.to,

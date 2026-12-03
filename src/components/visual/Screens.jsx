@@ -152,97 +152,6 @@ export function CommerceScreen() {
   )
 }
 
-/** A CRM pipeline. An interface concept. */
-export function CrmScreen() {
-  const columns = [
-    { label: 'New', cards: [{ name: 'Asha Textiles', value: '₹85k' }, { name: 'Nova Labs', value: '₹40k' }] },
-    { label: 'Proposal', cards: [{ name: 'Keystone Co.', value: '₹120k' }] },
-  ]
-
-  return (
-    <div className="flex h-full w-full flex-col bg-[#0b1220] text-white">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-3 py-2.5">
-        <span className="font-display text-[0.7rem] font-semibold text-white/90">Pipeline</span>
-        <ConceptTag />
-      </div>
-
-      <div className="flex min-h-0 flex-1 gap-3 p-3">
-        {columns.map((column) => (
-          <div key={column.label} className="min-w-0 flex-1">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-[0.62rem] font-semibold text-white/75">{column.label}</span>
-              <span className="text-[0.55rem] text-white/40">{column.cards.length}</span>
-            </div>
-            <div className="space-y-2">
-              {column.cards.map((card) => (
-                <div
-                  key={card.name}
-                  className="rounded-md border border-white/12 bg-white/[0.06] p-2.5"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="h-4 w-4 shrink-0 rounded-full bg-brand-400/70" />
-                    <span className="truncate text-[0.62rem] font-medium text-white/90">
-                      {card.name}
-                    </span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between">
-                    <span className="h-1.5 w-10 rounded-full bg-white/25" />
-                    <span className="text-[0.58rem] font-semibold text-brand-300">{card.value}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/** An HR dashboard. An interface concept. */
-export function HrmScreen() {
-  const bars = [42, 66, 58, 84, 72, 90, 76]
-
-  return (
-    <div className="flex h-full w-full flex-col bg-[#0c1118] text-white">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-3 py-2.5">
-        <span className="font-display text-[0.7rem] font-semibold text-white/90">People</span>
-        <ConceptTag />
-      </div>
-
-      <div className="grid shrink-0 grid-cols-3 gap-2.5 p-3">
-        {[
-          { label: 'On site', value: '38' },
-          { label: 'On leave', value: '4' },
-          { label: 'Open roles', value: '6' },
-        ].map((stat) => (
-          <div key={stat.label} className="rounded-md border border-white/10 bg-white/[0.05] p-2.5">
-            <p className="font-display text-[1.1rem] font-bold leading-none text-white">
-              {stat.value}
-            </p>
-            <p className="mt-1.5 text-[0.55rem] text-white/55">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mx-3 flex min-h-0 flex-1 items-end gap-2 rounded-md border border-white/10 bg-white/[0.04] p-3">
-        {bars.map((height, index) => (
-          <div
-            key={index}
-            className="flex-1 rounded-t-[3px] bg-linear-to-t from-brand-700 to-brand-400"
-            style={{ height: `${height}%`, opacity: 0.5 + index * 0.07 }}
-          />
-        ))}
-      </div>
-
-      <div className="flex shrink-0 items-center justify-between px-3 py-2.5 text-[0.58rem] text-white/50">
-        <span>Attendance, last seven days</span>
-        <span className="font-semibold text-brand-300">94%</span>
-      </div>
-    </div>
-  )
-}
-
 /** An analytics panel. An interface concept. */
 export function AnalyticsScreen() {
   return (
@@ -289,46 +198,6 @@ export function AnalyticsScreen() {
 
       <div className="shrink-0 px-3 py-2.5 text-[0.58rem] text-white/50">
         Enquiries by week, from the form on this site
-      </div>
-    </div>
-  )
-}
-
-/** A code editor. An interface concept. */
-export function CodeScreen() {
-  const lines = [
-    { indent: 0, text: "export async function send(form) {", tone: 'text-brand-200' },
-    { indent: 1, text: "const payload = validate(form);", tone: 'text-white/75' },
-    { indent: 1, text: "if (!payload.ok) return payload;", tone: 'text-white/75' },
-    { indent: 1, text: "", tone: '' },
-    { indent: 1, text: "await fetch('/api/contact', {", tone: 'text-white/75' },
-    { indent: 2, text: "method: 'POST',", tone: 'text-amber-200/85' },
-    { indent: 2, text: "headers: { 'Content-Type': 'application/json' },", tone: 'text-amber-200/85' },
-    { indent: 2, text: "body: JSON.stringify(payload.data),", tone: 'text-amber-200/85' },
-    { indent: 1, text: "});", tone: 'text-white/75' },
-    { indent: 0, text: "}", tone: 'text-brand-200' },
-  ]
-
-  return (
-    <div className="flex h-full w-full flex-col bg-[#0d1117] text-white">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-3 py-2.5">
-        <span className="font-display text-[0.7rem] font-semibold text-white/90">api/contact.js</span>
-        <ConceptTag />
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col justify-center gap-1 px-3 py-2">
-        {lines.map((line, index) => (
-          <p
-            key={index}
-            className={cn('truncate font-mono text-[0.6rem] leading-[1.6]', line.tone)}
-            style={{ paddingLeft: `${line.indent * 14}px` }}
-          >
-            {line.text || ' '}
-          </p>
-        ))}
-      </div>
-      <div className="flex shrink-0 items-center justify-between border-t border-white/10 px-3 py-2 text-[0.55rem] text-white/40">
-        <span>JavaScript</span>
-        <span className="text-brand-300">Node.js</span>
       </div>
     </div>
   )
@@ -398,6 +267,150 @@ export function AutomationScreen() {
             <span className="pt-0.5 text-[0.68rem] text-white/85">{step.label}</span>
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+/** A design canvas: a wireframe on a board, with the palette beside it. */
+export function DesignScreen() {
+  const swatches = ['#102c50', '#245b91', '#65a9dd', '#dcebfa', '#f5f8fc', '#14243a']
+
+  return (
+    <div className="flex h-full w-full flex-col bg-[#0d1117] text-white">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-3 py-2.5">
+        <span className="font-display text-[0.7rem] font-semibold text-white/90">Design board</span>
+        <ConceptTag />
+      </div>
+
+      <div className="flex min-h-0 flex-1 gap-3 p-3">
+        {/* The canvas */}
+        <div className="relative flex min-w-0 flex-1 items-center justify-center rounded-md border border-white/10 bg-[#141a24] p-3">
+          <div className="grid h-full w-full grid-cols-5 gap-2">
+            {/* A phone wireframe */}
+            <div className="col-span-2 flex flex-col gap-2">
+              <div className="h-2 w-3/4 rounded-full bg-white/25" />
+              <div className="aspect-[3/2] rounded bg-white/12" />
+              <div className="h-1.5 w-full rounded-full bg-white/15" />
+              <div className="h-1.5 w-4/5 rounded-full bg-white/15" />
+              <div className="mt-auto h-4 w-full rounded bg-brand-500/70" />
+            </div>
+            {/* A desktop wireframe */}
+            <div className="col-span-3 flex flex-col gap-2">
+              <div className="flex gap-1.5">
+                <div className="h-2 w-1/2 rounded-full bg-white/25" />
+                <div className="h-2 w-1/4 rounded-full bg-white/12" />
+              </div>
+              <div className="aspect-[16/8] rounded bg-white/12" />
+              <div className="grid flex-1 grid-cols-3 gap-1.5">
+                <div className="rounded bg-white/10" />
+                <div className="rounded bg-white/10" />
+                <div className="rounded bg-brand-500/50" />
+              </div>
+            </div>
+          </div>
+
+          {/* The selection box, so it reads as a design tool */}
+          <span
+            className="pointer-events-none absolute inset-3 rounded border border-brand-400/70"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* The palette */}
+        <div className="flex w-[26%] shrink-0 flex-col gap-2">
+          <p className="text-[0.55rem] tracking-[0.08em] text-white/45 uppercase">Palette</p>
+          <div className="flex flex-col gap-1.5">
+            {swatches.map((colour) => (
+              <span
+                key={colour}
+                className="h-5 rounded-[3px]"
+                style={{ backgroundColor: colour }}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+          <p className="mt-auto text-[0.5rem] leading-tight text-white/35">
+            Six colours, checked for contrast
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** A brand kit: the mark, the palette and two post templates. */
+export function BrandScreen() {
+  const swatches = [
+    { name: 'Navy', value: '#102c50' },
+    { name: 'Blue', value: '#245b91' },
+    { name: 'Accent', value: '#65a9dd' },
+    { name: 'Paper', value: '#f5f8fc' },
+  ]
+
+  return (
+    <div className="flex h-full w-full flex-col bg-[#0b1220] text-white">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-3 py-2.5">
+        <span className="font-display text-[0.7rem] font-semibold text-white/90">Brand kit</span>
+        <ConceptTag />
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-5 gap-3 p-3">
+        {/* The lockup */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <div className="flex flex-1 items-center justify-center rounded-md border border-white/10 bg-[#f5f8fc] p-3">
+            <div className="text-center">
+              <div className="mx-auto grid h-8 w-8 place-items-center rounded-full bg-brand-900 font-display text-[0.6rem] font-bold text-white">
+                CC
+              </div>
+              <p className="mt-1.5 font-display text-[0.62rem] font-bold tracking-tight text-brand-900">
+                CampusCreatives
+              </p>
+              <p className="text-[0.4rem] tracking-[0.14em] text-brand-500 uppercase">
+                Digital studio
+              </p>
+            </div>
+          </div>
+
+          <div className="grid shrink-0 grid-cols-4 gap-1.5">
+            {swatches.map((swatch) => (
+              <div key={swatch.value}>
+                <span
+                  className="block h-6 rounded-[3px]"
+                  style={{ backgroundColor: swatch.value }}
+                  aria-hidden="true"
+                />
+                <span className="mt-1 block truncate text-[0.42rem] text-white/40">
+                  {swatch.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Post templates */}
+        <div className="col-span-3 flex flex-col gap-2">
+          <p className="text-[0.55rem] tracking-[0.08em] text-white/45 uppercase">
+            Social templates
+          </p>
+          <div className="grid flex-1 grid-cols-2 gap-2">
+            <div className="flex flex-col justify-between rounded-md border border-white/10 bg-brand-900 p-2.5">
+              <span className="font-display text-[0.55rem] font-bold leading-tight text-white">
+                Made to order in Coimbatore
+              </span>
+              <span className="mt-1 block h-3 w-10 rounded bg-brand-400" />
+            </div>
+            <div className="flex flex-col justify-between rounded-md border border-white/10 bg-[#f5f8fc] p-2.5">
+              <span className="font-display text-[0.55rem] font-bold leading-tight text-brand-900">
+                New collection
+              </span>
+              <span className="mt-1 block h-3 w-10 rounded bg-brand-900" />
+            </div>
+          </div>
+          <p className="shrink-0 text-[0.5rem] text-white/40">
+            Every post on the same set of parts
+          </p>
+        </div>
       </div>
     </div>
   )

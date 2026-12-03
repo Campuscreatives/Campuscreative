@@ -20,6 +20,12 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'))
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
+// The product demos. They sit outside the site layout on purpose: each one
+// opens as a full-screen application rather than as a page of the website.
+const ApiDemo = lazy(() => import('./demos/api/ApiDemo.jsx'))
+const CrmDemo = lazy(() => import('./demos/crm/CrmDemo.jsx'))
+const HrmDemo = lazy(() => import('./demos/hrm/HrmDemo.jsx'))
+
 function RouteFallback() {
   return (
     <div
@@ -53,6 +59,13 @@ export default function App() {
             <Route path="terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="*" element={<NotFound />} />
           </Route>
+
+          {/* The product demos. Outside the site layout on purpose: each one
+              opens as a full-screen application rather than a page of the
+              website, with its own sidebar and its own navigation. */}
+          <Route path="demo/api" element={<ApiDemo />} />
+          <Route path="demo/crm" element={<CrmDemo />} />
+          <Route path="demo/hrm" element={<HrmDemo />} />
         </Routes>
       </Suspense>
     </>

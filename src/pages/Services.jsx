@@ -39,7 +39,7 @@ export default function Services() {
       <PageHero
         eyebrow="Our services"
         title="Everything you need to build a website that works."
-        description="Six service areas, each with a clear scope, an agreed price and a delivery process you can follow. Start with the one that matches where you are right now."
+        description="Ten service areas, each with a clear scope, an agreed price and a delivery process you can follow. Start with the one that matches where you are right now."
         breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">

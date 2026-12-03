@@ -2,10 +2,12 @@ import Hero from '../components/sections/Hero.jsx'
 import ScrollStory from '../components/sections/ScrollStory.jsx'
 import Intro from '../components/sections/Intro.jsx'
 import ServicesShowcase from '../components/sections/ServicesShowcase.jsx'
+import SoftwareProducts from '../components/sections/SoftwareProducts.jsx'
 import WorkShowcase from '../components/sections/WorkShowcase.jsx'
+import Process from '../components/sections/Process.jsx'
 import GlobalCoverage from '../components/sections/GlobalCoverage.jsx'
 import WhyUs from '../components/sections/WhyUs.jsx'
-import Process from '../components/sections/Process.jsx'
+import TechStack from '../components/sections/TechStack.jsx'
 import Commitment from '../components/sections/Commitment.jsx'
 import BlogPreview from '../components/sections/BlogPreview.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
@@ -27,10 +29,12 @@ export default function Home() {
       <ScrollStory />
       <Intro />
       <ServicesShowcase />
+      <SoftwareProducts />
       <WorkShowcase />
+      <Process />
       <GlobalCoverage />
       <WhyUs />
-      <Process />
+      <TechStack />
       <Commitment />
       <BlogPreview />
       <CTABand

@@ -602,8 +602,40 @@ comments at the top of `scripts/screenshot.mjs` for the full set of options.
 | `/contact` | Contact with the enquiry form |
 | `/privacy-policy` | Privacy policy |
 | `/terms-and-conditions` | Terms and conditions |
+| `/demo/api` | Product demo — API explorer |
+| `/demo/crm` | Product demo — CRM workspace |
+| `/demo/hrm` | Product demo — HRM workspace |
 | `/*` | Custom 404 |
 | `/api/contact` | Serverless function (not a page) |
+
+### The product demos
+
+The three demo routes are working applications, not screenshots. They are built
+in `src/demos/` and share a small design system in `src/demos/shared/`:
+
+- `shared/DemoShell.jsx` — the full-screen application shell (fixed navy
+  sidebar, top bar, content region)
+- `shared/ui.jsx` — panels, stat cards, status pills, tables, form controls
+- `shared/charts.jsx` — the SVG charts (donut, bar, line, sparkline), drawn in
+  the brand palette so no charting library is needed
+- `shared/Overlay.jsx` — modals and drawers
+- `shared/Toast.jsx` — the toast provider
+- `shared/useStore.js` — `usePersistentState` (local storage, namespaced under
+  `cc-demo:`) and `useLiveFeed` (the simulated activity stream)
+
+They deliberately sit outside the site layout in `src/App.jsx`, so each one
+opens as an application rather than as a page of the marketing site.
+
+**Everything in the demos is sample data.** The API explorer talks to
+`sandbox.js`, a simulated backend that runs in the browser and never touches a
+network. The CRM and HRM demos keep their state in local storage only. Nothing
+a visitor does in a demo can reach a live system, and no client record is
+exposed.
+
+The API explorer can point at a real API, but only if `VITE_DEMO_API_BASE` is
+set to a URL that is safe to call from a public browser. It is unset by
+default, and the site's own `/api/contact` function is never a valid target
+for it.
 
 ---
 

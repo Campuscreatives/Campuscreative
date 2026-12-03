@@ -132,6 +132,15 @@ try {
   await send('Page.enable')
   await send('Runtime.enable')
 
+  // Set the viewport before anything is measured or scrolled, so a later
+  // reflow cannot move the page out from under the shot.
+  await send('Emulation.setDeviceMetricsOverride', {
+    width,
+    height: viewportHeight,
+    deviceScaleFactor: 1,
+    mobile: false,
+  })
+
   // Wait for the document to finish, then give lazy images a moment.
   for (let attempt = 0; attempt < 40; attempt += 1) {
     const ready = await evaluate('document.readyState')
@@ -142,11 +151,11 @@ try {
 
   // Scroll the whole page so anything lazy-loaded has rendered.
   await evaluate(`(async () => {
-    const step = window.innerHeight;
+    const step = Math.round(window.innerHeight * 0.8);
     const max = document.body.scrollHeight;
-    for (let y = 0; y < Math.min(max, 6000); y += step) {
+    for (let y = 0; y < max; y += step) {
       window.scrollTo(0, y);
-      await new Promise(r => setTimeout(r, 120));
+      await new Promise(r => setTimeout(r, 90));
     }
     window.scrollTo(0, 0);
     await new Promise(r => setTimeout(r, 300));
@@ -187,6 +196,7 @@ try {
   if (evalArg) {
     const result = await evaluate(evalArg.slice('--eval='.length))
     console.log(typeof result === 'string' ? result : JSON.stringify(result, null, 1))
+    await sleep(1400)
   }
 
   if (hideText) {
@@ -250,17 +260,17 @@ try {
   const pageHeight = await evaluate(
     'Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)',
   )
-  const height = fullPage
-    ? Math.min(pageHeight, 4000)
-    : Math.min(viewportHeight, pageHeight)
+  const height = fullPage ? Math.min(pageHeight, 4000) : Math.min(viewportHeight, pageHeight)
 
-  await send('Emulation.setDeviceMetricsOverride', {
-    width,
-    height,
-    deviceScaleFactor: 1,
-    mobile: false,
-  })
-  await sleep(800)
+  if (fullPage) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    })
+    await sleep(800)
+  }
 
   const shot = await send('Page.captureScreenshot', {
     format: 'png',

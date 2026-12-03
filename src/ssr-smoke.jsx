@@ -24,6 +24,10 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsAndConditions from './pages/TermsAndConditions.jsx'
 import NotFound from './pages/NotFound.jsx'
 
+import ApiDemo from './demos/api/ApiDemo.jsx'
+import CrmDemo from './demos/crm/CrmDemo.jsx'
+import HrmDemo from './demos/hrm/HrmDemo.jsx'
+
 import { services } from './data/services.js'
 import { posts } from './data/blog.js'
 import { projects } from './data/portfolio.js'
@@ -51,6 +55,9 @@ const CASES = [
     '/blog/:slug',
   ]),
   ['/contact', <Contact key="contact" />, '/contact'],
+  ['/demo/api', <ApiDemo key="demo-api" />, '/demo/api'],
+  ['/demo/crm', <CrmDemo key="demo-crm" />, '/demo/crm'],
+  ['/demo/hrm', <HrmDemo key="demo-hrm" />, '/demo/hrm'],
   ['/privacy-policy', <PrivacyPolicy key="privacy" />, '/privacy-policy'],
   ['/terms-and-conditions', <TermsAndConditions key="terms" />, '/terms-and-conditions'],
   ['/nope', <NotFound key="404" />, '*'],

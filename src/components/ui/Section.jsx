@@ -5,6 +5,7 @@ const TONES = {
   white: 'bg-white',
   brand: 'bg-brand-50',
   dark: 'bg-brand-900 text-white',
+  night: 'bg-night text-white',
   none: '',
 }
 

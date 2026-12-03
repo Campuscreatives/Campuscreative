@@ -84,6 +84,20 @@ export const serviceCategories = [
     ],
   },
   {
+    key: 'UI/UX Design',
+    label: 'UI/UX Design',
+    summary:
+      'Screens that work before they look good, and look good once they work.',
+    items: [
+      'Website UI design',
+      'Dashboard design',
+      'Responsive interfaces',
+      'User experience optimisation',
+      'Wireframes and prototypes',
+      'Design systems',
+    ],
+  },
+  {
     key: 'Custom Software',
     label: 'Custom Software Development',
     summary:
@@ -108,6 +122,20 @@ export const serviceCategories = [
       'Automatic reporting',
       'Human approval steps',
       'System integrations',
+    ],
+  },
+  {
+    key: 'Digital Branding',
+    label: 'Digital Branding',
+    summary:
+      'The set of decisions that make your work recognisable everywhere it appears.',
+    items: [
+      'Brand identity',
+      'Logo design',
+      'Social media creatives',
+      'Digital marketing assets',
+      'Brand guidelines',
+      'Social media templates',
     ],
   },
   {
@@ -1631,6 +1659,352 @@ const SERVICE_LIST = [
       },
     ],
   },
+
+  {
+    slug: 'ui-ux-design',
+    title: 'UI/UX Design',
+    shortTitle: 'UI/UX Design',
+    icon: 'Palette',
+    category: 'UI/UX Design',
+    featured: true,
+    tagline:
+      'Design that answers the question before it gets asked.',
+    metaDescription:
+      'UI and UX design from CampusCreatives in Coimbatore. Website interface design, dashboard design, responsive interfaces and user experience work that makes software easier to use.',
+    overview: [
+      'A screen that looks good and one that works are not always the same thing. We design for the second and let the first follow from it.',
+      'We start by working out what someone is trying to do on each screen, what they already know, and what happens when they get it wrong. Then we design the shortest path between the two.',
+      'You get working files and a build that matches them. If you are having a website built as well, the design carries straight through into the build, with nothing lost in the handover.',
+    ],
+    problems: [
+      {
+        title: 'Nobody knows where to click',
+        description:
+          'When two things look the same and neither looks like a button, people leave. Clear hierarchy fixes most of this on its own.',
+      },
+      {
+        title: 'The form asks for too much',
+        description:
+          'Long forms with fields that are not obviously needed are the most common reason people abandon a checkout or an enquiry.',
+      },
+      {
+        title: 'It only makes sense to you',
+        description:
+          'A layout that is obvious to the person who built it is often confusing to everyone else. Design is tested with people who were not in the conversation.',
+      },
+      {
+        title: 'The dashboard is a wall of numbers',
+        description:
+          'Charts and totals with nothing to act on. A dashboard should tell you what changed and what to do about it.',
+      },
+    ],
+    features: [
+      {
+        title: 'Website UI design',
+        description:
+          'Full page designs for marketing sites, landing pages and stores, built around one clear action per screen.',
+      },
+      {
+        title: 'Dashboard design',
+        description:
+          'Admin panels and reporting views where the important numbers are obvious and the filters behave the way people expect.',
+      },
+      {
+        title: 'Responsive interfaces',
+        description:
+          'The same screen designed for a phone, a tablet and a desktop, rather than one layout squeezed until it fits.',
+      },
+      {
+        title: 'User experience optimisation',
+        description:
+          'We look at where people drop out and why, then fix the specific step that is losing them.',
+      },
+      {
+        title: 'Wireframes before pixels',
+        description:
+          'Structure is agreed on cheap wireframes first, so the expensive work only starts once the shape is right.',
+      },
+      {
+        title: 'Design that survives the build',
+        description:
+          'Components, states and spacing rules, so the built product matches the design instead of drifting from it.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your brand, carried through',
+        description:
+          'Colour, type, spacing and tone taken from your existing identity and extended to cover the screens you do not have yet.',
+      },
+      {
+        title: 'Designed for your content',
+        description:
+          'Real copy, real product names and real numbers, because placeholder text hides the problems that matter.',
+      },
+      {
+        title: 'Accessible by default',
+        description:
+          'Contrast, focus states and screen reader order are part of the design, not an afterthought at the end.',
+      },
+      {
+        title: 'A component library',
+        description:
+          'Reusable pieces with clear states, so the next screen is faster and stays consistent.',
+      },
+      {
+        title: 'Dark or light, whichever reads',
+        description:
+          'We follow what suits the content and the environment rather than what is fashionable this month.',
+      },
+      {
+        title: 'Motion that helps',
+        description:
+          'Transitions that explain where something went, kept short and skippable for reduced motion.',
+      },
+    ],
+    deliverables: [
+      'Wireframes for every screen',
+      'High fidelity designs for desktop, tablet and phone',
+      'A reusable component library',
+      'A written style guide',
+      'Design files in the format you need',
+      'A design to build handover',
+    ],
+    tech: ['Figma', 'React', 'Tailwind CSS', 'Motion'],
+    timeline:
+      'Usually one to two weeks for a marketing site, longer for a multi-screen application.',
+    process: [
+      {
+        step: 1,
+        title: 'Understand the task',
+        description:
+          'We work out what people are trying to do on each screen and what happens when they get it wrong.',
+      },
+      {
+        step: 2,
+        title: 'Wireframes',
+        description:
+          'The structure is agreed on cheap wireframes before any detailed design work starts.',
+      },
+      {
+        step: 3,
+        title: 'Visual design',
+        description:
+          'Layout, colour, type and detail, in your brand and with your real content in it.',
+      },
+      {
+        step: 4,
+        title: 'Review and refine',
+        description:
+          'You see it on a phone and on a desktop, and the changes happen while they are still cheap.',
+      },
+      {
+        step: 5,
+        title: 'Hand over for the build',
+        description:
+          'Components, states and rules, so what gets built matches what was designed.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can you design a site without building it?',
+        a: 'Yes. We design and hand over the files and the component library, and it can be built by us or by whoever is building it. We are happy to work alongside another developer.',
+      },
+      {
+        q: 'What do you need from me to start?',
+        a: 'Your logo and brand files if you have them, your real content, and an honest answer about what the screen is for. Content is usually what holds a design up, so the sooner we have it the better.',
+      },
+      {
+        q: 'Do you design for phones as well as desktops?',
+        a: 'Every screen is designed for the phone first and then extended upwards. One layout squeezed to fit everything is how sites end up hard to use on a phone.',
+      },
+      {
+        q: 'How many revisions are included?',
+        a: 'We work in rounds rather than counting them, so the number of changes is not the thing that decides the schedule. Two rounds of changes are included in the price, and we will tell you if we think something needs another one.',
+      },
+      {
+        q: 'Do you do user testing?',
+        a: 'We do lightweight testing with a few people who are not part of the project, which is enough to catch the obvious problems. A full research study is a different job and we will say so.',
+      },
+      {
+        q: 'Can you redesign an existing website?',
+        a: 'Yes, and we start by looking at what is already there rather than throwing it away. Sometimes the content and structure are fine and only the look needs work.',
+      },
+    ],
+  },
+
+  {
+    slug: 'digital-branding',
+    title: 'Digital Branding',
+    shortTitle: 'Branding',
+    icon: 'Sparkles',
+    category: 'Digital Branding',
+    featured: true,
+    tagline:
+      'A look that stays recognisable at every size.',
+    metaDescription:
+      'Digital branding from CampusCreatives in Coimbatore. Brand identity, logo design, social media creatives and marketing assets that look the same everywhere they appear.',
+    overview: [
+      'Branding is not one logo. It is the set of decisions that make your work recognisable in a feed, on a shop window, in an invoice and on a phone screen.',
+      'We build the identity around how you actually look: your colours, your type, your photographs, and the way you want to be read. Then we make sure it holds up everywhere it gets used.',
+      'You get files you can hand to a printer, a developer, or the next person who needs to make something for you, and a short set of rules explaining how they are meant to be used.',
+    ],
+    problems: [
+      {
+        title: 'Your work looks like everyone else',
+        description:
+          'When every competitor uses the same stock colour and the same free typeface, nobody remembers who made it.',
+      },
+      {
+        title: 'The logo does not scale',
+        description:
+          'A mark that works on a business card falls apart on a phone screen or gets lost on a dark background.',
+      },
+      {
+        title: 'Every post looks different',
+        description:
+          'Social feeds with no consistency get scrolled past. A fixed set of sizes and templates fixes it in a week.',
+      },
+      {
+        title: 'Nobody else can use it',
+        description:
+          'If a designer is the only person who can make something for you, every piece of work is slow and expensive.',
+      },
+    ],
+    features: [
+      {
+        title: 'Brand identity',
+        description:
+          'Colour, type, spacing and tone, assembled into a set of rules that anyone can follow.',
+      },
+      {
+        title: 'Logo design',
+        description:
+          'A primary mark plus the variations it needs to stay legible on small screens and in single colour.',
+      },
+      {
+        title: 'Social media creatives',
+        description:
+          'Templates in the sizes people actually post, so a normal week of content takes an hour, not a day.',
+      },
+      {
+        title: 'Digital marketing assets',
+        description:
+          'Banners, ad sets, email headers and pitch slides, all built from the same set of parts.',
+      },
+      {
+        title: 'Built to be used',
+        description:
+          'Files organised and named so a designer, a developer or a printer can pick them up without a briefing.',
+      },
+      {
+        title: 'Yours to keep',
+        description:
+          'Source files and full usage rights, so the identity is not held back from you.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your colours, tested',
+        description:
+          'Your palette checked for contrast on screen and in print, with the accessible versions picked rather than guessed.',
+      },
+      {
+        title: 'Type with a licence',
+        description:
+          'Fonts chosen from fonts you are allowed to use commercially, so nothing has to be taken down later.',
+      },
+      {
+        title: 'A voice as well as a look',
+        description:
+          'How you write is part of the brand, from a caption to a support reply, so the tone holds across every channel.',
+      },
+      {
+        title: 'Templates for the team',
+        description:
+          'Editable templates for posts, stories and presentations, so the identity stays consistent when we are not involved.',
+      },
+      {
+        title: 'Photography direction',
+        description:
+          'How your own photos should be shot and cropped, which is usually what makes or breaks a feed.',
+      },
+      {
+        title: 'Light and dark versions',
+        description:
+          'Marks and colours prepared for both, because most feeds have a dark mode and a white one.',
+      },
+    ],
+    deliverables: [
+      'Primary logo with alternates and a clear space rule',
+      'Colour palette with hex, RGB and print values',
+      'Typeface choices and pairing rules',
+      'Social media templates in the sizes you need',
+      'A one page brand guide',
+      'Source files in open formats',
+    ],
+    tech: ['Figma', 'Illustrator', 'Photoshop', 'Canva'],
+    timeline:
+      'Usually one to two weeks for an identity, plus a few days for the templates and the guide.',
+    process: [
+      {
+        step: 1,
+        title: 'Look at what you have',
+        description:
+          'We review what exists, what you are aiming at and how your competitors are presenting themselves.',
+      },
+      {
+        step: 2,
+        title: 'Directions',
+        description:
+          'Two or three distinct routes, so the choice is made between real options rather than in the abstract.',
+      },
+      {
+        step: 3,
+        title: 'Refine the chosen route',
+        description:
+          'The direction that works is developed properly, with the alternates and the small sizes handled.',
+      },
+      {
+        step: 4,
+        title: 'Build the system',
+        description:
+          'Templates, the guide and the files, so the identity is usable by more than just us.',
+      },
+      {
+        step: 5,
+        title: 'Hand over and show',
+        description:
+          'A walkthrough of the rules and the files, so nothing sits in a folder nobody opens again.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do you work with an existing logo?',
+        a: 'Yes. If you already have a mark that works, we build the rest of the identity around it rather than replacing it. If it does not hold up at small sizes, we will tell you honestly before anything is redrawn.',
+      },
+      {
+        q: 'Can you match a logo you already have?',
+        a: 'We can work from a reference, but we will not copy an existing identity exactly. What we can do is produce something in the same spirit that is properly yours to use.',
+      },
+      {
+        q: 'Do I need the full brand identity?',
+        a: 'No. A logo with a small set of rules is often enough to start, and the rest can come later. We will tell you what is worth doing now and what can wait.',
+      },
+      {
+        q: 'Will the templates work for someone who is not a designer?',
+        a: 'Yes, that is the point of them. We keep them simple and label them clearly, and we show your team how to use them.',
+      },
+      {
+        q: 'Who owns the files?',
+        a: 'You do, in full. Source files, exports and usage rights are yours, and there is no licence to renew.',
+      },
+      {
+        q: 'Do you also build the website?',
+        a: 'Often, yes, and it makes the identity work better, because the same parts are used in both. If you only want the branding, that is a perfectly good project on its own.',
+      },
+    ],
+  },
 ]
 
 /**
@@ -1642,11 +2016,13 @@ const SERVICE_LIST = [
 const SERVICE_ORDER = [
   'website-development',
   'ecommerce-development',
+  'ui-ux-design',
   'mern-stack-development',
   'crm-development',
   'hrm-development',
   'custom-software-development',
   'ai-integration-automation',
+  'digital-branding',
   'digital-solutions',
 ]
 

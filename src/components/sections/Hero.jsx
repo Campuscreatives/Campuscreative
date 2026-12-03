@@ -83,7 +83,7 @@ export default function Hero() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-16 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 lg:py-24 xl:py-28">
+        <div className="grid items-center gap-16 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:py-24 xl:py-28">
           {/* ---- Copy ---- */}
           <div className="relative z-10 max-w-xl">
             <motion.p
@@ -192,7 +192,7 @@ export default function Hero() {
                   {/* The laptop, running a live site we built */}
                   <motion.div
                     style={reduceMotion ? undefined : { x: shiftX, y: shiftY }}
-                    className="relative z-20 w-[88%] sm:w-[78%]"
+                    className="relative z-20 w-[88%] sm:w-[72%]"
                   >
                     <Laptop>
                       <BrowserWindow url="subwikha.campuscreatives.in">
@@ -204,11 +204,11 @@ export default function Hero() {
                     </Laptop>
                   </motion.div>
 
-                  {/* The phone, running the same storefront. It hangs off the
-                      left edge of the laptop rather than covering it. */}
+                  {/* The phone, running the same storefront. It stands clear of
+                      the laptop on the right, rather than covering it. */}
                   <motion.div
                     style={reduceMotion ? undefined : { x: shiftX, y: shiftY }}
-                    className="absolute bottom-[-12%] left-[3%] z-30 w-[16%] min-w-[74px] max-w-[110px]"
+                    className="absolute bottom-[-13%] right-[5%] z-30 w-[15%] min-w-[74px] max-w-[106px]"
                   >
                     <Phone>
                       <LiveSiteScreen
@@ -225,7 +225,7 @@ export default function Hero() {
                       readable underneath. */}
                   <motion.div
                     style={reduceMotion ? undefined : { x: shiftX, y: shiftY }}
-                    className="absolute -top-[20%] -left-[5%] z-30 hidden w-[30%] sm:block"
+                    className="absolute -top-[24%] -left-[6%] z-30 hidden w-[28%] sm:block"
                     animate={reduceMotion ? undefined : { y: [0, -9, 0] }}
                     transition={
                       reduceMotion
@@ -238,7 +238,7 @@ export default function Hero() {
 
                   <motion.div
                     style={reduceMotion ? undefined : { x: shiftX, y: shiftY }}
-                    className="absolute -top-[20%] right-[-3%] z-30 hidden w-[31%] md:block"
+                    className="absolute -top-[24%] right-[-4%] z-30 hidden w-[29%] md:block"
                     animate={reduceMotion ? undefined : { y: [0, 10, 0] }}
                     transition={
                       reduceMotion
@@ -251,7 +251,7 @@ export default function Hero() {
 
                   <motion.div
                     style={reduceMotion ? undefined : { x: shiftX, y: shiftY }}
-                    className="absolute -bottom-[3%] right-[-2%] z-30 hidden w-[38%] lg:block"
+                    className="absolute -bottom-[3%] -left-[6%] z-30 hidden w-[34%] lg:block"
                     animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
                     transition={
                       reduceMotion

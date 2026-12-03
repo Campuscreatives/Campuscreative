@@ -15,3 +15,19 @@ export function getGaMeasurementId() {
   const id = import.meta.env?.VITE_GA_MEASUREMENT_ID
   return typeof id === 'string' && id.trim().length > 0 ? id.trim() : null
 }
+
+/**
+ * The base URL of a real API, when one has been configured for the demos.
+ *
+ * This is off by default, and is only ever set to a URL that is safe to call
+ * from a public browser: a read-only or demonstration API that the studio
+ * controls. The contact endpoint on this site is not one of them, and it is
+ * never reachable from a demo.
+ *
+ * @returns {string|null} the base URL, or null when no live API is configured.
+ */
+export function getDemoApiBase() {
+  const base = import.meta.env?.VITE_DEMO_API_BASE
+  if (typeof base !== 'string' || base.trim().length === 0) return null
+  return base.trim().replace(/\/+$/, '')
+}

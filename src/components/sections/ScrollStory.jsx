@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -10,12 +11,14 @@ import { BrowserWindow, Laptop, Phone, DeviceStage } from '../visual/DeviceFrame
 import {
   LiveSiteScreen,
   CommerceScreen,
-  CrmScreen,
-  HrmScreen,
   AnalyticsScreen,
-  ConceptTag,
 } from '../visual/Screens.jsx'
 import Container from '../ui/Container.jsx'
+
+// The live product previews. They carry the whole demo application, so they
+// are only fetched when the story reaches them.
+const CrmAppPreview = lazy(() => import('../visual/previews/CrmAppPreview.jsx'))
+const HrmAppPreview = lazy(() => import('../visual/previews/HrmAppPreview.jsx'))
 
 /**
  * The five scenes.
@@ -89,6 +92,20 @@ export default function ScrollStory() {
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.4 })
 
   const total = SCENES.length
+
+  /**
+   * Which scene the reader is currently on.
+   *
+   * The two software scenes carry a whole demo application, so they are only
+   * mounted once the story is close to them. That keeps the homepage from
+   * downloading the CRM and the HRM before anyone has asked to see them.
+   */
+  const [activeScene, setActiveScene] = useState(0)
+
+  useMotionValueEvent(progress, 'change', (value) => {
+    const index = Math.min(total - 1, Math.max(0, Math.floor(value * total)))
+    setActiveScene((current) => (current === index ? current : index))
+  })
 
   // The stage itself drifts back as the story runs, so the scenes feel deeper.
   const stageScale = useTransform(progress, [0, 0.5, 1], [0.94, 1, 0.94])
@@ -181,29 +198,39 @@ export default function ScrollStory() {
                     </div>
                   </SceneLayer>
 
-                  {/* Scene three: a CRM pipeline */}
+                  {/* Scene three: the CRM, running */}
                   <SceneLayer
                     index={2}
                     total={total}
                     progress={progress}
-                    caption="An interface concept for a customer pipeline."
-                    concept
+                    caption="A working CRM, running with sample data."
                   >
-                    <div className="relative z-20 aspect-[16/10] w-[86%] shrink-0 overflow-hidden rounded-[12px] border border-white/12 bg-night shadow-device-deep">
-                      <CrmScreen />
+                    <div className="relative z-20 aspect-[16/10] w-[86%] shrink-0 overflow-hidden rounded-[12px] border border-white/12 bg-brand-50 shadow-device-deep">
+                      {activeScene >= 1 && activeScene <= 3 ? (
+                        <Suspense
+                          fallback={<div className="h-full w-full animate-pulse bg-brand-100/60" />}
+                        >
+                          <CrmAppPreview />
+                        </Suspense>
+                      ) : null}
                     </div>
                   </SceneLayer>
 
-                  {/* Scene four: an HR dashboard */}
+                  {/* Scene four: the HRM, running */}
                   <SceneLayer
                     index={3}
                     total={total}
                     progress={progress}
-                    caption="An interface concept for attendance, leave and open roles."
-                    concept
+                    caption="A working HRM, running with sample data."
                   >
-                    <div className="relative z-20 aspect-[16/10] w-[86%] shrink-0 overflow-hidden rounded-[12px] border border-white/12 bg-night shadow-device-deep">
-                      <HrmScreen />
+                    <div className="relative z-20 aspect-[16/10] w-[86%] shrink-0 overflow-hidden rounded-[12px] border border-white/12 bg-brand-50 shadow-device-deep">
+                      {activeScene >= 2 ? (
+                        <Suspense
+                          fallback={<div className="h-full w-full animate-pulse bg-brand-100/60" />}
+                        >
+                          <HrmAppPreview />
+                        </Suspense>
+                      ) : null}
                     </div>
                   </SceneLayer>
 
@@ -307,7 +334,7 @@ function RailSegment({ index, total, progress }) {
  * Each layer fades in as its scene approaches and out as it leaves, so only
  * one thing is moving at a time.
  */
-function SceneLayer({ index, total, progress, caption, concept, children }) {
+function SceneLayer({ index, total, progress, caption, children }) {
   const reduceMotion = useReducedMotion()
   const [a, b, c, d] = sceneRange(index, total)
 
@@ -328,7 +355,6 @@ function SceneLayer({ index, total, progress, caption, concept, children }) {
       {children}
 
       <p className="flex shrink-0 items-center gap-2 text-center text-[0.75rem] text-brand-100/45">
-        {concept ? <ConceptTag className="!bg-transparent !text-brand-200/60" /> : null}
         {caption}
       </p>
     </motion.div>
