@@ -1,8 +1,8 @@
 /**
- * CAMPUSCREATIVES — WORDMARK
+ * CAMPUSCREATIVES: WORDMARK
  * ===========================
  *
- * Set in Bricolage Grotesque (variable, opsz 12–96 / wght 600–800) — an
+ * Set in Bricolage Grotesque (variable, opsz 12–96 / wght 600–800), an
  * editorial grotesque with enough character to carry a studio identity but
  * built for screen legibility at navigation size.
  *
@@ -70,7 +70,7 @@ export default function Wordmark({
  * Also exported by name, so `import { Wordmark }` and
  * `import Wordmark from` both work. Several modules import this component,
  * and a mismatch between the two styles is a runtime error in ESM, not a
- * build error — so both are supported deliberately.
+ * build error, so both are supported deliberately.
  */
 export { Wordmark }
 
@@ -79,7 +79,7 @@ export { Wordmark }
  * cards. Set small, wide-tracked and uppercase so it sits as a quiet second
  * tier rather than competing with the name.
  */
-export function BrandDescriptor({ className, tone = 'dark', children = 'Website Development & Digital Services' }) {
+export function BrandDescriptor({ className, tone = 'dark', children = 'Websites, Software & Digital Services' }) {
   return (
     <span
       className={cn(
@@ -95,7 +95,7 @@ export function BrandDescriptor({ className, tone = 'dark', children = 'Website 
 }
 
 /**
- * The accent rule — a short gradient bar that anchors the lockup and is the
+ * The accent rule: a short gradient bar that anchors the lockup and is the
  * element that draws across in the logo animation.
  */
 export function AccentRule({ className, tone = 'dark', width = 'w-16' }) {

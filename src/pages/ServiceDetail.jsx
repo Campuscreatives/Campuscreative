@@ -171,7 +171,7 @@ export default function ServiceDetail() {
 
             <div className="rounded-card border border-line bg-white p-7">
               <h3 className="font-display text-[1.0625rem] font-bold text-ink">
-                Technology used
+                Technology approach
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {service.tech.map((tech) => (
@@ -184,13 +184,46 @@ export default function ServiceDetail() {
                 ))}
               </ul>
               <p className="mt-5 text-[0.875rem] leading-relaxed text-ink-soft">
-                You get the source code for everything we build. No proprietary builder, no
-                per-page licence fees, and no dependency on us to make a change later.
+                We reach for these because they make the finished work quick to load, quick to
+                change and easy for you to keep. You get the source code for everything we
+                build, with no proprietary builder, no per page licence fees and no
+                dependency on us to make a change later.
               </p>
             </div>
           </Reveal>
         </Container>
       </Section>
+
+      {/* ---- Customisation ---- */}
+      {service.customisation?.length ? (
+        <Section tone="white" padding="md">
+          <Container>
+            <SectionHeading
+              eyebrow="Customisation"
+              title="What we can change to suit you."
+              description="Nothing here is fixed. These are the parts of the work we normally adapt, and the parts that end up being different on every project."
+            />
+
+            <RevealGroup
+              className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              stagger={0.05}
+            >
+              {service.customisation.map((item) => (
+                <RevealItem key={item.title}>
+                  <div className="h-full rounded-card border border-line bg-canvas p-6 transition-colors duration-300 hover:border-brand-200 hover:bg-brand-50">
+                    <h3 className="font-display text-[0.9375rem] leading-snug font-bold text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-soft">
+                      {item.description}
+                    </p>
+                  </div>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </Container>
+        </Section>
+      ) : null}
 
       {/* ---- Process ---- */}
       <Section tone="white" padding="md">

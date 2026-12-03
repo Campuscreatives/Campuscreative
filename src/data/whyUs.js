@@ -1,45 +1,46 @@
 /**
- * "Why Choose Us" — genuine, defensible strengths.
+ * "Why Choose Us", the genuine strengths of CampusCreatives.
  *
- * Every point here describes something CampusCreatives actually does, not a
- * claim about scale, client counts or years of agency operation.
+ * Every point here describes something we actually do. Nothing about team size,
+ * client counts or years in business appears here, because none of it can be
+ * verified.
  */
 
 export const WHY_US = [
   {
     icon: 'Smartphone',
-    title: 'Responsive by default',
+    title: 'It works on any device',
     description:
-      'Every layout is designed and tested from 320px to 1920px. Phones come first, and the desktop layout is designed to deserve the space it gets.',
+      'Every layout is designed and tested from a 320px phone up to a large desktop. Phones come first, and the wider layout is designed to deserve the space it gets.',
   },
   {
     icon: 'Cpu',
-    title: 'Modern technology',
+    title: 'Built on modern tools',
     description:
-      'We build with React, Node and MongoDB — the MERN Stack — so your site is fast, scalable and straightforward to extend later.',
+      'We work with React, Node and MongoDB, so the result is quick, scalable and straightforward to improve later on.',
   },
   {
     icon: 'Palette',
-    title: 'Creative approach',
+    title: 'Your brand, not a template',
     description:
-      'Design that is shaped around your brand and your audience rather than applied from a template. Your site should not look like every other site in your industry.',
+      'We design around your colours, your words and your customers. A site that looks like every other site in your industry does not help you stand out.',
   },
   {
     icon: 'Target',
-    title: 'Business-focused',
+    title: 'Built for your business',
     description:
-      'We start from what you need the site to achieve — enquiries, bookings, sales, credibility — and work backwards from there.',
+      'We work backwards from what you need the website or software to achieve, whether that is enquiries, orders, or something your team does by hand every week.',
   },
   {
     icon: 'Search',
-    title: 'SEO-friendly implementation',
+    title: 'Search friendly from the start',
     description:
-      'Semantic markup, unique metadata, canonical URLs, structured data and a sitemap are included as standard, not sold as an upgrade.',
+      'Proper page structure, unique metadata, structured data and a sitemap are built in as standard, not sold as an add on.',
   },
   {
     icon: 'MessageCircle',
-    title: 'Direct communication',
+    title: 'You talk to the person building it',
     description:
-      'You talk to the person building your website. No account managers, no hand-offs, and no relaying messages between you and a team you never meet.',
+      'The messages you send go to the person writing the code. There is no account manager in between and nothing gets lost in translation.',
   },
 ]

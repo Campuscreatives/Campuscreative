@@ -8,7 +8,7 @@ import Wordmark from '../../brand/Wordmark.jsx'
  * from a single familiar place. The artwork itself lives in `src/brand/`.
  *
  * `LOGO_SOURCE` in `src/config/site.js` decides whether the site shows the
- * vector CC identity or the original badge artwork — flip that one value to
+ * vector CC identity or the original badge artwork. Flip that one value to
  * move the whole site between the two.
  *
  * The badge is cream artwork, which all but disappears on a white navbar.

@@ -13,7 +13,7 @@ export default function FeaturedWork() {
         <SectionHeading
           eyebrow="Selected work"
           title="Work that shows how we think."
-          description="Filter by category to see how we approach different kinds of website — from a single landing page to a full e-commerce store."
+          description="Filter by category to see how we approach different kinds of project, from a single landing page to a full e-commerce store."
           action={
             <Link
               to="/portfolio"

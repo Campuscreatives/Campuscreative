@@ -23,7 +23,7 @@ export default function BlogPreview() {
         <SectionHeading
           eyebrow="From the blog"
           title="Practical notes on building a better online presence."
-          description="Written for owners and marketers, not developers — no jargon unless it earns its place."
+          description="Written for owners and marketers rather than developers. No jargon unless it earns its place."
           action={
             <Link
               to="/blog"

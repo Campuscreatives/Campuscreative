@@ -1,5 +1,5 @@
 /**
- * CampusCreatives — contact form endpoint
+ * CampusCreatives: contact form endpoint
  * =======================================
  *
  * A Vercel serverless function that delivers enquiries through Resend.
@@ -9,10 +9,10 @@
  * the spam checks and sends the email from the server.
  *
  * Environment variables (set in Vercel → Settings → Environment Variables):
- *   RESEND_API_KEY      — required, from https://resend.com/api-keys
- *   RESEND_FROM_EMAIL   — the verified sender, e.g.
+ *   RESEND_API_KEY      required, from https://resend.com/api-keys
+ *   RESEND_FROM_EMAIL   the verified sender, e.g.
  *                         "CampusCreatives <website@campuscreatives.in>"
- *   CONTACT_TO_EMAIL    — optional, defaults to hello@campuscreatives.in
+ *   CONTACT_TO_EMAIL    optional, defaults to hello@campuscreatives.in
  *
  * Until RESEND_API_KEY is set the endpoint responds 503 with a clear
  * "not configured" error, and the form falls back to WhatsApp and email.
@@ -67,6 +67,9 @@ const LIMITS = {
   budget: 80,
   description: 4000,
   preferredContact: 40,
+  country: 80,
+  countryName: 80,
+  dialCode: 10,
 }
 
 function clean(value, max) {
@@ -83,17 +86,41 @@ function validate(body) {
   const service = clean(body.service, LIMITS.service)
   const description = clean(body.description, LIMITS.description)
   const preferredContact = clean(body.preferredContact, LIMITS.preferredContact)
+  const country = clean(body.country, LIMITS.country)
+  const countryName = clean(body.countryName, LIMITS.countryName)
+  const dialCode = clean(body.dialCode, LIMITS.dialCode)
+
+  // The number arrives with its international prefix already attached, so we
+  // only check that it is long enough to be real. Length rules differ from
+  // country to country and we would rather accept an odd number than reject
+  // a genuine enquiry.
+  const phoneDigits = phone.replace(/\D/g, '')
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    errors.phone = 'A valid phone number is required.'
+  }
 
   if (fullName.length < 2) errors.fullName = 'Full name is required.'
   if (!EMAIL_PATTERN.test(email)) errors.email = 'A valid email address is required.'
-  if (phone.replace(/\D/g, '').length < 10) errors.phone = 'A valid phone number is required.'
   if (!service) errors.service = 'A service must be selected.'
   if (description.length < 20) errors.description = 'Please describe the project.'
   if (!['email', 'phone', 'whatsapp'].includes(preferredContact)) {
     errors.preferredContact = 'A preferred contact method is required.'
   }
 
-  return { errors, values: { fullName, email, phone, service, description, preferredContact } }
+  return {
+    errors,
+    values: {
+      fullName,
+      email,
+      phone,
+      service,
+      description,
+      preferredContact,
+      country,
+      countryName,
+      dialCode,
+    },
+  }
 }
 
 export default async function handler(request, response) {
@@ -129,7 +156,7 @@ export default async function handler(request, response) {
   // --- Spam checks --------------------------------------------------------
   const body = request.body && typeof request.body === 'object' ? request.body : {}
 
-  // 1. Honeypot — a hidden field only an automated client would fill in.
+  // 1. Honeypot, a hidden field only an automated client would fill in.
   if (typeof body.website === 'string' && body.website.trim() !== '') {
     // Respond exactly as a success would, so the bot learns nothing, but
     // send nothing at all.
@@ -169,12 +196,14 @@ export default async function handler(request, response) {
   const businessName = clean(body.businessName, LIMITS.businessName)
   const budget = clean(body.budget, LIMITS.budget)
 
-  const subject = `Website enquiry — ${values.service}${businessName ? ` — ${businessName}` : ''}`
+  const subject = `Website enquiry: ${values.service}${businessName ? ` (${businessName})` : ''}`
+
+  const countryLabel = values.countryName || values.country || 'Not given'
 
   const html = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:640px;color:#14243a">
       <div style="background:#102c50;color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0">
-        <p style="margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#93c4e8">CampusCreatives — new enquiry</p>
+        <p style="margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#93c4e8">CampusCreatives, new enquiry</p>
         <h1 style="margin:8px 0 0;font-size:20px">${escapeHtml(subject)}</h1>
       </div>
 
@@ -183,7 +212,8 @@ export default async function handler(request, response) {
           ${row('Name', values.fullName)}
           ${row('Email', values.email)}
           ${row('Phone', values.phone)}
-          ${row('Business', businessName || '—')}
+          ${row('Country', countryLabel)}
+          ${row('Business', businessName || 'Not given')}
           ${row('Service', values.service)}
           ${row('Budget', budget || 'Not specified')}
           ${row('Preferred contact', values.preferredContact)}
@@ -212,7 +242,8 @@ export default async function handler(request, response) {
         `Name: ${values.fullName}`,
         `Email: ${values.email}`,
         `Phone: ${values.phone}`,
-        `Business: ${businessName || '—'}`,
+        `Country: ${countryLabel}`,
+        `Business: ${businessName || 'Not given'}`,
         `Service: ${values.service}`,
         `Budget: ${budget || 'Not specified'}`,
         `Preferred contact: ${values.preferredContact}`,

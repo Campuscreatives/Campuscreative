@@ -15,7 +15,7 @@ const SECTIONS = [
   {
     heading: '2. Scope of services',
     paragraphs: [
-      'We provide website design and development, e-commerce builds, landing pages, portfolio sites, restaurant websites, website redesigns, SEO services, domain and hosting setup, and custom web application development.',
+      'We provide website development, e-commerce builds, CRM systems, HRM systems, custom software development, and SEO and digital services.',
       'The exact scope of any engagement is set out in the written quotation we provide and in any accompanying project agreement. If this website describes a service in a way that differs from your quotation, the quotation takes precedence.',
       'We may also propose work that falls outside the originally agreed scope. Any such work is quoted separately and is only undertaken once you have approved it.',
     ],
@@ -50,7 +50,7 @@ const SECTIONS = [
   {
     heading: '5. Intellectual property',
     paragraphs: [
-      'On full payment, ownership of the deliverables we create for you — including design files, source code, and content written specifically for your project — transfers to you.',
+      'On full payment, ownership of the deliverables we create for you, including design files, source code, and content written specifically for your project, transfers to you.',
       'We retain ownership of any pre-existing tools, libraries, generic code snippets, internal utilities and development techniques we bring to a project, and grant you a perpetual, non-exclusive licence to use them as embedded in the delivered work.',
       'Third-party elements such as stock photography, icon sets, premium themes, plugins, open-source libraries and fonts remain subject to their own licences. Where a licence requires attribution or restricts commercial use, we will tell you before including it.',
       'We may reference the project in our portfolio, show screenshots of the delivered work and describe the nature of the engagement, unless you ask us in writing not to. We will not disclose confidential information about your business.',
@@ -59,7 +59,7 @@ const SECTIONS = [
   {
     heading: '6. Third-party services and accounts',
     paragraphs: [
-      'Some parts of a project depend on third-party providers — hosting, domains, payment gateways, email delivery, analytics or social platforms. Their availability, pricing and terms are outside our control.',
+      'Some parts of a project depend on third-party providers: hosting, domains, payment gateways, email delivery, analytics or social platforms. Their availability, pricing and terms are outside our control.',
       'Where we create accounts on your behalf, those accounts are registered in your name and you receive full credentials. You are responsible for their ongoing security, including renewing domains and maintaining payment details.',
       'Where an account remains open in our name for convenience, we will ask you to complete the transfer at handover.',
     ],
@@ -114,7 +114,7 @@ export default function TermsAndConditions() {
   useSeo({
     title: 'Terms and Conditions',
     description:
-      'The terms that apply to your use of campuscreatives.in and to any website, application or design work CampusCreatives produces for you — scope, pricing, payment, ownership and liability.',
+      'The terms that apply to your use of campuscreatives.in and to any website, application or design work CampusCreatives produces for you: scope, pricing, payment, ownership and liability.',
     canonical: '/terms-and-conditions',
     jsonLd: [
       breadcrumbSchema([

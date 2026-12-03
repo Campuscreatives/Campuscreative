@@ -2,7 +2,7 @@
  * Blog content.
  *
  * ┌────────────────────────────────────────────────────────────────────────┐
- * │ EDITORIAL NOTE — PLEASE READ BEFORE PUBLISHING                         │
+ * │ EDITORIAL NOTE: PLEASE READ BEFORE PUBLISHING                         │
  * │                                                                        │
  * │ These five articles were drafted with AI assistance and are published  │
  * │ as a starting point, not as finished editorial work. Every article has │
@@ -38,7 +38,7 @@ export const posts = [
     excerpt:
       'A portfolio, a business site and a landing page solve different problems. Here is how to work out which one your business actually needs.',
     metaDescription:
-      'Choosing the right website type for your small business — a practical comparison of portfolio sites, business websites, landing pages and custom web applications.',
+      'Choosing the right website type for your small business: a practical comparison of portfolio sites, business websites, landing pages and custom web applications.',
     category: 'Website Development',
     tags: ['Website types', 'Small business', 'Planning'],
     publishedAt: '2026-11-18',
@@ -58,7 +58,7 @@ export const posts = [
       { type: 'h2', text: 'Start with the job, not the design' },
       {
         type: 'p',
-        text: 'Before you look at any template or portfolio, finish this sentence: “After someone finds my website, I want them to ___.” The answer determines the type of site you need, and it is almost always one of five things — call me, fill in a form, buy something, book a slot, or understand what I do.',
+        text: 'Before you look at any template or portfolio, finish this sentence: “After someone finds my website, I want them to ___.” The answer determines the type of site you need, and it is almost always one of five things: call me, fill in a form, buy something, book a slot, or understand what I do.',
       },
       {
         type: 'callout',
@@ -69,17 +69,17 @@ export const posts = [
       {
         type: 'ul',
         items: [
-          'Business website — multiple pages explaining who you are, what you offer, how you work and how to reach you. Best for established services businesses that need credibility and enquiry flow.',
-          'Landing page — a single page focused on one offer and one action. Best for a campaign, a launch, a promotion or a specific service you want to push.',
-          'Portfolio website — project-led, built to show work and win freelance or contract work. Best for designers, developers, photographers and studios.',
-          'E-commerce store — a catalogue, product pages, a cart and checkout. Best if you sell online.',
-          'Custom web application — a tool with logins, dashboards and data. Best when your team or your customers need to do something inside the website, not just read it.',
+          'Business website: multiple pages explaining who you are, what you offer, how you work and how to reach you. Best for established services businesses that need credibility and enquiry flow.',
+          'Landing page: a single page focused on one offer and one action. Best for a campaign, a launch, a promotion or a specific service you want to push.',
+          'Portfolio website: project-led, built to show work and win freelance or contract work. Best for designers, developers, photographers and studios.',
+          'E-commerce store: a catalogue, product pages, a cart and checkout. Best if you sell online.',
+          'Custom web application: a tool with logins, dashboards and data. Best when your team or your customers need to do something inside the website, not just read it.',
         ],
       },
       { type: 'h3', text: 'When a business website is right' },
       {
         type: 'p',
-        text: 'If you offer a service, have more than one thing to explain, and want people to contact you, a business website is the right default. Five or six well-structured pages — Home, About, Services, and a page per significant service — give a visitor everything they need to decide whether to call you.',
+        text: 'If you offer a service, have more than one thing to explain, and want people to contact you, a business website is the right default. Five or six well-structured pages (Home, About, Services, and a page per significant service) give a visitor everything they need to decide whether to call you.',
       },
       {
         type: 'p',
@@ -88,7 +88,7 @@ export const posts = [
       { type: 'h3', text: 'When one page is genuinely enough' },
       {
         type: 'p',
-        text: 'A landing page works when you have one specific thing to promote and one specific action to drive. It is not a cheap version of a business site — it is a more focused instrument. But it has a short shelf life: once the campaign ends, the page needs replacing.',
+        text: 'A landing page works when you have one specific thing to promote and one specific action to drive. It is not a cheap version of a business site. It is a more focused instrument. But it has a short shelf life: once the campaign ends, the page needs replacing.',
       },
       { type: 'h3', text: 'When you need an application' },
       {
@@ -98,7 +98,7 @@ export const posts = [
       {
         type: 'callout',
         title: 'A good rule of thumb',
-        text: 'If you are copying data between spreadsheets by hand every week, you do not need a better website — you need a small application. That is often the highest-value thing a small business can build.',
+        text: 'If you are copying data between spreadsheets by hand every week, you do not need a better website, you need a small application. That is often the highest-value thing a small business can build.',
       },
       { type: 'h2', text: 'Questions worth asking any web developer' },
       {
@@ -123,12 +123,12 @@ export const posts = [
       },
       {
         type: 'quote',
-        text: 'A visitor should understand what you do, trust that you can do it, and know how to contact you — all without scrolling twice.',
+        text: 'A visitor should understand what you do, trust that you can do it, and know how to contact you, all without scrolling twice.',
         cite: 'A principle we design against',
       },
       {
         type: 'p',
-        text: 'Start from the job the site needs to do. Everything else — the type, the pages, the features — follows from that one decision.',
+        text: 'Start from the job the site needs to do. Everything else (the type, the pages, the features) follows from that one decision.',
       },
     ],
   },
@@ -139,7 +139,7 @@ export const posts = [
     excerpt:
       'Speed is the cheapest conversion you will ever make. Here are the fixes that account for most of the improvement, in the order they are worth doing.',
     metaDescription:
-      'Why small business websites are slow and how to fix it — practical advice on image optimisation, code splitting, caching and Core Web Vitals.',
+      'Why small business websites are slow and how to fix it: practical advice on image optimisation, code splitting, caching and Core Web Vitals.',
     category: 'Performance',
     tags: ['Performance', 'Core Web Vitals', 'Optimisation'],
     publishedAt: '2026-11-04',
@@ -163,7 +163,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'In practice, a common business site on a good connection should aim for a largest contentful paint under about 2.5 seconds and interaction to next paint under 200 milliseconds. On a mid-range Android phone over mobile data — which is where most of your traffic actually is — those numbers are considerably harder.',
+        text: 'In practice, a common business site on a good connection should aim for a largest contentful paint under about 2.5 seconds and interaction to next paint under 200 milliseconds. On a mid-range Android phone over mobile data, which is where most of your traffic actually is, those numbers are considerably harder.',
       },
       { type: 'h2', text: 'Fix 1: Treat images as the main suspect' },
       {
@@ -173,7 +173,7 @@ export const posts = [
       {
         type: 'ul',
         items: [
-          'Resize images to the dimensions they are actually displayed at — a full-width hero rarely needs 3000px.',
+          'Resize images to the dimensions they are actually displayed at. A full-width hero rarely needs 3000px.',
           'Compress them. Modern formats such as WebP or AVIF cut file size dramatically with no visible quality loss.',
           'Serve responsive sizes so a phone downloads a small file instead of the desktop one.',
           'Lazy-load everything below the fold. The hero image should never be lazy-loaded.',
@@ -206,7 +206,7 @@ export const posts = [
           'Enable caching so returning visitors do not download files they already have.',
           'Use a CDN so assets are served from a server near your visitor instead of one far away.',
           'Compress responses with gzip or brotli.',
-          'Set long cache lifetimes on hashed asset filenames — they change when content changes, so they can safely be cached for a year.',
+          'Set long cache lifetimes on hashed asset filenames. They change when content changes, so they can safely be cached for a year.',
         ],
       },
       { type: 'h2', text: 'Fix 5: Do not make people wait for the font' },
@@ -216,7 +216,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'Load fonts with `display=swap` so text appears immediately in a fallback font and swaps when the real one arrives. Keep the number of weights low — every extra weight is another file. And preload the one or two fonts used above the fold.',
+        text: 'Load fonts with `display=swap` so text appears immediately in a fallback font and swaps when the real one arrives. Keep the number of weights low, since every extra weight is another file. And preload the one or two fonts used above the fold.',
       },
       { type: 'h2', text: 'How to check your own site' },
       {
@@ -225,7 +225,7 @@ export const posts = [
           'Open Chrome DevTools, go to the Network tab, throttle to “Slow 4G” and reload.',
           'Look at the total transferred size and how many requests were made.',
           'Run Lighthouse and read the Performance and Core Web Vitals sections.',
-          'Check on a real phone if you have one — a desktop test hides a lot.',
+          'Check on a real phone if you have one. A desktop test hides a lot.',
         ],
       },
       {
@@ -246,7 +246,7 @@ export const posts = [
     excerpt:
       'If your customers are near you, local search matters more than keywords. How to get found in map results and local listings.',
     metaDescription:
-      'A practical guide to local SEO for Indian small businesses — Google Business Profile, map listings, local structured data, reviews and consistent NAP citations.',
+      'A practical guide to local SEO for Indian small businesses: Google Business Profile, map listings, local structured data, reviews and consistent NAP citations.',
     category: 'SEO',
     tags: ['Local SEO', 'Google Business Profile', 'Maps'],
     publishedAt: '2026-10-21',
@@ -266,14 +266,14 @@ export const posts = [
       { type: 'h2', text: '1. Get your Google Business Profile right' },
       {
         type: 'p',
-        text: 'This is a free listing that appears in map results and is usually the single biggest lever. Most local businesses have one — many have one that is half-finished and never updated.',
+        text: 'This is a free listing that appears in map results and is usually the single biggest lever. Most local businesses have one, and many have one that is half-finished and never updated.',
       },
       {
         type: 'ul',
         items: [
           'Choose the most specific accurate category as your primary category, and add secondary ones.',
           'Enter your exact working hours, including festival variations and your break times.',
-          'Add real photographs — the storefront, the interior, your team, your work. Listings with photos get meaningfully more engagement.',
+          'Add real photographs of the storefront, the interior, your team and your work. Listings with photos get meaningfully more engagement.',
           'Write a description that says what you actually do and who you serve.',
           'Post updates regularly. Google treats an active profile as a live one.',
           'Add a booking or enquiry link that leads somewhere real.',
@@ -287,7 +287,7 @@ export const posts = [
       { type: 'h2', text: '2. Keep your business details identical everywhere' },
       {
         type: 'p',
-        text: 'This is called NAP consistency — Name, Address, Phone number. Wherever your business appears online — directories, social profiles, industry listings, your own website — those three details should be identical, including how you format them.',
+        text: 'This is called NAP consistency: Name, Address, Phone number. Wherever your business appears online (directories, social profiles, industry listings, your own website), those three details should be identical, including how you format them.',
       },
       {
         type: 'p',
@@ -305,7 +305,7 @@ export const posts = [
       {
         type: 'ol',
         items: [
-          'Ask at the moment of satisfaction — after the service is delivered, not weeks later.',
+          'Ask at the moment of satisfaction, after the service is delivered, not weeks later.',
           'Make it a single tap. Send a link that opens the review form directly.',
           'Respond to every review, including the positive ones and especially the critical ones.',
           'Never buy reviews. They are easily detected and they cost you far more than they gain.',
@@ -322,7 +322,7 @@ export const posts = [
           'Add LocalBusiness or specific business structured data to your contact and home pages.',
           'Include your full NAP details in the footer of every page, in plain text.',
           'Embed a map on your contact page with a link to directions.',
-          'Use a real, consistent address in the footer — not just a city name.',
+          'Use a real, consistent address in the footer, not just a city name.',
           'Make sure your contact page loads quickly and works on a phone.',
           'Give each location its own page if you have more than one.',
         ],
@@ -346,7 +346,7 @@ export const posts = [
       },
       {
         type: 'quote',
-        text: 'Local search is won by consistency — in your listing, your citations, your reviews and your website. There is no trick to it.',
+        text: 'Local search is won by consistency: in your listing, your citations, your reviews and your website. There is no trick to it.',
         cite: 'A principle we build against',
       },
       {
@@ -362,7 +362,7 @@ export const posts = [
     excerpt:
       'Both approaches can build a good website. They suit different businesses, and the honest answer depends on who will maintain it.',
     metaDescription:
-      'A practical comparison of MERN Stack development and WordPress for small business websites — costs, ownership, performance, maintenance and when each is the better choice.',
+      'A practical comparison of MERN Stack development and WordPress for small business websites: costs, ownership, performance, maintenance and when each is the better choice.',
     category: 'Technology',
     tags: ['MERN Stack', 'WordPress', 'Technology'],
     publishedAt: '2026-10-07',
@@ -382,7 +382,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'A MERN Stack site — MongoDB, Express, React and Node — is an application. There is no editing interface unless we build one. The site is code: structured, fast and customisable, but content changes mean a code change or a purpose-built admin panel.',
+        text: 'A MERN Stack site (MongoDB, Express, React and Node) is an application. There is no editing interface unless we build one. The site is code: structured, fast and customisable, but content changes mean a code change or a purpose-built admin panel.',
       },
       { type: 'h2', text: 'Where WordPress wins' },
       {
@@ -390,7 +390,7 @@ export const posts = [
         items: [
           'You need to publish articles or change copy constantly and you do not want a developer involved each time.',
           'You want to get online quickly on a modest budget.',
-          'You need a specific ecosystem plugin — a booking system, a membership plugin, a payment gateway that already integrates well.',
+          'You need a specific ecosystem plugin: a booking system, a membership plugin, or a payment gateway that already integrates well.',
           'Your team already knows WordPress and its editor.',
         ],
       },
@@ -399,7 +399,7 @@ export const posts = [
         type: 'ul',
         items: [
           'You want a fast, custom site that feels designed rather than assembled.',
-          'Your business needs something a theme cannot do — a custom calculator, a bespoke booking flow, an unusual checkout.',
+          'Your business needs something a theme cannot do, such as a custom calculator, a bespoke booking flow or an unusual checkout.',
           'You want an application alongside the site: accounts, dashboards, data.',
           'You plan to grow the site and want it to stay quick as it does.',
           'You want to own the codebase outright, with no licence fees or plugin subscriptions that stack up.',
@@ -412,7 +412,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'That is not a flaw — it is a trade. If you publish content weekly, that capability has real value. If your content changes quarterly and your site has something specific to do, a custom build is usually the better long-term investment.',
+        text: 'That is not a flaw, it is a trade. If you publish content weekly, that capability has real value. If your content changes quarterly and your site has something specific to do, a custom build is usually the better long-term investment.',
       },
       {
         type: 'callout',
@@ -432,13 +432,13 @@ export const posts = [
       {
         type: 'ul',
         items: [
-          'Speed — custom builds usually win, though a well-optimised WordPress site is perfectly acceptable.',
-          'Editing content yourself — WordPress wins clearly.',
-          'Unique design — custom builds win clearly.',
-          'Time to launch — WordPress usually wins.',
-          'Upfront cost — WordPress usually wins; total cost of ownership depends on your update habits.',
-          'Ownership — both give you ownership, though WordPress depends on your specific theme and plugin choices.',
-          'Unusual features — custom builds win decisively.',
+          'Speed: custom builds usually win, though a well-optimised WordPress site is perfectly acceptable.',
+          'Editing content yourself: WordPress wins clearly.',
+          'Unique design: custom builds win clearly.',
+          'Time to launch: WordPress usually wins.',
+          'Upfront cost: WordPress usually wins. Total cost of ownership depends on your update habits.',
+          'Ownership: both give you ownership, though WordPress depends on your specific theme and plugin choices.',
+          'Unusual features: custom builds win decisively.',
         ],
       },
       {
@@ -448,7 +448,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'If you are still unsure, talk to us. We build custom, and we will still tell you when WordPress is the sensible answer for what you need — including recommending someone else to do it.',
+        text: 'If you are still unsure, talk to us. We build custom, and we will still tell you when WordPress is the sensible answer for what you need, including recommending someone else to do it.',
       },
     ],
   },
@@ -459,7 +459,7 @@ export const posts = [
     excerpt:
       'Traffic is not the same as business. If people visit and leave, the problem is usually on the page, not in your marketing.',
     metaDescription:
-      'Why a website gets traffic but no enquiries — a practical diagnostic covering clarity, calls to action, mobile usability, trust and friction.',
+      'Why a website gets traffic but no enquiries: a practical diagnostic covering clarity, calls to action, mobile usability, trust and friction.',
     category: 'Conversion',
     tags: ['Conversion', 'Leads', 'Usability'],
     publishedAt: '2026-09-23',
@@ -483,7 +483,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'If the answer required more than five seconds — or if the headline is something like “Innovating solutions for tomorrow” — that is your first problem. A visitor who does not understand you within seconds is a visitor who does not contact you.',
+        text: 'If the answer required more than five seconds, or if the headline is something vague like “Innovating the future of business”, that is your first problem. A visitor who does not understand you within seconds is a visitor who does not contact you.',
       },
       {
         type: 'callout',
@@ -493,7 +493,7 @@ export const posts = [
       { type: 'h2', text: '2. Is there one obvious next step?' },
       {
         type: 'p',
-        text: 'Look at your homepage buttons. Count them. If a visitor can click “Learn More”, “Read More”, “Our Services”, “Get in Touch” and “Contact Us” and end up in five different places, you do not have a call to action — you have a menu.',
+        text: 'Look at your homepage buttons. Count them. If a visitor can click “Learn More”, “Read More”, “Our Services”, “Get in Touch” and “Contact Us” and end up in five different places, you do not have a call to action. You have a menu.',
       },
       {
         type: 'p',
@@ -530,7 +530,7 @@ export const posts = [
       },
       {
         type: 'p',
-        text: 'Vague claims like “quality service guaranteed” help nobody. Concrete evidence — “we have built and launched more than twenty websites since 2024” — is worth something, provided it is true.',
+        text: 'Vague claims like “quality service guaranteed” help nobody. Concrete evidence, such as “we have built and launched more than twenty websites since 2024”, is worth something, provided it is true.',
       },
       { type: 'h2', text: '6. Does the page answer the obvious objections?' },
       {
@@ -544,7 +544,7 @@ export const posts = [
       { type: 'h2', text: '7. Is the page fast on a bad connection?' },
       {
         type: 'p',
-        text: 'Test on your phone with data switched off and wifi off — or throttle to slow 3G in your browser. If the site feels slow in that test, it is slow for your customers, and some of them will not wait.',
+        text: 'Test on your phone over mobile data, or throttle to slow 3G in your browser. If the site feels slow in that test, it is slow for your customers, and some of them will not wait.',
       },
       {
         type: 'quote',
@@ -554,7 +554,7 @@ export const posts = [
       { type: 'h2', text: 'Where to start' },
       {
         type: 'p',
-        text: 'Work through the list in order. In our experience, items one and two — clarity and a single clear action — resolve more lost enquiries than everything else combined, and neither of them costs money.',
+        text: 'Work through the list in order. In our experience, items one and two (clarity and a single clear action) resolve more lost enquiries than everything else combined, and neither of them costs money.',
       },
       {
         type: 'p',
@@ -571,7 +571,7 @@ export const publishedPosts = posts.filter((post) => post.reviewed)
  * Articles shown publicly.
  *
  * While any article is still awaiting editorial review we publish it anyway
- * but flag it, so the blog is never empty on launch — and so the review
+ * but flag it, so the blog is never empty on launch, and so the review
  * backlog is impossible to miss. Flip `reviewed` to true once an article has
  * been checked.
  */

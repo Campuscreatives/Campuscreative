@@ -13,7 +13,7 @@ export default function Portfolio() {
   useSeo({
     title: 'Portfolio',
     description:
-      'Selected website projects from CampusCreatives — business sites, e-commerce stores, portfolios, landing pages and web applications. Filter by category.',
+      'Selected projects from CampusCreatives, including websites, online stores, custom software and design concepts. Filter by category.',
     canonical: '/portfolio',
     jsonLd: [
       breadcrumbSchema([
@@ -33,7 +33,7 @@ export default function Portfolio() {
       <PageHero
         eyebrow="Our work"
         title="A look at what we build."
-        description="Filter by category to see how we approach different kinds of website. Demo concepts are clearly labelled as such — we never present concept work as a completed client project."
+        description="Filter by category to see how we approach different kinds of project. Demo concepts are clearly labelled, and we never present concept work as a completed client project."
         breadcrumbs={breadcrumbs}
       />
 

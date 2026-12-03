@@ -8,85 +8,215 @@
  * `icon` is a *string* (not a component) so this file can be imported by the
  * Node sitemap generator. Icons are resolved via `ServiceIcon`.
  *
- * Copy rule: describe only what is genuinely included. No feature is listed
- * here that CampusCreatives does not actually deliver.
+ * Copy rule: describe only what is genuinely delivered. No feature is listed
+ * here that CampusCreatives does not actually build.
  */
+
+/** The six service areas, each with the work that sits under it. */
+export const serviceCategories = [
+  {
+    key: 'Website Development',
+    label: 'Website Development',
+    summary:
+      'Websites that explain what you do and give people a reason to get in touch.',
+    items: [
+      'Business websites',
+      'Portfolio websites',
+      'Landing pages',
+      'Restaurant websites',
+      'Website redesign',
+      'E-commerce websites',
+    ],
+  },
+  {
+    key: 'E-commerce',
+    label: 'E-commerce Development',
+    summary:
+      'Online stores with a clear catalogue and a checkout that works on a phone.',
+    items: [
+      'Product catalogues',
+      'Cart and checkout',
+      'Payment gateway setup',
+      'Order and stock management',
+      'Customer accounts',
+    ],
+  },
+  {
+    key: 'CRM',
+    label: 'CRM Development',
+    summary:
+      'A place to keep every customer, lead and follow-up, so nothing slips through.',
+    items: [
+      'Custom CRM development',
+      'Lead management',
+      'Customer records',
+      'Sales pipeline',
+      'Follow-up reminders',
+      'Reporting and dashboards',
+    ],
+  },
+  {
+    key: 'HRM',
+    label: 'HRM Solutions',
+    summary:
+      'Employee records, attendance and leave, so HR stops rebuilding them by hand.',
+    items: [
+      'Employee management',
+      'Attendance management',
+      'Leave management',
+      'Payroll management, where supported',
+      'Performance tracking',
+      'HR dashboards and reports',
+    ],
+  },
+  {
+    key: 'Custom Software',
+    label: 'Custom Software Development',
+    summary:
+      'Software built around how your business works, rather than a tool bent to fit.',
+    items: [
+      'Custom web applications',
+      'Business automation',
+      'Workflow management',
+      'API integrations',
+      'Database-driven applications',
+    ],
+  },
+  {
+    key: 'SEO & Digital Services',
+    label: 'SEO & Digital Services',
+    summary:
+      'Getting found by search, staying registered, and keeping the site healthy.',
+    items: [
+      'SEO optimisation',
+      'Domain registration assistance',
+      'Hosting setup',
+      'Website maintenance',
+    ],
+  },
+]
 
 export const services = [
   {
-    slug: 'business-website-development',
-    title: 'Business Website Development',
-    shortTitle: 'Business Websites',
-    icon: 'Briefcase',
-    category: 'Business Website',
+    slug: 'website-development',
+    title: 'Website Development',
+    shortTitle: 'Websites',
+    icon: 'Globe',
+    category: 'Website Development',
     featured: true,
-    tagline: 'A credible, professional website that explains your business and turns visitors into enquiries.',
+    tagline:
+      'A website that explains what you do and gives people a reason to get in touch.',
     metaDescription:
-      'Business website development for companies and growing teams — responsive design, clear content structure, fast loading and SEO-friendly markup.',
+      'Business website development from CampusCreatives in Coimbatore. Responsive, fast and SEO friendly websites for businesses worldwide, including portfolio sites, landing pages, restaurant websites and redesigns.',
     overview: [
-      'A business website is often the first impression a customer gets — often before they speak to anyone. Our job is to make sure that impression is accurate, fast and credible.',
-      'We design and build your site around the questions your customers actually ask: what you do, who you serve, what it costs, and how to get in touch. Every section earns its place by answering one of those questions.',
-      'The result is a website you can hand to customers, add to your proposals and point to from your social profiles — built on a modern MERN Stack foundation that is fast, secure and easy to update.',
+      'Most people judge a business by its website long before they meet anyone. So the site has to be right: fast, clear, and easy to trust.',
+      'We build around the questions your customers actually ask. What do you do, who do you do it for, what does it cost, and how do I get hold of you. Every section on the page answers one of those. Nothing gets added just to fill space.',
+      'You end up with a site you can send people to, put in a proposal, and attach to an email. It is built on the MERN Stack, so it loads quickly, stays secure, and is straightforward to change later.',
     ],
     problems: [
       {
         title: 'Your business looks smaller than it is',
         description:
-          'No website, or an outdated one, quietly undersells the work you have already done. Customers assume you are less established than you are.',
+          'An old or missing website quietly undersells work you have already done. People assume you are less established than you are.',
       },
       {
         title: 'Enquiries get lost',
         description:
-          'When the only call to action is a buried email address, most visitors leave without contacting you. A clear, repeated path to enquiry fixes this.',
+          'When the only way to contact you is an email address at the bottom of the page, most visitors leave without getting in touch.',
       },
       {
-        title: 'Your site does not work on phones',
+        title: 'It does not work on a phone',
         description:
-          'A large share of your traffic is on a phone. A site that scrolls sideways or has tiny tap targets loses those visitors immediately.',
+          'A lot of traffic comes from phones. A site that scrolls sideways or has tiny buttons loses those visitors straight away.',
       },
       {
-        title: 'Nobody can find you on Google',
+        title: 'Nobody finds you on Google',
         description:
-          'Without proper structure, titles and metadata, your pages stay invisible for the searches that matter to you most.',
+          'Without the right structure, titles and metadata, your pages stay invisible for the searches that bring work.',
+      },
+      {
+        title: 'You cannot change anything',
+        description:
+          'If every small update needs a developer, the site stays frozen on the day it launched while the business moves on.',
       },
     ],
     features: [
       {
-        title: 'Responsive layout',
-        description: 'Designed and tested from 320px up to 1920px so the site reads well on every screen size.',
+        title: 'Works on every screen',
+        description:
+          'Designed and tested from 320px up to 1920px, so it reads properly on a phone and on a large screen.',
       },
       {
-        title: 'Content-first page structure',
-        description: 'Home, About, Services, Contact and any pages your business actually needs — no filler.',
+        title: 'Pages that earn their place',
+        description:
+          'Home, About, Services, Contact and anything else your business genuinely needs.',
       },
       {
-        title: 'Clear calls to action',
-        description: 'Prominent, consistent buttons that route visitors toward enquiry.',
+        title: 'Clear buttons to press',
+        description:
+          'Consistent, visible calls to action that take people to the next step.',
       },
       {
-        title: 'Contact and enquiry forms',
-        description: 'Validated forms with spam protection and real delivery to your inbox.',
+        title: 'A form that actually works',
+        description:
+          'Validated forms with spam protection, delivered to your inbox.',
       },
       {
-        title: 'SEO-friendly foundation',
-        description: 'Semantic markup, unique metadata, canonical URLs and a sitemap from day one.',
+        title: 'Search friendly from day one',
+        description:
+          'Semantic markup, unique metadata, canonical URLs and a sitemap built in.',
       },
       {
-        title: 'Performance tuned',
-        description: 'Optimised assets, lazy-loaded media and code-split builds for quick loads on mobile data.',
+        title: 'Fast on mobile data',
+        description:
+          'Optimised images, lazy loading and split code so pages load quickly on a phone.',
       },
       {
         title: 'Analytics ready',
-        description: 'Google Analytics 4 wired in once you provide your measurement ID.',
+        description:
+          'Google Analytics 4 connected once you give us your measurement ID.',
       },
       {
-        title: 'Documentation and handover',
-        description: 'You get a walkthrough plus documentation for the parts you will maintain yourself.',
+        title: 'You get the keys',
+        description:
+          'A walkthrough and documentation for the parts you will look after yourself.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Designed around your brand',
+        description:
+          'Layout, colour, type and imagery built from scratch for your business, not a template with your logo dropped in.',
+      },
+      {
+        title: 'The structure you need',
+        description:
+          'Pages arranged around what you sell and who buys it, whether that is six pages or thirty.',
+      },
+      {
+        title: 'Motion and detail',
+        description:
+          'Scroll reveals, transitions and hover states, kept subtle and respectful of reduced motion settings.',
+      },
+      {
+        title: 'Written for your market',
+        description:
+          'Copy written for your customers, with more than one language where you need it.',
+      },
+      {
+        title: 'Easy to update',
+        description:
+          'A simple editing screen, or a tidy content file, so your team can change things without a developer.',
+      },
+      {
+        title: 'Connected to your process',
+        description:
+          'Enquiries routed to email and WhatsApp, booking, payments, maps, or whatever your business runs on.',
       },
     ],
     deliverables: [
       'Multi-page responsive website',
-      'Mobile navigation with an accessible drawer menu',
+      'Mobile menu with full keyboard and screen reader support',
       'Validated enquiry form',
       'SEO metadata and structured data',
       'sitemap.xml and robots.txt',
@@ -94,829 +224,1027 @@ export const services = [
       'Handover documentation',
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Node.js', 'Express', 'MongoDB'],
-    timeline: 'Typically 1–3 weeks depending on the number of pages and how quickly content is supplied.',
+    timeline:
+      'Usually one to three weeks, depending on how many pages you need and how quickly content arrives.',
     process: [
-      { step: 1, title: 'Understand your business', description: 'We talk through your services, your customers and what you want the site to achieve.' },
-      { step: 2, title: 'Plan & design', description: 'We map the pages, write the content outline and produce the visual direction before any code.' },
-      { step: 3, title: 'Development', description: 'We build the site in React, keeping the component structure clean and reusable.' },
-      { step: 4, title: 'Testing & quality check', description: 'Responsive, cross-browser, form, accessibility and speed checks before anything goes live.' },
-      { step: 5, title: 'Launch & support', description: 'We deploy, verify the live site and stay available for fixes after handover.' },
+      {
+        step: 1,
+        title: 'Talk about your business',
+        description:
+          'What you sell, who buys it, and what you want the website to actually achieve.',
+      },
+      {
+        step: 2,
+        title: 'Plan and design',
+        description:
+          'We agree the pages, write the content outline and settle the look before writing code.',
+      },
+      {
+        step: 3,
+        title: 'Build',
+        description:
+          'We develop it in React, keeping the components clean so it is easy to extend.',
+      },
+      {
+        step: 4,
+        title: 'Test it properly',
+        description:
+          'Checks across screen sizes, browsers, forms, accessibility and speed before it goes live.',
+      },
+      {
+        step: 5,
+        title: 'Launch and support',
+        description:
+          'We deploy, check the live site and stay available for anything that needs fixing.',
+      },
     ],
     faqs: [
       {
         q: 'How long does a business website take?',
-        a: 'Most business sites take one to three weeks. The main variable is how many pages you need and how quickly content, logos and images are supplied. We agree a timeline before we start.',
+        a: 'Most take one to three weeks. The biggest variable is how many pages you need and how quickly you can send over copy, logos and images. We agree a timeline before we start.',
       },
       {
-        q: 'Will I be able to update the content myself?',
-        a: 'Where the content is simple, we set up an easy-to-edit setup and show you how it works during handover. Where the content is more complex, we handle updates for you on an ongoing basis.',
+        q: 'Can I update the content myself?',
+        a: 'If the content is straightforward, yes. We set up an easy editing arrangement and walk you through it at handover. If it is more complicated, we can keep handling updates for you.',
       },
       {
-        q: 'Do you write the website copy?',
-        a: 'We can write or rewrite the copy as part of the project. If you would rather write it yourself, we will give you a clear outline of what belongs on each page so nothing is missed.',
+        q: 'Do you write the copy?',
+        a: 'We can write or rewrite it as part of the project. If you would rather write it yourself, we will send you a clear outline of what belongs on each page so nothing gets missed.',
       },
       {
-        q: 'Can you work with an existing logo and brand colours?',
-        a: 'Yes. We build the design system around your existing brand assets so the site looks like it belongs to your business.',
+        q: 'Can you work with our existing logo and colours?',
+        a: 'Yes. We build the design around your existing brand files, so the site looks like it belongs to your business rather than to us.',
       },
       {
         q: 'Do you host the website?',
-        a: 'We can set up hosting and a domain for you, or deploy to a platform you already use. You own the domain and hosting account either way.',
+        a: 'We can set up the domain and hosting for you, or deploy to a platform you already use. Either way the account is in your name.',
+      },
+      {
+        q: 'Do you work with clients outside India?',
+        a: 'Yes. We work remotely with clients across India and internationally, and we aim to work in your timezone. Contracts, invoices and communication all run remotely.',
       },
     ],
   },
 
   {
-    slug: 'ecommerce-website-development',
-    title: 'E-commerce Website Development',
+    slug: 'ecommerce-development',
+    title: 'E-commerce Development',
     shortTitle: 'E-commerce',
     icon: 'ShoppingBag',
     category: 'E-commerce',
     featured: true,
-    tagline: 'Online stores that make browsing and buying feel effortless on any device.',
+    tagline:
+      'An online store with a clear catalogue and a checkout that works on a phone.',
     metaDescription:
-      'E-commerce website development with product listings, cart, checkout flow and mobile-first design — built to turn browsing into orders.',
+      'E-commerce website development from CampusCreatives. Product catalogues, cart and checkout, payment gateway setup, order management and customer accounts, for businesses worldwide.',
     overview: [
-      'An online store has one job: remove friction between a customer finding a product and paying for it. Every extra click, confusing label or slow-loading image costs you sales.',
-      'We build stores with a clear catalogue, straightforward product pages and a checkout flow that asks for nothing it does not need. Mobile matters most — most of your traffic will arrive on a phone.',
-      'Orders, inventory and customer records are handled through a proper backend rather than being hard-coded, so you can run the store rather than just publish it.',
+      'An online store has one job: get a customer from a product page to a paid order without anything getting in the way.',
+      'So we keep the catalogue clear, the product pages honest, and the checkout short. We ask for no more information than we need to ship the order.',
+      'Products, stock and orders are handled in a proper backend, not hard-coded into the pages. That means you can run the shop day to day, not just launch it.',
     ],
     problems: [
       {
-        title: 'The cart flow loses people',
-        description: 'Confusing buttons, surprise costs at the last step and unclear totals cause abandonment before payment.',
+        title: 'People give up at the cart',
+        description:
+          'Confusing buttons, extra costs that appear at the last step, and unclear totals all cause people to leave before paying.',
       },
       {
         title: 'Product pages do not sell',
-        description: 'Missing images, thin descriptions and no clear call to action leave visitors with nothing to act on.',
+        description:
+          'Thin descriptions, missing photos and no obvious next step leave visitors with nothing to do.',
       },
       {
-        title: 'Stock and orders are hard to manage',
-        description: 'Updating products by editing code means mistakes, delays and a real risk of selling something you have run out of.',
+        title: 'Stock and orders are a headache',
+        description:
+          'Changing products means editing code, which brings mistakes, delays and the risk of selling something you have run out of.',
       },
       {
-        title: 'The store feels slow on mobile',
-        description: 'Heavy product imagery and a slow frontend are the two most common causes of mobile cart abandonment.',
+        title: 'It feels slow on a phone',
+        description:
+          'Big product photos and a heavy site are the two most common reasons people drop out on mobile.',
+      },
+      {
+        title: 'You cannot tell what is selling',
+        description:
+          'Without proper reporting, you are guessing what to restock and what to drop.',
       },
     ],
     features: [
       {
-        title: 'Product catalogue & categories',
-        description: 'A structured catalogue with categories, filters and search that stays quick as your range grows.',
+        title: 'A catalogue that scales',
+        description:
+          'Categories, filters and search, built to stay usable as you add more products.',
       },
       {
-        title: 'Product detail pages',
-        description: 'Clear imagery, descriptions, pricing, stock status and a prominent add-to-cart action.',
+        title: 'Product pages that answer questions',
+        description:
+          'Clear photos, honest descriptions, pricing, stock status and one obvious button to press.',
       },
       {
-        title: 'Cart & checkout flow',
-        description: 'A short, predictable checkout that shows totals early and asks for no unnecessary details.',
+        title: 'A short checkout',
+        description:
+          'Totals shown early, and no fields we do not need to send the order.',
       },
       {
-        title: 'Order management backend',
-        description: 'A Node and MongoDB backend to manage products, stock levels and orders.',
+        title: 'Order management',
+        description:
+          'A backend for products, stock levels and orders, so nothing needs a developer.',
       },
       {
-        title: 'Admin-friendly product updates',
-        description: 'Products are managed as data, so day-to-day updates do not require code changes.',
+        title: 'Customer accounts',
+        description:
+          'Saved details, order history and a quicker repeat purchase.',
       },
       {
-        title: 'Payment gateway integration',
-        description: 'Razorpay, Stripe or another gateway of your choice, wired to the order flow.',
+        title: 'Payment gateway setup',
+        description:
+          'Razorpay, Stripe or another gateway you already have, wired into the order flow.',
       },
       {
-        title: 'Mobile-first storefront',
-        description: 'Designed mobile-first because that is where most of your customers will actually buy.',
+        title: 'Built for phones first',
+        description:
+          'Designed mobile first, because that is where most of your customers will buy.',
       },
       {
-        title: 'SEO for product pages',
-        description: 'Structured product data so your listings can appear in richer search results.',
+        title: 'Sales reporting',
+        description:
+          'Revenue, best sellers, stock levels and order status on one screen.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your product model',
+        description:
+          'Simple products, sizes and colours, bundles or tiered pricing, modelled on how you sell.',
+      },
+      {
+        title: 'Checkout for your market',
+        description:
+          'Payment methods, currencies, tax and shipping rules set up for the places you sell to.',
+      },
+      {
+        title: 'Digital products',
+        description:
+          'Licences, downloads and delivery, if you sell files rather than physical goods.',
+      },
+      {
+        title: 'Trade and B2B pricing',
+        description:
+          'Tiered prices, customer-specific pricing and order minimums for business buyers.',
+      },
+      {
+        title: 'Offers and promotions',
+        description:
+          'Discount codes, bundles, minimum spend rules and campaign pages.',
+      },
+      {
+        title: 'Connected fulfilment',
+        description:
+          'Order alerts by email and WhatsApp, and stock synced with your other systems.',
       },
     ],
     deliverables: [
       'Storefront with catalogue and categories',
       'Product listing and detail pages',
-      'Cart and checkout flow',
+      'Cart and checkout',
       'Order management backend',
+      'Customer accounts',
       'Payment gateway integration',
-      'Product structured data',
+      'Sales and stock dashboards',
       'Admin documentation',
     ],
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Razorpay / Stripe'],
-    timeline: 'Typically 3–5 weeks depending on catalogue size and payment provider.',
+    tech: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Tailwind CSS',
+      'Razorpay / Stripe',
+    ],
+    timeline:
+      'Usually three to five weeks, depending on how many products you have and which payment provider you use.',
     process: [
-      { step: 1, title: 'Catalogue & checkout scope', description: 'We define the products, variants, shipping rules and payment flow up front.' },
-      { step: 2, title: 'Store design', description: 'We design the storefront, product pages and checkout screens before building.' },
-      { step: 3, title: 'Build storefront & backend', description: 'React front end with a Node and MongoDB API handling catalogue, cart and orders.' },
-      { step: 4, title: 'Payment & device testing', description: 'We test the full purchase flow on real devices and verify payments end to end.' },
-      { step: 5, title: 'Launch & handover', description: 'We deploy, check the live store and show you how to manage products and orders.' },
+      {
+        step: 1,
+        title: 'Agree the catalogue',
+        description:
+          'Products, variants, shipping rules and how payment will work, decided up front.',
+      },
+      {
+        step: 2,
+        title: 'Design the store',
+        description:
+          'The storefront, product pages and checkout are designed before we build them.',
+      },
+      {
+        step: 3,
+        title: 'Build it',
+        description:
+          'A React front end with a Node and MongoDB backend handling the catalogue, cart and orders.',
+      },
+      {
+        step: 4,
+        title: 'Test the whole purchase',
+        description:
+          'We go through a full order on real devices and check the payment end to end.',
+      },
+      {
+        step: 5,
+        title: 'Launch and show you',
+        description:
+          'We deploy, check the live store and show you how to manage products and orders.',
+      },
     ],
     faqs: [
       {
         q: 'Which payment gateway do you support?',
-        a: 'Razorpay and Stripe are the usual choices for Indian businesses, and we can integrate others if you already have a merchant account. We will advise on the best fit for your business.',
+        a: 'Razorpay and Stripe are the usual choices for Indian businesses, and we can work with others if you already have a merchant account. We will tell you which fits your situation best.',
       },
       {
         q: 'Can I add or edit products after launch?',
-        a: 'Yes. Products are managed as data through an admin interface, so adding stock, changing prices or editing descriptions does not require a code change.',
+        a: 'Yes. Products are managed through an admin screen, so changing a price or adding stock does not need a code change.',
       },
       {
-        q: 'Will the store handle growth in products?',
-        a: 'Yes. The catalogue is built around categories and filtering so it stays usable as the number of products grows, and we can add pagination, search and caching as needed.',
+        q: 'Will it cope with more products?',
+        a: 'Yes. The catalogue is built around categories and filtering, so it stays usable as you grow. We can add search, caching and more as you need them.',
       },
       {
-        q: 'Do you handle shipping and taxes?',
-        a: 'We build in the rules you specify — shipping tiers, tax calculation and order states are all configurable. Payment gateway fees are separate and set by the gateway itself.',
+        q: 'Can I sell in other currencies?',
+        a: 'Yes, as long as your payment gateway supports it. Currency display, pricing and checkout are set up for the markets you sell to.',
       },
       {
-        q: 'Do you provide training?',
-        a: 'Yes. You get a recorded walkthrough or a live session covering product management, orders and the content areas you will edit yourself.',
+        q: 'Can you handle shipping and taxes?',
+        a: 'Yes. Shipping tiers, tax rules and order statuses are built to whatever you specify. Gateway fees are separate and set by the gateway.',
       },
     ],
   },
 
   {
-    slug: 'portfolio-website-development',
-    title: 'Portfolio Website Development',
-    shortTitle: 'Portfolio',
-    icon: 'Palette',
-    category: 'Portfolio',
+    slug: 'crm-development',
+    title: 'Custom CRM Development',
+    shortTitle: 'CRM',
+    icon: 'Users',
+    category: 'CRM',
     featured: true,
-    tagline: 'A personal site that presents your work with the polish it deserves.',
+    tagline:
+      'One place for every customer, lead and follow-up, so nothing slips through.',
     metaDescription:
-      'Portfolio website development for designers, developers, photographers and creatives — designed to put your best work in front of people.',
+      'Custom CRM development from CampusCreatives. Lead management, customer records, sales pipeline, follow-up reminders and reporting dashboards, built around how your team actually sells.',
     overview: [
-      'A portfolio is a sales tool, not a gallery. It has to make someone stop, understand what you do and get in touch — in that order.',
-      'We build portfolio sites where the work is the focus: fast-loading images, clean typography, project detail pages that tell a story, and a clear path to contact you.',
-      'The structure is easy to extend, so adding your next project takes minutes rather than a rebuild.',
+      'Most teams do not have a CRM problem. They have a spreadsheet problem. Leads sit in one file, follow-ups live in someone’s head, and there is no clear view of where anything actually is.',
+      'We build a CRM around the way you really work. The stages you sell through, the fields you genuinely track, the follow-ups that actually matter. We do not add features just because a template has them.',
+      'The result is a system your team will use, because it removes work rather than adding it. One record per customer, one place for follow-ups, and reporting you can act on.',
     ],
     problems: [
       {
-        title: 'Your best work is buried',
-        description: 'Visitors cannot tell which pieces to look at first, so they scan a thumbnail grid and leave.',
+        title: 'Leads live in a spreadsheet',
+        description:
+          'Enquiries arrive by email, WhatsApp, your website form and the phone, and end up in different places. Some are never followed up at all.',
       },
       {
-        title: 'The site says nothing about you',
-        description: 'Without context, a strong image reads as an average one — people need to know what you do before they value the work.',
+        title: 'Nobody knows what stage a deal is at',
+        description:
+          'Without clear stages you cannot tell a fresh enquiry from one about to close, so forecasting turns into guesswork.',
       },
       {
-        title: 'Images make the page crawl',
-        description: 'Unoptimised photos are the single biggest cause of slow portfolio pages, and slow pages lose clients.',
+        title: 'Follow-ups depend on memory',
+        description:
+          'The tasks that decide whether a deal happens sit in people’s heads, so they get skipped in the busiest weeks.',
       },
       {
-        title: 'There is no way to get hired',
-        description: 'Contact details in a footer nobody scrolls to is not a pipeline.',
+        title: 'Customer history is scattered',
+        description:
+          'Every conversation, order and note is somewhere else, so answering a customer means searching around.',
+      },
+      {
+        title: 'Reporting is rebuilt every month',
+        description:
+          'Someone exports several files and puts the same report together again, with slightly different numbers each time.',
       },
     ],
     features: [
       {
-        title: 'Featured project layouts',
-        description: 'Purpose-built layouts that give each project the space it needs to land.',
+        title: 'Lead capture',
+        description:
+          'Every enquiry from your website, email or WhatsApp becomes a tracked lead with a source and a status.',
       },
       {
-        title: 'Project detail pages',
-        description: 'Every project gets its own page with context, images and an outcome.',
+        title: 'Sales pipeline',
+        description:
+          'Stages that match how you sell, with a clear next action on every record.',
       },
       {
-        title: 'Category & tag filtering',
-        description: 'Visitors filter by discipline so they reach relevant work immediately.',
+        title: 'Customer records',
+        description:
+          'The whole history in one place: enquiries, notes, orders, files and conversations.',
       },
       {
-        title: 'Optimised image pipeline',
-        description: 'Responsive images with lazy loading and modern formats so galleries stay fast.',
+        title: 'Follow-up management',
+        description:
+          'Scheduled tasks and reminders, so nothing depends on someone remembering.',
       },
       {
-        title: 'About and contact sections',
-        description: 'Your background, availability and a direct route to hire you.',
+        title: 'Reporting and dashboards',
+        description:
+          'Live figures for pipeline value, conversion, source performance and team activity.',
       },
       {
-        title: 'Social sharing metadata',
-        description: 'Shared links render proper previews on WhatsApp, LinkedIn and X.',
+        title: 'Roles and access',
+        description:
+          'Each person sees what their role allows, so customer data stays appropriately private.',
       },
       {
-        title: 'Easy project additions',
-        description: 'Add a new project by appending one entry to a single data file.',
+        title: 'Activity timeline',
+        description:
+          'A dated record of every touchpoint on a deal, so whoever picks it up next knows the history.',
+      },
+      {
+        title: 'Import and export',
+        description:
+          'Bring your existing data across, and get it back out in a usable format whenever you need it.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your stages, not ours',
+        description:
+          'The stages, labels and exit conditions are yours. We do not impose a generic sales method on you.',
+      },
+      {
+        title: 'Your fields',
+        description:
+          'Every field your team already tracks, including the ones no off the shelf product has.',
+      },
+      {
+        title: 'Rules that run themselves',
+        description:
+          'Automatic stage changes, task creation, notifications and assignments when a condition is met.',
+      },
+      {
+        title: 'Scoring and prioritising',
+        description:
+          'Lead scoring or fit rules, so the team knows what to work on first.',
+      },
+      {
+        title: 'Your message templates',
+        description:
+          'The emails and WhatsApp messages you actually send, inserted when a task is due.',
+      },
+      {
+        title: 'Connected to your other tools',
+        description:
+          'Your website forms, email, spreadsheets and other systems, linked through the API.',
       },
     ],
     deliverables: [
-      'Portfolio homepage with featured work',
-      'Project detail pages',
-      'Category and tag filtering',
-      'About and contact sections',
-      'Optimised, responsive image handling',
-      'Social sharing metadata',
-      'Deployment and handover',
+      'CRM web application with role based access',
+      'Lead capture connected to your website',
+      'Pipeline, customer and follow-up modules',
+      'Reporting dashboards',
+      'Data import and export',
+      'API and deployment documentation',
     ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Framer Motion / Motion'],
-    timeline: 'Typically 1–2 weeks for a focused portfolio of up to 8–10 projects.',
+    tech: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT / session authentication',
+      'Tailwind CSS',
+    ],
+    timeline:
+      'Scoped per project, usually four to eight weeks depending on which modules you need.',
     process: [
-      { step: 1, title: 'Review your work', description: 'You send your projects and images. We decide what leads and what supports.' },
-      { step: 2, title: 'Design direction', description: 'We design the homepage and one project page to set the visual language.' },
-      { step: 3, title: 'Build', description: 'We develop the components, project templates and filtering.' },
-      { step: 4, title: 'Polish & test', description: 'Image optimisation, scroll behaviour, mobile checks and accessibility pass.' },
-      { step: 5, title: 'Launch', description: 'We deploy it, verify it live and hand over the project data file.' },
+      {
+        step: 1,
+        title: 'Map how you sell',
+        description:
+          'We write down the stages, the fields and the follow-ups your team uses today.',
+      },
+      {
+        step: 2,
+        title: 'Model the data',
+        description:
+          'We design the database and the screens, and agree exactly what is in scope.',
+      },
+      {
+        step: 3,
+        title: 'Build the core',
+        description:
+          'Leads, pipeline, customer records and follow-ups are built against the agreed model.',
+      },
+      {
+        step: 4,
+        title: 'Reporting and connections',
+        description:
+          'Dashboards, rules and links to your website and other systems.',
+      },
+      {
+        step: 5,
+        title: 'Test and roll out',
+        description:
+          'We test with your real data, train the team and go live alongside your current process.',
+      },
     ],
     faqs: [
       {
-        q: 'How many projects should I send?',
-        a: 'Six to ten strong pieces beats twenty mixed ones. If you have more, we can load the first set and you can add the rest yourself after launch.',
+        q: 'Why not just buy a ready made CRM?',
+        a: 'For a lot of businesses that is the right answer and we will say so. A custom build makes more sense when your process has steps an off the shelf product does not support, or when you want your data to live in a system you control.',
       },
       {
-        q: 'Can I add projects myself later?',
-        a: 'Yes. Every project is one entry in a single data file. You add the title, description, images and tags, and it appears in the grid and filters automatically.',
+        q: 'Can you bring our existing data across?',
+        a: 'Yes. We import from spreadsheets, CSV exports or an older system, and clean the data as part of the work.',
       },
       {
-        q: 'Will large images slow it down?',
-        a: 'We handle that. Images are resized, compressed and served responsively, with lazy loading below the fold so the first view loads fast even on mobile data.',
+        q: 'Will the team actually use it?',
+        a: 'We build around the work your team already does rather than asking them to change how they work. That is usually the difference between a CRM that gets used and one that gets abandoned.',
       },
       {
-        q: 'Do I need to provide a domain?',
-        a: 'If you do not have one, we can register a domain and set up hosting for you as part of the project.',
+        q: 'Does it work on a phone?',
+        a: 'Yes. CRMs get used away from a desk, so the interface is built to work on a phone throughout.',
+      },
+      {
+        q: 'Who owns the data?',
+        a: 'You do. It stays in your database, on your hosting. There is no per user licence and no vendor holding it hostage.',
       },
     ],
   },
 
   {
-    slug: 'landing-page-development',
-    title: 'Landing Page Development',
-    shortTitle: 'Landing Pages',
-    icon: 'Rocket',
-    category: 'Landing Page',
-    featured: false,
-    tagline: 'One focused page built to turn a specific audience into a specific action.',
-    metaDescription:
-      'Landing page development for campaigns, launches and promotions — a single focused page designed and built to convert visitors into leads.',
-    overview: [
-      'A landing page has a single job: convince one specific audience to do one specific thing. Everything that does not serve that goal comes out.',
-      'We build landing pages with a clear promise in the headline, evidence in the body and a low-friction action — whether that is a form, a booking, a purchase or a direct message.',
-      'Because a landing page is usually tied to a campaign, we build it to be updated quickly as your offer changes.',
-    ],
-    problems: [
-      {
-        title: 'Your ad traffic lands on the homepage',
-        description: 'Homepages answer many questions at once. A campaign needs a page that answers one question immediately.',
-      },
-      {
-        title: 'The page describes features, not outcomes',
-        description: 'People do not buy features. They buy the result those features produce for them.',
-      },
-      {
-        title: 'Too many actions compete',
-        description: 'Six buttons on one page means six chances to lose the visitor. One clear action converts better.',
-      },
-      {
-        title: 'No way to measure it',
-        description: 'Without conversion tracking, you cannot tell whether the page worked or the traffic was wrong.',
-      },
-    ],
-    features: [
-      {
-        title: 'Single focused message',
-        description: 'Headline, subheadline and supporting proof written around one audience and one action.',
-      },
-      {
-        title: 'Conversion-focused layout',
-        description: 'A deliberate visual order that leads the eye from promise to proof to action.',
-      },
-      {
-        title: 'Social proof blocks',
-        description: 'Testimonial, client logo or trust signals placed where they answer the doubt that stops a purchase.',
-      },
-      {
-        title: 'Enquiry or booking form',
-        description: 'A short, validated form — fewer fields means more completions.',
-      },
-      {
-        title: 'Mobile-first build',
-        description: 'Designed for the phone in the visitor’s hand, because that is where paid traffic converts.',
-      },
-      {
-        title: 'Fast load times',
-        description: 'Minimal dependencies so the page loads quickly even on a slow mobile connection.',
-      },
-      {
-        title: 'Analytics & event tracking',
-        description: 'GA4 ready, plus tracked events for the key actions so you can see what converts.',
-      },
-    ],
-    deliverables: [
-      'Single-page landing site',
-      'Enquiry or booking form',
-      'Mobile-first responsive design',
-      'SEO metadata and social sharing tags',
-      'Analytics-ready event structure',
-      'Deployment',
-    ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Motion'],
-    timeline: 'Typically 5–10 days from approved content.',
-    process: [
-      { step: 1, title: 'Define the audience & action', description: 'Who this page is for and exactly what they should do when they land.' },
-      { step: 2, title: 'Message & outline', description: 'We draft the page flow and confirm the copy before design.' },
-      { step: 3, title: 'Design & build', description: 'We design the page and build it as a fast, focused React page.' },
-      { step: 4, title: 'Test the funnel', description: 'We check the form end to end, test on mobile and confirm the analytics events fire.' },
-      { step: 5, title: 'Publish & iterate', description: 'We go live and you can request changes as campaign results come in.' },
-    ],
-    faqs: [
-      {
-        q: 'Do you write the copy?',
-        a: 'We can draft the copy if you supply the raw material about your offer. You will always approve the final wording before we build.',
-      },
-      {
-        q: 'How many forms or offers can a page have?',
-        a: 'One primary action works best. If you need a secondary option, we will test whether it helps or simply splits attention.',
-      },
-      {
-        q: 'Can you build ad variants?',
-        a: 'Yes. Multiple versions of the same landing page for different campaigns or audiences can share the same components.',
-      },
-      {
-        q: 'Will it work with my ads?',
-        a: 'Yes. We can match the page to the ad’s promise, and add tracking parameters so you can see performance per campaign.',
-      },
-    ],
-  },
-
-  {
-    slug: 'restaurant-website-development',
-    title: 'Restaurant Website Development',
-    shortTitle: 'Restaurants',
-    icon: 'UtensilsCrossed',
-    category: 'Restaurant',
-    featured: false,
-    tagline: 'A website that makes guests hungry — and makes it easy to find you and book.',
-    metaDescription:
-      'Restaurant website development with an appetising design, digital menu, table booking, location map and Google-friendly local SEO.',
-    overview: [
-      'For a restaurant, the website has two jobs: make people want to eat there, and make it effortless to find, call or book.',
-      'We build restaurant sites where the food leads. Menus are readable on a phone in a dim room, hours and location are always one tap away, and the design carries the personality of the place.',
-      'Local search is a large part of how restaurants are found, so we build in the structured data and location details that help you appear in map and search results.',
-    ],
-    problems: [
-      {
-        title: 'Your menu is a PDF',
-        description: 'A PDF menu is hard to read on a phone, cannot be searched, and does nothing for local search visibility.',
-      },
-      {
-        title: 'Guests cannot find your hours',
-        description: 'If opening hours are not on the first screen, many people simply do not come.',
-      },
-      {
-        title: 'Bookings get lost in DMs',
-        description: 'Scrolling through comment threads for a table reservation wastes staff time and loses guests.',
-      },
-      {
-        title: 'You are invisible in map searches',
-        description: 'Missing location and menu structured data means Google has little to show for your listing.',
-      },
-    ],
-    features: [
-      {
-        title: 'Appetising visual design',
-        description: 'Photography-forward layout, warm palette treatment and typography that reads well on a phone.' },
-      {
-        title: 'Digital menu',
-        description: 'Dishes, categories, descriptions and prices in a searchable format — easy to update when the menu changes.' },
-      {
-        title: 'Table booking form',
-        description: 'A reservation form for date, time and party size that reaches you directly.' },
-      {
-        title: 'Hours & location',
-        description: 'Opening hours, address, embedded map and one-tap directions on every page.' },
-      {
-        title: 'Click-to-call & WhatsApp',
-        description: 'Direct contact buttons that work instantly on mobile.' },
-      {
-        title: 'Gallery',
-        description: 'A photo gallery of dishes and the space, optimised so it stays fast.' },
-      {
-        title: 'Local SEO foundations',
-        description: 'Restaurant, menu and address structured data to support map and local search visibility.' },
-      {
-        title: 'Review links',
-        description: 'Prominent links to your Google reviews so ratings keep growing.' },
-    ],
-    deliverables: [
-      'Restaurant website with homepage, menu, about and contact pages',
-      'Searchable digital menu',
-      'Table reservation form',
-      'Embedded map and click-to-call buttons',
-      'Restaurant and menu structured data',
-      'Photo gallery with optimisation',
-      'Deployment and handover',
-    ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
-    timeline: 'Typically 1–2 weeks for a site with a full menu.',
-    process: [
-      { step: 1, title: 'Menu & brand review', description: 'We take your current menu, photos and brand details and plan the structure around them.' },
-      { step: 2, title: 'Design the experience', description: 'We design the look and feel, prioritising how the food and the key details are presented.' },
-      { step: 3, title: 'Build the site', description: 'We build the pages, the menu system and the booking form.' },
-      { step: 4, title: 'Mobile check', description: 'We test the site on phone sizes specifically, because that is how most guests will open it.' },
-      { step: 5, title: 'Launch & handover', description: 'We deploy, verify the live site and show you how to update the menu.' },
-    ],
-    faqs: [
-      {
-        q: 'How do I update the menu when prices change?',
-        a: 'The menu is managed as data. You update items and prices in one place and the change appears across the site immediately.',
-      },
-      {
-        q: 'Can guests book a table directly?',
-        a: 'The booking form collects the date, time, party size and contact details and sends them to you for confirmation. If you would rather use an existing booking platform, we can link or embed it.',
-      },
-      {
-        q: 'Will it show up on Google Maps?',
-        a: 'We build in the address, map and restaurant structured data that support local search, and make sure your Google Business Profile details match the site exactly.',
-      },
-      {
-        q: 'Can you add a delivery or takeaway integration?',
-        a: 'Yes. We can link to your existing delivery platform or build ordering in, depending on what you already use.',
-      },
-    ],
-  },
-
-  {
-    slug: 'website-redesign',
-    title: 'Website Redesign',
-    shortTitle: 'Redesign',
-    icon: 'RefreshCw',
-    category: 'Redesign',
+    slug: 'hrm-development',
+    title: 'HRM Solutions',
+    shortTitle: 'HRM',
+    icon: 'UserRoundCog',
+    category: 'HRM',
     featured: true,
-    tagline: 'Your current site is not the problem. It is just no longer working for you.',
+    tagline:
+      'Employee records, attendance and leave in one system, so HR stops rebuilding them by hand.',
     metaDescription:
-      'Website redesign that keeps what works, fixes what does not, and rebuilds your site around speed, clarity and conversion.',
+      'HRM software development from CampusCreatives. Employee management, attendance, leave, payroll where supported, performance tracking and HR dashboards for businesses worldwide.',
     overview: [
-      'Most redesigns are not needed because a site looks dated. They are needed because the site no longer reflects the business, no longer loads fast, or no longer produces enquiries.',
-      'We start by auditing what you have — speed, structure, mobile experience, search visibility and how well the current site supports conversions. Then we keep what works and rebuild what does not.',
-      'You get a site that feels like a considered upgrade rather than a different website with your name on it.',
+      'Employee details usually end up split across a register, a spreadsheet and a payroll file nobody wants to open. HR then spends the week answering questions the system should answer straight away.',
+      'We build HRM software around how your organisation actually operates. The shift patterns you run, the leave rules you apply, the approvals you need and the reports you are expected to produce.',
+      'You end up with one system for people records, attendance and leave, plus dashboards for the numbers management asks about every month.',
     ],
     problems: [
       {
-        title: 'It looks like it belongs to another decade',
-        description: 'A dated design quietly signals that the business is not keeping up, even when the work is excellent.' },
+        title: 'Employee records live in a register',
+        description:
+          'Personal details, joining dates and role changes are written down and then found again by searching.',
+      },
       {
-        title: 'It is slow, and speed is costing you',
-        description: 'Heavy pages and unoptimised images mean visitors leave before they see what you offer.' },
+        title: 'Attendance is worked out by hand',
+        description:
+          'Hours, overtime and late marks get calculated at month end, usually by one person, usually late.',
+      },
       {
-        title: 'The content was written once and never revisited',
-        description: 'Old services, old pricing and outdated copy make customers doubt the rest of the site.' },
+        title: 'Leave requests happen over WhatsApp',
+        description:
+          'Approvals sit in chat threads, so nobody can answer a question about balances without checking.',
+      },
       {
-        title: 'It does not work on mobile',
-        description: 'A site designed desktop-first and squeezed onto a phone is difficult to read and easy to abandon.' },
+        title: 'Payroll inputs get retyped',
+        description:
+          'The same attendance and leave numbers are copied into another system, which is where errors come from.',
+      },
       {
-        title: 'It is hard to update',
-        description: 'Every small change requires a developer, so the site stays as it was the day it launched.' },
+        title: 'Management reports take days',
+        description:
+          'Headcount, attendance and leave trends are assembled by hand every single month.',
+      },
     ],
     features: [
       {
-        title: 'Full site audit',
-        description: 'A written review of speed, structure, mobile usability, accessibility and SEO before we start.' },
+        title: 'Employee records',
+        description:
+          'One record per person with their details, role, department, reporting line and joining date.',
+      },
       {
-        title: 'Fresh visual identity',
-        description: 'A redesign that suits the business today — not a template with the colours swapped.' },
+        title: 'Attendance management',
+        description:
+          'Clock in and clock out, shift rosters, overtime and leave deductions worked out for you.',
+      },
       {
-        title: 'Content refresh',
-        description: 'Rewriting, restructuring and reorganising the copy so it says what you mean.' },
+        title: 'Leave management',
+        description:
+          'Leave types, balances, accrual rules and an approval chain people can actually follow.',
+      },
       {
-        title: 'Performance rebuild',
-        description: 'Leaner assets, code splitting and lazy loading for a measurably faster site.' },
+        title: 'Payroll support',
+        description:
+          'Payroll inputs and payslip generation, where your provider and local rules support it.',
+      },
       {
-        title: 'Mobile-first layout',
-        description: 'Designed for the phone first, then scaled up to desktop.' },
+        title: 'Performance tracking',
+        description:
+          'Goals, reviews and check-ins recorded against each person, with the history kept.',
+      },
       {
-        title: 'SEO migration care',
-        description: 'Redirects and structure carried across so your existing search rankings are not lost.' },
+        title: 'HR dashboards',
+        description:
+          'Headcount, attendance rates, leave balances, attrition and department breakdowns, live.',
+      },
       {
-        title: 'Modern, maintainable build',
-        description: 'A React codebase that is easy to extend — no more paying a developer for a text change.' },
+        title: 'Documents and letters',
+        description:
+          'Employee documents stored against the record, with controlled access.',
+      },
       {
-        title: 'Analytics baseline',
-        description: 'Performance and event tracking in place so you can see the difference after launch.' },
+        title: 'Roles and access',
+        description:
+          'Employees see their own record, managers see their team, HR sees the organisation.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your leave rules',
+        description:
+          'Leave types, eligibility, accrual and carry forward modelled on your policy, not a default.',
+      },
+      {
+        title: 'Your shifts and rosters',
+        description:
+          'Fixed shifts, rotating rosters, flexible hours and night shifts, as you run them.',
+      },
+      {
+        title: 'Your approval chains',
+        description:
+          'Escalation and delegation rules, so approvals reach the right person without chasing.',
+      },
+      {
+        title: 'Payroll provider links',
+        description:
+          'Where your provider has an API, attendance and leave flow through to payroll automatically.',
+      },
+      {
+        title: 'Performance frameworks',
+        description:
+          'Goal setting, review cycles and rating scales shaped around how you already review people.',
+      },
+      {
+        title: 'Multiple entities',
+        description:
+          'Separate structures for group companies, branches or legal entities where you need them.',
+      },
     ],
     deliverables: [
-      'Site audit with findings and recommendations',
-      'Redesigned responsive website',
-      'Rewritten and reorganised content',
-      'SEO redirect map',
-      'Performance optimisation',
-      'Analytics setup',
-      'Deployment and handover',
+      'HRM web application with role based access',
+      'Employee, attendance and leave modules',
+      'Performance tracking module',
+      'HR dashboards and reporting',
+      'Employee self service portal',
+      'Import of your existing records',
+      'API and deployment documentation',
     ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Motion'],
-    timeline: 'Typically 2–4 weeks depending on site size and how much content needs rewriting.',
+    tech: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT / session authentication',
+      'Tailwind CSS',
+    ],
+    timeline:
+      'Scoped per project, usually four to eight weeks depending on the modules in scope.',
     process: [
-      { step: 1, title: 'Audit the current site', description: 'We review what exists and list what is working, what is not and what is worth keeping.' },
-      { step: 2, title: 'Agree the direction', description: 'We present the redesign plan and confirm what stays, what goes and what is new.' },
-      { step: 3, title: 'Design & build', description: 'New design and a clean React build, reusing proven content where it still serves.' },
-      { step: 4, title: 'Test & migrate', description: 'Quality checks, redirect mapping and a full pass before switching over.' },
-      { step: 5, title: 'Launch & compare', description: 'We go live, monitor for regressions and compare performance against the old site.' },
+      {
+        step: 1,
+        title: 'Understand your policies',
+        description:
+          'We write down your leave rules, shift patterns, approval chains and reporting needs.',
+      },
+      {
+        step: 2,
+        title: 'Model and design',
+        description:
+          'We design the database and the screens employees and managers will use.',
+      },
+      {
+        step: 3,
+        title: 'Build the modules',
+        description:
+          'Records, attendance, leave and performance are built and tested.',
+      },
+      {
+        step: 4,
+        title: 'Dashboards and migration',
+        description:
+          'Reporting is built and your existing records are imported and checked.',
+      },
+      {
+        step: 5,
+        title: 'Test and roll out',
+        description:
+          'We test with real data, train employees and managers, and go live.',
+      },
     ],
     faqs: [
       {
-        q: 'Will my Google rankings drop during the redesign?',
-        a: 'Not if it is done properly. We keep your URLs stable, carry over page titles and descriptions, map every old URL to a new one and install redirects so no link or ranking is lost.',
+        q: 'Is payroll included?',
+        a: 'That depends on your payroll provider and the rules you operate under. We can build the payroll inputs, feed attendance and leave through, and generate payslips where that is supported. We will tell you plainly what is and is not in scope before we start.',
       },
       {
-        q: 'Can we keep the same content?',
-        a: 'We can, but we will flag what needs rewriting — usually the homepage, the about page and anything about services that has changed.',
+        q: 'Can employees use it themselves?',
+        a: 'Yes. There is a self service area where each employee can view their record, request leave, see their attendance and download their documents.',
       },
       {
-        q: 'Do you redesign in stages?',
-        a: 'We can. A staged redesign lets us launch the highest-traffic pages first, learn from real traffic and roll the rest out behind it.',
+        q: 'How is employee privacy handled?',
+        a: 'Access follows roles. Employees see their own data, managers see their direct reports, HR sees the organisation, and every access is logged.',
       },
       {
-        q: 'What if I like the current site?',
-        a: 'Then we will focus on performance, mobile and structure rather than appearance. Not every redesign needs a new look to be worth doing.',
+        q: 'Can you import our existing records?',
+        a: 'Yes. Employee lists, join dates, balances and past attendance can be imported from spreadsheets or CSV exports.',
+      },
+      {
+        q: 'Does it work for shift based teams?',
+        a: 'Yes. Rotating rosters, night shifts, flexible hours and overtime calculation are all supported.',
       },
     ],
   },
 
   {
-    slug: 'seo-services',
-    title: 'SEO Services',
-    shortTitle: 'SEO',
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
+    shortTitle: 'Custom Software',
+    icon: 'CodeXml',
+    category: 'Custom Software',
+    featured: true,
+    tagline:
+      'Software built around how your business works, rather than a tool bent to fit.',
+    metaDescription:
+      'Custom software development from CampusCreatives. Custom web applications, business automation, workflow management, API integrations and database driven applications for businesses worldwide.',
+    overview: [
+      'Some problems cannot be solved with a set of static pages. If your team loses hours every week copying data between systems, or your customers need to log in and manage something, you need an application.',
+      'We build custom software with a React interface and a Node and MongoDB backend. Internal tools, customer portals, dashboards, and the workflow your business actually runs on.',
+      'You own the code and the database. That means the software keeps working, keeps being improved, and never turns into something you cannot change.',
+    ],
+    problems: [
+      {
+        title: 'Your team repeats the same work',
+        description:
+          'Copying details between spreadsheets and retyping them into other systems burns hours every week.',
+      },
+      {
+        title: 'Customers need a login',
+        description:
+          'If people need to track an order, download an invoice or manage a booking, they need accounts and protected pages.',
+      },
+      {
+        title: 'Your tools do not talk to each other',
+        description:
+          'The gap between your website, your email, your accounts and your operations is where mistakes come from.',
+      },
+      {
+        title: 'Spreadsheets have hit their limit',
+        description:
+          'When the data gets complicated enough that formulas break, a proper database is the sensible next step.',
+      },
+      {
+        title: 'You are locked into a platform',
+        description:
+          'Some platforms make simple changes expensive or impossible. Code you own does not.',
+      },
+    ],
+    features: [
+      {
+        title: 'Custom web applications',
+        description:
+          'An interface built around the exact tasks your users need to complete, nothing more.',
+      },
+      {
+        title: 'Business automation',
+        description:
+          'Routine steps that run themselves: notifications, status changes, document generation, reminders.',
+      },
+      {
+        title: 'Workflow management',
+        description:
+          'Approvals, handoffs and multi stage processes modelled on how the work really moves.',
+      },
+      {
+        title: 'API integrations',
+        description:
+          'Connections to payment gateways, email, storage, maps or any system with a documented interface.',
+      },
+      {
+        title: 'Database driven applications',
+        description:
+          'A properly designed data model, so information is stored once and used everywhere.',
+      },
+      {
+        title: 'Accounts and roles',
+        description:
+          'Secure sign in with role based access, so people see only what they should.',
+      },
+      {
+        title: 'Admin dashboard',
+        description:
+          'A control panel for managing the data your business runs on.',
+      },
+      {
+        title: 'Reporting and dashboards',
+        description:
+          'Charts and summaries showing the numbers you actually make decisions on.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Built around your process',
+        description:
+          'Screens, fields and states follow how the work is really done, including the awkward exceptions.',
+      },
+      {
+        title: 'More than one company or brand',
+        description:
+          'Separate data, users and branding for group companies, brands or regions.',
+      },
+      {
+        title: 'Language and currency',
+        description:
+          'Interface language, date formats and currency set up for the markets you operate in.',
+      },
+      {
+        title: 'Rules that run themselves',
+        description:
+          'Conditional logic that removes manual steps without changing how people think.',
+      },
+      {
+        title: 'Bring your data with you',
+        description:
+          'Data moved across from your current tools, cleaned and verified as it goes.',
+      },
+      {
+        title: 'Your own branding',
+        description:
+          'The application carries your colours, your name and your email templates.',
+      },
+    ],
+    deliverables: [
+      'React front end application',
+      'Node and Express REST API',
+      'MongoDB database design and setup',
+      'Accounts and role based access',
+      'Admin dashboard',
+      'Integrations as agreed',
+      'API and deployment documentation',
+    ],
+    tech: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT / session authentication',
+      'Tailwind CSS',
+    ],
+    timeline:
+      'Scoped after we talk through the requirements, usually three to eight weeks.',
+    process: [
+      {
+        step: 1,
+        title: 'Work out the requirements',
+        description:
+          'We map the real workflow, including who does what and what happens when things go wrong.',
+      },
+      {
+        step: 2,
+        title: 'Design the data and screens',
+        description:
+          'The database and the screens are designed before we write any code.',
+      },
+      {
+        step: 3,
+        title: 'Build the backend',
+        description:
+          'Endpoints, accounts and validation are built and tested first.',
+      },
+      {
+        step: 4,
+        title: 'Build the interface',
+        description:
+          'The screens are developed against the tested backend.',
+      },
+      {
+        step: 5,
+        title: 'Test and deploy',
+        description:
+          'We test the whole flow end to end, then deploy and hand it over.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How is custom software priced?',
+        a: 'By scope, not by template. We quote once we understand the requirements, based on the screens, the roles involved and any integrations. You get a fixed price before work starts.',
+      },
+      {
+        q: 'Will it work on mobile?',
+        a: 'Yes. Applications are built to be responsive, so staff can use them on a phone when they are away from a desk.',
+      },
+      {
+        q: 'Do we own the code and the data?',
+        a: 'Yes. The source code and the database are handed over to you, hosted wherever you choose. There is no lock in.',
+      },
+      {
+        q: 'Can it connect to what we already use?',
+        a: 'Usually yes. We connect to payment gateways, email providers, storage and common business APIs through their documented interfaces.',
+      },
+      {
+        q: 'What happens after launch?',
+        a: 'Applications keep changing. We can agree a support arrangement, or you can extend the code yourself. It is yours, and it is documented.',
+      },
+    ],
+  },
+
+  {
+    slug: 'seo-digital-services',
+    title: 'SEO & Digital Services',
+    shortTitle: 'SEO & Digital',
     icon: 'Search',
-    category: 'SEO',
+    category: 'SEO & Digital Services',
     featured: true,
-    tagline: 'Be found for the searches that bring you customers — not just the ones that bring traffic.',
+    tagline:
+      'Getting found by search, staying registered, and keeping the site healthy.',
     metaDescription:
-      'SEO services for small businesses: technical foundations, on-page optimisation, local search and content structure that helps the right people find you.',
+      'SEO and digital services from CampusCreatives. Search optimisation, domain registration assistance, hosting setup and website maintenance, so your site stays found, secure and online.',
     overview: [
-      'SEO is the practice of making a website easier to find and easier to trust for the people searching for what you offer. It is slower than advertising and it compounds — which is exactly why it is worth doing properly.',
-      'We work on the fundamentals first: a technically sound site that search engines can crawl, pages with clear metadata, a site structure that matches how customers search, and content that answers real questions.',
-      'For local businesses we also focus on map and local listings, because for many customers that is where the decision actually happens.',
+      'SEO means making a website easier to find and easier to trust for the people already searching for what you offer. It is slower than advertising and it keeps adding up, which is why it is worth doing properly.',
+      'We start with the fundamentals. A site search engines can actually crawl, pages with clear metadata, a structure that matches how customers search, and content that answers real questions.',
+      'Alongside that we handle the practical side: domain registration, hosting and ongoing maintenance, so your site stays registered, secure and online without you having to think about it.',
     ],
     problems: [
       {
         title: 'You are invisible on Google',
-        description: 'Your competitors rank for the searches that bring them business, and you are not on the page.' },
+        description:
+          'Your competitors rank for the searches that bring them work, and you are not on the page.',
+      },
       {
-        title: 'Your pages rank for the wrong things',
-        description: 'Getting traffic that never converts costs you time and money without producing revenue.' },
+        title: 'You get the wrong kind of traffic',
+        description:
+          'Visitors who never convert cost you time and money and produce nothing.',
+      },
       {
-        title: 'Nobody can find you locally',
-        description: 'If you are not appearing in map results when someone searches near you, you are losing nearby customers.' },
+        title: 'Nobody finds you locally',
+        description:
+          'If you are not showing up when someone searches near you, you are losing nearby customers.',
+      },
       {
-        title: 'Search engines cannot read your site properly',
-        description: 'Broken links, missing metadata and a confusing structure all work against your visibility.' },
+        title: 'Search engines cannot read your site',
+        description:
+          'Broken links, missing metadata and a confusing structure all work against your visibility.',
+      },
       {
-        title: 'Content has gone stale',
-        description: 'Old pages about services you no longer offer dilute your relevance and confuse visitors.' },
+        title: 'Your domain or hosting is about to lapse',
+        description:
+          'An unrenewed domain or a lapsing host takes the business offline without warning.',
+      },
     ],
     features: [
       {
-        title: 'Technical SEO foundations',
-        description: 'Site speed, mobile friendliness, crawlability, redirects, sitemaps and robots directives.' },
+        title: 'Technical foundations',
+        description:
+          'Speed, mobile friendliness, crawlability, redirects, sitemaps and robots directives.',
+      },
       {
-        title: 'On-page optimisation',
-        description: 'Unique title tags, meta descriptions, heading structure and internal linking for every key page.' },
+        title: 'On page optimisation',
+        description:
+          'Unique titles, meta descriptions, heading structure and internal links on every key page.',
+      },
       {
-        title: 'Keyword and intent research',
-        description: 'We map the searches your customers make and what they actually want to find.' },
+        title: 'Research that matters',
+        description:
+          'We map the searches your customers make and what they are really looking for.',
+      },
       {
         title: 'Local SEO',
-        description: 'Optimisation for map and local results, including location and business structured data.' },
+        description:
+          'Optimisation for map and local results, including location and business structured data.',
+      },
       {
         title: 'Structured data',
-        description: 'Schema markup for your business, services, articles and product information.' },
+        description:
+          'Schema markup for your business, services, articles and products.',
+      },
       {
-        title: 'Content recommendations',
-        description: 'A prioritised list of pages to write or improve, based on what is missing for your audience.' },
+        title: 'Domain registration help',
+        description:
+          'Finding, registering and setting up your domain, with the account in your name.',
+      },
       {
-        title: 'Performance improvements',
-        description: 'The technical work that directly affects both rankings and how long visitors stay.' },
+        title: 'Hosting setup',
+        description:
+          'Hosting that suits your site, with SSL, DNS and deployment all configured.',
+      },
       {
-        title: 'Clear reporting',
-        description: 'Plain-language reporting on what changed, what improved and what to do next.' },
+        title: 'Maintenance',
+        description:
+          'Updates, backups, uptime monitoring and security patching after launch.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'The markets you sell in',
+        description:
+          'Local, national or international. The search strategy is built for where your customers are.',
+      },
+      {
+        title: 'More than one language',
+        description:
+          'Language and region targeting for businesses serving several markets.',
+      },
+      {
+        title: 'Content written for you',
+        description:
+          'Writing and optimising the pages that are missing from your site.',
+      },
+      {
+        title: 'A maintenance plan',
+        description:
+          'A monthly scope covering updates, backups, monitoring and performance checks.',
+      },
+      {
+        title: 'Analytics and reporting',
+        description:
+          'Measurement set up, and clear reporting on what changed and what improved.',
+      },
+      {
+        title: 'Your name on the accounts',
+        description:
+          'Domains and hosting registered to you, with full credentials handed over.',
+      },
     ],
     deliverables: [
-      'SEO audit with prioritised action list',
-      'Technical fixes and structured data implementation',
-      'On-page optimisation across key pages',
+      'SEO audit with a prioritised action list',
+      'Technical fixes and structured data',
+      'On page optimisation across key pages',
       'Local search optimisation',
-      'Sitemap, robots.txt and canonical configuration',
-      'Content and keyword recommendations',
-      'Performance report against agreed metrics',
+      'Sitemap, robots.txt and canonical setup',
+      'Domain registration and hosting setup',
+      'Maintenance plan and reporting',
     ],
-    tech: ['Google Search Console', 'Google Analytics 4', 'Lighthouse', 'Schema.org', 'React'],
-    timeline: 'Technical fixes are usually live within the first two weeks; ongoing work continues monthly.',
+    tech: [
+      'Google Search Console',
+      'Google Analytics 4',
+      'Lighthouse',
+      'Schema.org',
+      'React',
+      'Vercel',
+    ],
+    timeline:
+      'Technical fixes are usually live within the first two weeks. Ongoing work then continues monthly.',
     process: [
-      { step: 1, title: 'Audit', description: 'Technical, on-page, local and competitor review to establish a baseline.' },
-      { step: 2, title: 'Prioritise', description: 'We separate quick wins from structural work so effort goes where it has the most impact.' },
-      { step: 3, title: 'Implement', description: 'Metadata, structure, schema, speed and internal linking changes go live.' },
-      { step: 4, title: 'Content', description: 'We map and write the content that targets the gaps we found.' },
-      { step: 5, title: 'Measure & refine', description: 'We track results in Search Console and adjust based on what the data shows.' },
+      {
+        step: 1,
+        title: 'Audit',
+        description:
+          'A technical, on page, local and competitor review to set a baseline.',
+      },
+      {
+        step: 2,
+        title: 'Prioritise',
+        description:
+          'We split quick wins from structural work so effort goes where it counts most.',
+      },
+      {
+        step: 3,
+        title: 'Make the changes',
+        description:
+          'Metadata, structure, schema, speed and internal links go live.',
+      },
+      {
+        step: 4,
+        title: 'Content',
+        description: 'We write and optimise the content that fills the gaps we found.',
+      },
+      {
+        step: 5,
+        title: 'Measure and adjust',
+        description:
+          'We track results in Search Console and change what is not working.',
+      },
     ],
     faqs: [
       {
         q: 'How long does SEO take to show results?',
-        a: 'Technical fixes can improve things within a few weeks. Competitive keyword positions typically take three to six months of consistent work. Anyone promising page one next week is overpromising.',
+        a: 'Technical fixes can show up within a few weeks. Competitive keyword positions usually take three to six months of steady work. Anyone promising page one next week is overpromising.',
       },
       {
         q: 'Do you guarantee rankings?',
-        a: 'No. No honest SEO provider can guarantee specific rankings — search engines decide. We guarantee the work is done properly, the fixes are live and you get honest reporting on progress.',
+        a: 'No. No honest provider can guarantee specific rankings, because search engines decide. What we guarantee is that the work gets done properly, the fixes go live, and you get honest reporting either way.',
       },
       {
-        q: 'Do you write content?',
-        a: 'We can. Content that targets the searches your customers make is one of the highest-impact parts of SEO, and we can write or optimise it for you.',
+        q: 'Do you write the content too?',
+        a: 'Yes. Content that matches what your customers search for is one of the most useful parts of SEO, and we can write or improve it for you.',
       },
       {
         q: 'Is local SEO different?',
-        a: 'Yes — it focuses on map listings, location pages and proximity signals. For a business serving a specific area it is usually the fastest route to visible results.',
-      },
-    ],
-  },
-
-  {
-    slug: 'domain-hosting-setup',
-    title: 'Domain & Hosting Setup',
-    shortTitle: 'Domain & Hosting',
-    icon: 'Server',
-    category: 'Domain & Hosting',
-    featured: false,
-    tagline: 'Your address on the internet — registered properly, hosted securely, set up correctly.',
-    metaDescription:
-      'Domain registration, hosting, DNS, SSL and deployment setup for your website, handled end to end with accounts owned by you.',
-    overview: [
-      'A domain is your address on the internet. A host is the place your files live. Getting those two set up properly — with a valid certificate, sensible DNS and a working mail setup — is what makes a website trustworthy and accessible.',
-      'We handle the whole chain: finding the right domain, choosing hosting that fits your traffic, pointing DNS correctly, installing SSL, deploying the build and keeping everything backed up.',
-      'Every account is created in your name and the credentials are yours. If you ever work with another developer, there is no lock-in.',
-    ],
-    problems: [
-      {
-        title: 'You do not have a domain yet',
-        description: 'Using a free subdomain looks unfinished and makes it harder to build trust with customers.' },
-      {
-        title: 'Your hosting is slow or unreliable',
-        description: 'Slow servers and shared hosting plans are a common reason a good site still performs badly.' },
-      {
-        title: 'The browser shows a security warning',
-        description: 'A missing or expired SSL certificate makes visitors think your site is unsafe — and many leave immediately.' },
-      {
-        title: 'Email on your domain does not work',
-        description: 'Sending from a free personal mailbox loses credibility, and broken contact forms send enquiries nowhere.' },
-      {
-        title: 'You are locked in',
-        description: 'Accounts registered under someone else’s name means you cannot move hosts without a fight.' },
-    ],
-    features: [
-      {
-        title: 'Domain search & registration',
-        description: 'We check available names, register the one you want and set it up on your behalf.' },
-      {
-        title: 'Hosting recommendation',
-        description: 'Hosting matched to your site’s needs and realistic traffic, without paying for capacity you will not use.' },
-      {
-        title: 'DNS configuration',
-        description: 'Nameservers, records and routing set up correctly, including any third-party services you use.' },
-      {
-        title: 'SSL / HTTPS',
-        description: 'A valid certificate installed and renewed, with the site redirected to secure HTTPS.' },
-      {
-        title: 'Business email setup',
-        description: 'Mail sending and receiving on your own domain, so enquiries reach hello@campuscreatives.in-style addresses.' },
-      {
-        title: 'Deployment configuration',
-        description: 'Build settings, environment variables and a working production deployment.' },
-      {
-        title: 'Backups & uptime basics',
-        description: 'Automatic backups and a clear plan for restoring the site if something goes wrong.' },
-      {
-        title: 'Ownership handover',
-        description: 'Accounts created in your name with full credentials handed over.' },
-    ],
-    deliverables: [
-      'Registered domain in your name',
-      'Configured hosting account',
-      'Valid SSL certificate with HTTPS redirect',
-      'DNS and mail records configured',
-      'Production deployment',
-      'Backup configuration',
-      'Access credentials and documentation',
-    ],
-    tech: ['Vercel', 'Netlify', 'Cloudflare DNS', 'Namecheap / GoDaddy', 'Google Workspace'],
-    timeline: 'Usually 1–3 days, largely dependent on domain availability and DNS propagation.',
-    process: [
-      { step: 1, title: 'Requirements', description: 'We confirm the domain name, hosting needs and any email addresses you want.' },
-      { step: 2, title: 'Register & configure', description: 'We purchase the domain, set up hosting and point the DNS records correctly.' },
-      { step: 3, title: 'Secure', description: 'SSL installed, HTTPS enforced and email configured for your domain.' },
-      { step: 4, title: 'Deploy', description: 'The site is deployed and every route is verified on the live domain.' },
-      { step: 5, title: 'Hand over', description: 'You receive the login details and a note on how everything fits together.' },
-    ],
-    faqs: [
-      {
-        q: 'How much does a domain cost?',
-        a: 'Most .com and .in domains land in the low hundreds of rupees per year, and the exact figure depends on the extension. Hosting and SSL are separate and quoted individually.',
+        a: 'Yes. Local SEO focuses on map listings, location pages and proximity signals. For a business serving a set area it is usually the quickest route to visible results.',
       },
       {
-        q: 'Do I own the domain and hosting?',
-        a: 'Yes. Everything is registered in your name and you receive full access. We manage it on your behalf, but it is never locked away from you.',
+        q: 'Who owns the domain and hosting?',
+        a: 'You do. Accounts are registered in your name and the credentials are handed over. We manage them for you, but nothing is locked away.',
       },
       {
-        q: 'Which hosting should I choose?',
-        a: 'For a typical business site, a managed platform such as Vercel or Netlify is fast, reliable and inexpensive at low traffic. We will recommend an option that fits your site rather than the most expensive plan.',
-      },
-      {
-        q: 'What happens if I move to another provider later?',
-        a: 'Because the accounts are yours, moving is straightforward. The only thing tied to us is a DNS change, which takes effect once the new host is ready.',
-      },
-    ],
-  },
-
-  {
-    slug: 'custom-web-applications',
-    title: 'Custom Web Applications',
-    shortTitle: 'Web Apps',
-    icon: 'CodeXml',
-    category: 'Web Application',
-    featured: false,
-    tagline: 'When a website is not enough — build the tool that runs the work.',
-    metaDescription:
-      'Custom web application development on the MERN Stack — dashboards, booking systems, internal tools and portals built around how your business actually operates.',
-    overview: [
-      'Some problems cannot be solved with a set of static pages. If your team loses hours every week copying data between spreadsheets, or your customers need to log in and manage something, you need an application.',
-      'We build custom web applications with a React interface and a Node and MongoDB backend — dashboards, booking systems, internal tools, portals and admin panels.',
-      'Because you own the code and the database, the application keeps working and keeps evolving. It does not become a black box you cannot change.',
-    ],
-    problems: [
-      {
-        title: 'Your team repeats the same manual work',
-        description: 'Copying details between spreadsheets and retyping them into other systems burns hours every single week.' },
-      {
-        title: 'Customers need a login',
-        description: 'If people need to track an order, download an invoice or manage bookings, they need accounts and protected pages.' },
-      {
-        title: 'Your existing tools do not talk to each other',
-        description: 'The gap between your CRM, your storefront and your accounting is where mistakes and delays come from.' },
-      {
-        title: 'Spreadsheets have hit their limit',
-        description: 'When the data gets complicated enough that formulas break, a real database is the sensible next step.' },
-      {
-        title: 'You are locked into a platform',
-        description: 'Some platforms make simple changes expensive or impossible. Custom code stays yours.' },
-    ],
-    features: [
-      {
-        title: 'Custom React interface',
-        description: 'A purpose-built interface designed around the exact tasks your users need to complete.' },
-      {
-        title: 'Node and MongoDB backend',
-        description: 'A REST API with a proper data model, so information is stored once and used everywhere.' },
-      {
-        title: 'Authentication & roles',
-        description: 'Secure sign-in with role-based access, so customers and staff only see what they should.' },
-      {
-        title: 'Admin dashboard',
-        description: 'A control panel for managing the data your business runs on.' },
-      {
-        title: 'Reporting & dashboards',
-        description: 'Charts and summaries that show the numbers you actually make decisions on.' },
-      {
-        title: 'Third-party integrations',
-        description: 'Connections to payment gateways, email services, storage, maps or an existing API.' },
-      {
-        title: 'File handling',
-        description: 'Secure upload, storage and retrieval for images, invoices and documents.' },
-      {
-        title: 'Audit trail & validation',
-        description: 'Server-side validation, error handling and activity logs on sensitive actions.' },
-    ],
-    deliverables: [
-      'React front-end application',
-      'Node and Express REST API',
-      'MongoDB database design and setup',
-      'Authentication and role-based access',
-      'Admin dashboard',
-      'Third-party integrations as agreed',
-      'API and deployment documentation',
-    ],
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT / session auth', 'Tailwind CSS'],
-    timeline: 'Scoped per project after a requirements discussion — typically 3–8 weeks.',
-    process: [
-      { step: 1, title: 'Requirements', description: 'We map the real workflow, including who does what and what happens when.' },
-      { step: 2, title: 'Data model & wireframes', description: 'We design the database schema and the screens before building anything.' },
-      { step: 3, title: 'Build the API', description: 'Backend endpoints, authentication and validation are implemented and tested.' },
-      { step: 4, title: 'Build the interface', description: 'We develop the React screens against the tested API.' },
-      { step: 5, title: 'Test & deploy', description: 'End-to-end testing across the whole flow, then deployment and handover.' },
-    ],
-    faqs: [
-      {
-        q: 'How is a web application priced?',
-        a: 'By scope, not by template. We quote after the requirements discussion, based on the screens, the roles involved and any integrations. You get a fixed price before work starts.',
-      },
-      {
-        q: 'Will it work on mobile?',
-        a: 'Yes. Applications are built responsively so staff can use them on a phone, which matters when the work happens away from a desk.',
-      },
-      {
-        q: 'Do I own the code and the database?',
-        a: 'Yes. The source code and database are handed over to you, hosted wherever you choose. There is no lock-in.',
-      },
-      {
-        q: 'Can it integrate with what I already use?',
-        a: 'Usually yes. We integrate with payment gateways, email providers, storage and common business APIs through their documented interfaces.',
-      },
-      {
-        q: 'What about ongoing changes?',
-        a: 'Applications evolve. After launch we can agree a support arrangement, or you can extend the codebase yourself — it is yours, and it is documented.',
+        q: 'What does maintenance include?',
+        a: 'Content and code updates, backups, uptime monitoring, security patching and a performance check each cycle. We agree the exact scope in advance.',
       },
     ],
   },
@@ -927,5 +1255,5 @@ export function getServiceBySlug(slug) {
   return services.find((service) => service.slug === slug) ?? null
 }
 
-/** Services surfaced on the homepage grid — all nine, in catalogue order. */
+/** Services surfaced on the homepage grid, in catalogue order. */
 export const featuredServices = services.filter((service) => service.featured)

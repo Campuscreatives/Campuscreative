@@ -1,7 +1,7 @@
 /**
  * SEO helpers: absolute URLs, meta tag builders and JSON-LD schema builders.
  *
- * Everything here is pure data — no DOM access — so the same builders can be
+ * Everything here is pure data, no DOM access, so the same builders can be
  * reused by the head manager and by any future prerendering step.
  */
 
@@ -22,7 +22,7 @@ export function normalizePath(path = '/') {
 }
 
 export function pageTitle(title) {
-  if (!title) return `${SITE.name} — ${SITE.tagline}`
+  if (!title) return `${SITE.name} | ${SITE.tagline}`
   if (title.includes(SITE.name)) return title
   return `${title} | ${SITE.name}`
 }
@@ -75,7 +75,7 @@ export function organizationSchema() {
 }
 
 /**
- * Local business schema — carries the Coimbatore location so the studio can
+ * Local business schema. Carries the Coimbatore location so the studio can
  * appear in local and map results.
  */
 export function localBusinessSchema() {

@@ -16,7 +16,7 @@ const SECTIONS = [
     heading: '2. Information we collect',
     paragraphs: ['We only collect the information we need to respond to you and to deliver our services. This typically includes:'],
     list: [
-      'Information you give us directly — your name, email address, phone number, business name, and the details you include in an enquiry form or message.',
+      'Information you give us directly: your name, email address, phone number, business name, the country you are in, and the details you include in an enquiry form or message.',
       'Details of the services you ask about, your stated budget range, and your preferred method of contact.',
       'Technical information collected automatically, such as your IP address, browser type, device type and the pages you visit, collected through analytics and server logs.',
       'Website content and materials you provide for a project, which we use only to deliver the work you have commissioned.',
@@ -48,7 +48,7 @@ const SECTIONS = [
       'Some parts of this website rely on third-party providers. They process information on our behalf under their own privacy terms, and we have chosen them with data minimisation in mind:',
     ],
     list: [
-      'An email delivery service (currently Resend) that transmits the contents of an enquiry form to our inbox so we can reply to you. The form is submitted to our own server, which then sends the email — your details are never handled by a third-party form widget in your browser.',
+      'An email delivery service (currently Resend) that transmits the contents of an enquiry form to our inbox so we can reply to you. The form is submitted to our own server, which then sends the email, so your details are never handled by a third-party form widget in your browser.',
       'A hosting and content delivery platform (currently Vercel) that serves the website files and basic request logs.',
       'A font provider that serves the typefaces used on the site.',
       'An analytics provider, if and when Google Analytics 4 is enabled on the site.',
@@ -59,7 +59,7 @@ const SECTIONS = [
   {
     heading: '6. Information submitted through the contact form',
     paragraphs: [
-      'When you send us an enquiry we collect the details you type in — your name, email address, phone number, an optional business name, the service you are interested in, an optional budget range, your preferred contact method and your description of the project.',
+      'When you send us an enquiry we collect the details you type in: your name, email address, phone number with its international dialling code, the country you selected, an optional business name, the service you are interested in, an optional budget range, your preferred contact method and your description of the project.',
       'We use this information only to respond to you and to prepare a quotation. It is transmitted to our own server, which forwards it to our business inbox through our email provider; it is not stored in a marketing database and it is not sold or shared for advertising.',
       'Enquiry submissions are also protected by a hidden field and a rate limit, and every submission is validated on the server as well as in your browser.',
     ],
@@ -76,7 +76,7 @@ const SECTIONS = [
   {
     heading: '8. Data retention and security',
     paragraphs: [
-      'Enquiry information is kept for as long as it is useful to us and you — typically until a project concludes and for a reasonable period afterwards so we can answer questions about it. Client project files are retained for the duration of the engagement and for a reasonable period afterwards for support and handover purposes.',
+      'Enquiry information is kept for as long as it is useful to us and you, typically until a project concludes and for a reasonable period afterwards so we can answer questions about it. Client project files are retained for the duration of the engagement and for a reasonable period afterwards for support and handover purposes.',
       'All measures are reasonable and appropriate to the size of our business, but no method of transmission or storage is completely secure. Please do not send us confidential information you would be unhappy to see lost or misdirected.',
     ],
   },
@@ -106,7 +106,7 @@ export default function PrivacyPolicy() {
   useSeo({
     title: 'Privacy Policy',
     description:
-      'How CampusCreatatives collects, uses and protects the personal information of visitors to campuscreatives.in — including cookies, analytics, third-party services and your rights.',
+      'How CampusCreatatives collects, uses and protects the personal information of visitors to campuscreatives.in, including cookies, analytics, third-party services and your rights.',
     canonical: '/privacy-policy',
     jsonLd: [
       breadcrumbSchema([

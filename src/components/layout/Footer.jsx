@@ -42,7 +42,7 @@ export default function Footer() {
 
             <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-brand-100/75">
               We help individuals, startups, shops and businesses build a credible online
-              presence — modern, responsive websites designed to turn visitors into
+              presence. Modern, responsive websites designed to turn visitors into
               enquiries.
             </p>
 
@@ -151,7 +151,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3 text-[0.9375rem] text-brand-100/80">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
-                <span>Based in Coimbatore, Tamil Nadu — working with clients across India</span>
+                <span>Based in Coimbatore, Tamil Nadu. Working with clients across India and worldwide.</span>
               </li>
             </ul>
           </div>

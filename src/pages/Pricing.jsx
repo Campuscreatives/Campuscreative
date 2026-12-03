@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Clock3, FileText, IndianRupee, Layers, MessageSquare, PencilRuler } from 'lucide-react'
+import { ArrowRight, Check, Clock3, FileText, IndianRupee, Layers, LifeBuoy, MessageSquare, PencilRuler } from 'lucide-react'
 import PageHero from '../components/layout/PageHero.jsx'
 import PageTransition from '../components/layout/PageTransition.jsx'
 import Section from '../components/ui/Section.jsx'
 import Container from '../components/ui/Container.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import Reveal, { RevealGroup, RevealItem } from '../components/ui/Reveal.jsx'
+import Button from '../components/ui/Button.jsx'
 import FaqAccordion from '../components/shared/FaqAccordion.jsx'
 import ServiceIcon from '../components/shared/ServiceIcon.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
@@ -31,7 +32,7 @@ const COST_FACTORS = [
     icon: FileText,
     title: 'Content preparation',
     description:
-      'Writing, editing and structuring copy takes real time. If you would rather provide finished content, that changes the quote — in your favour.',
+      'Writing, editing and structuring copy takes real time. If you would rather provide finished content, that changes the quote, in your favour.',
   },
   {
     icon: Clock3,
@@ -46,7 +47,7 @@ const COST_FACTORS = [
       'Payment gateways, CRMs, booking platforms, email services, analytics and anything else that has to talk to the site.',
   },
   {
-    icon: Layers,
+    icon: LifeBuoy,
     title: 'Ongoing support',
     description:
       'A one-off build and a monthly arrangement are different products. If you want ongoing changes, monitoring and updates, that is quoted separately and clearly.',
@@ -56,10 +57,10 @@ const COST_FACTORS = [
 const INCLUDED = [
   'Responsive design for mobile, tablet and desktop',
   'A clean, documented React codebase you own',
-  'SEO foundations — metadata, structured data, sitemap',
+  'SEO foundations: metadata, structured data, sitemap',
   'Contact form with validation and spam protection',
   'Performance optimisation and lazy-loaded assets',
-  'Accessibility basics — keyboard navigation and focus states',
+  'Accessibility basics: keyboard navigation and focus states',
   'Deployment to your hosting or a platform we set up',
   'A handover walkthrough and documentation',
 ]
@@ -81,7 +82,7 @@ const QUOTE_STEPS = [
     step: 3,
     title: 'You get a written quote',
     description:
-      'Scope, deliverables, timeline and a fixed price, in writing. No obligation, and no expiry games — the quote stays valid as long as it is accurate.',
+      'Scope, deliverables, timeline and a fixed price, in writing. No obligation and no expiry games. The quote stays valid as long as it is accurate.',
   },
   {
     step: 4,
@@ -116,7 +117,7 @@ export default function Pricing() {
       <PageHero
         eyebrow="Pricing & quotation"
         title="Every project is quoted individually."
-        description="We do not publish price lists, because a price list cannot know what your website actually needs to do. What we do instead is give you a clear, fixed quote in writing — before any work begins."
+        description="We do not publish price lists, because a price list cannot know what your website actually needs to do. What we do instead is give you a clear, fixed quote in writing, before any work begins."
         breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -145,13 +146,13 @@ export default function Pricing() {
                   completely different projects. One might need a simple brochure with a
                   contact form; the other might need a members&rsquo; area, a booking flow and
                   a connection to an accounting system. Publishing a single number for both
-                  would be dishonest — to you and to us.
+                  would be dishonest, to you and to us.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
                   So we quote per project. The process is straightforward: you tell us what you
                   need, we ask a few questions, and you get a written quote covering scope,
                   deliverables, timeline and price. That price is fixed. If the scope changes
-                  because you change your mind, we re-quote openly — we do not quietly add cost
+                  because you change your mind, we re-quote openly. We do not quietly add cost
                   at the end.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
@@ -171,25 +172,29 @@ export default function Pricing() {
                     A rough guide, if it helps
                   </h2>
                   <p className="mt-3 text-[0.9375rem] leading-relaxed text-brand-900/80">
-                    Every project falls into one of these bands. They are indicative only —
-                    your quote may sit lower or higher depending on the factors below.
+                    Every project falls into one of these bands. They are indicative only.
+                    Your quote may sit lower or higher depending on the factors below.
                   </p>
                   <ul className="mt-5 space-y-3 text-[0.9375rem] text-brand-900/85">
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
-                      Landing page — a single focused page with one action
+                      Landing page: a single focused page with one action
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
-                      Business website — a multi-page site with enquiry flow
+                      Business website: a multi-page site with an enquiry flow
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
-                      E-commerce store — catalogue, cart and checkout
+                      E-commerce store: catalogue, cart and checkout
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
-                      Custom application — accounts, dashboards and data
+                      CRM or HRM system: records, workflows and dashboards
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+                      Custom application: accounts, integrations and data
                     </li>
                   </ul>
                   <p className="mt-5 text-[0.8125rem] text-brand-900/65">
@@ -342,7 +347,7 @@ export default function Pricing() {
 
       <CTABand
         title="Ready for a quote?"
-        description="Send us the details and we will come back with a fixed price and a realistic timeline — usually within one working day, and with no obligation on you."
+        description="Send us the details and we will come back with a fixed price and a realistic timeline, usually within one working day and with no obligation on you."
         primaryLabel="Request a quote"
         primaryTo="/contact"
       />

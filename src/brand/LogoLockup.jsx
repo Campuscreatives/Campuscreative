@@ -1,9 +1,9 @@
 /**
- * CAMPUSCREATIVES — LOGO LOCKUPS
+ * CAMPUSCREATIVES: LOGO LOCKUPS
  * ==============================
  *
- * Three production lockups, all built from the same two ingredients — the CC
- * monogram and the wordmark — so the identity stays consistent wherever it
+ * Three production lockups, all built from the same two ingredients: the CC
+ * monogram and the wordmark. The identity stays consistent wherever it
  * appears.
  *
  *   LogoHorizontal  → navigation, headers, email signatures, wide placements
@@ -15,7 +15,7 @@ import { cn } from '../lib/cn.js'
 import CCMark, { CCMarkTile } from './CCMark.jsx'
 import Wordmark, { BrandDescriptor, AccentRule } from './Wordmark.jsx'
 
-/** Primary horizontal lockup — mark to the left, wordmark to the right. */
+/** Primary horizontal lockup, with the mark to the left and the wordmark to the right. */
 export function LogoHorizontal({
   className,
   tone = 'dark',
@@ -40,7 +40,7 @@ export function LogoHorizontal({
 }
 
 /**
- * Stacked lockup — mark, wordmark, descriptor and the accent rule.
+ * Stacked lockup: mark, wordmark, descriptor and the accent rule.
  * Used for square and vertical placements.
  */
 export function LogoStacked({
@@ -68,7 +68,8 @@ export function LogoStacked({
 }
 
 /**
- * The monogram in its container — favicon, Instagram profile icon, app tile.
+ * The monogram in its container, used for the favicon, the Instagram profile
+ * icon and the app tile.
  */
 export function LogoMonogram({
   className,
@@ -90,6 +91,6 @@ export function LogoMonogram({
   )
 }
 
-/** The wordmark on its own — used where the mark already appears nearby. */
+/** The wordmark on its own, used where the mark already appears nearby. */
 export { Wordmark, BrandDescriptor, AccentRule }
 export default LogoHorizontal

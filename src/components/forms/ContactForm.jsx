@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleExclamationPoint, CircleCheckBig, LoaderCircle, Send } from 'lucide-react'
-import { TextField, TextAreaField, SelectField, RadioGroup } from '../ui/Field.jsx'
+import { CircleCheckBig, CircleExclamationPoint, LoaderCircle, Send } from 'lucide-react'
+import { TextField, TextAreaField, SelectField, RadioGroup, PhoneField } from '../ui/Field.jsx'
 import Button from '../ui/Button.jsx'
 import { services } from '../../data/services.js'
+import { COUNTRY_REGIONS, DEFAULT_COUNTRY, getCountry, getDialCode } from '../../data/countries.js'
 import { SITE } from '../../config/site.js'
 import { mailtoLink, whatsappLink } from '../../lib/links.js'
 import { cn } from '../../lib/cn.js'
 
 const BUDGET_OPTIONS = [
   { value: 'Under ₹25,000', label: 'Under ₹25,000' },
-  { value: '₹25,000 – ₹75,000', label: '₹25,000 – ₹75,000' },
-  { value: '₹75,000 – ₹1,50,000', label: '₹75,000 – ₹1,50,000' },
-  { value: '₹1,50,000 – ₹3,00,000', label: '₹1,50,000 – ₹3,00,000' },
-  { value: '₹3,00,000+', label: '₹3,00,000+' },
-  { value: 'Not sure yet', label: 'Not sure yet — please advise' },
+  { value: '₹25,000 to ₹75,000', label: '₹25,000 to ₹75,000' },
+  { value: '₹75,000 to ₹1,50,000', label: '₹75,000 to ₹1,50,000' },
+  { value: '₹1,50,000 to ₹3,00,000', label: '₹1,50,000 to ₹3,00,000' },
+  { value: '₹3,00,000+', label: '₹3,00,000 and above' },
+  { value: 'Not sure yet', label: 'Not sure yet, please advise' },
 ]
 
 const CONTACT_METHODS = [
@@ -35,12 +36,18 @@ const INITIAL_VALUES = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i
 
-/** Client-side validation. The server validates again — never trust the client. */
+/** Country options, grouped by region. */
+const COUNTRY_GROUPS = COUNTRY_REGIONS.map((group) => ({
+  label: group.region,
+  options: group.countries.map(([code, name]) => ({ value: code, label: name })),
+}))
+
+/** Client side validation. The server validates again, never trust the client. */
 function validate(values) {
   const errors = {}
 
   if (!values.fullName.trim()) {
-    errors.fullName = 'Please enter your name.'
+    errors.fullName = 'Please tell us your name.'
   } else if (values.fullName.trim().length < 2) {
     errors.fullName = 'Please enter your full name.'
   }
@@ -48,14 +55,14 @@ function validate(values) {
   if (!values.email.trim()) {
     errors.email = 'Please enter your email address.'
   } else if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address, e.g. name@company.com.'
+    errors.email = 'Please enter a valid email address, for example name@company.com.'
   }
 
   const digits = values.phone.replace(/\D/g, '')
   if (!values.phone.trim()) {
     errors.phone = 'Please enter your phone number.'
-  } else if (digits.length < 10 || digits.length > 15) {
-    errors.phone = 'Please enter a valid phone number (10–15 digits).'
+  } else if (digits.length < 5 || digits.length > 14) {
+    errors.phone = 'Please enter a valid phone number for the country you selected.'
   }
 
   if (!values.service) {
@@ -65,7 +72,7 @@ function validate(values) {
   if (!values.description.trim()) {
     errors.description = 'Please tell us a little about your project.'
   } else if (values.description.trim().length < 20) {
-    errors.description = 'Please add a bit more detail — at least 20 characters.'
+    errors.description = 'A little more detail would help, at least 20 characters.'
   }
 
   if (!values.preferredContact) {
@@ -76,7 +83,7 @@ function validate(values) {
 }
 
 /**
- * Contact enquiry form.
+ * Enquiry form.
  *
  * Submissions are POSTed to `/api/contact`, a Vercel serverless function that
  * delivers them through Resend. The API key lives in the server environment
@@ -88,13 +95,16 @@ function validate(values) {
  */
 export default function ContactForm() {
   const [values, setValues] = useState(INITIAL_VALUES)
+  const [country, setCountry] = useState(DEFAULT_COUNTRY)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle') // idle | submitting | success | error
+  const [status, setStatus] = useState('idle') // idle, submitting, success, error
   const [errorMessage, setErrorMessage] = useState('')
   const [honeypot, setHoneypot] = useState('')
 
   const formStartedAt = useRef(Date.now())
   const statusRef = useRef(null)
+
+  const dialCode = getDialCode(country)
 
   useEffect(() => {
     if (status === 'success' && statusRef.current) {
@@ -134,11 +144,11 @@ export default function ContactForm() {
       return
     }
 
-    // --- Spam protection (client side, in addition to the server checks) ---
+    // Spam protection, applied on the client as well as the server.
     if (honeypot.trim() !== '') {
       setStatus('error')
       setErrorMessage(
-        'Your enquiry could not be sent. Please reach us on WhatsApp or by email and we will pick it up straight away.',
+        'We could not send that just now. Please reach us on WhatsApp or by email and we will pick it up straight away.',
       )
       return
     }
@@ -146,14 +156,18 @@ export default function ContactForm() {
     if (Date.now() - formStartedAt.current < 2500) {
       setStatus('error')
       setErrorMessage(
-        'That was submitted a little too quickly for us to accept it. Please try again, or message us directly on WhatsApp.',
+        'That was sent a little too quickly for us to accept it. Please try again, or message us directly on WhatsApp.',
       )
       return
     }
 
-    // --- Send ---------------------------------------------------------------
     setStatus('submitting')
     setErrorMessage('')
+
+    // Assemble the full international number from the country and the
+    // national number the visitor typed.
+    const nationalDigits = values.phone.replace(/\D/g, '')
+    const fullPhone = `${dialCode}${nationalDigits}`
 
     try {
       const response = await fetch('/api/contact', {
@@ -161,6 +175,10 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...values,
+          country,
+          countryName: getCountry(country).name,
+          dialCode,
+          phone: fullPhone,
           website: honeypot,
           startedAt: formStartedAt.current,
         }),
@@ -174,7 +192,6 @@ export default function ContactForm() {
       }
 
       if (!response.ok) {
-        // Surface any field-level errors the server identified.
         if (data.errors && typeof data.errors === 'object') {
           setErrors(data.errors)
         }
@@ -211,10 +228,10 @@ export default function ContactForm() {
         className="rounded-card border border-success/25 bg-success/[0.06] p-8 text-center focus:outline-none sm:p-10"
       >
         <CircleCheckBig className="mx-auto h-12 w-12 text-success" aria-hidden="true" />
-        <h3 className="mt-5 font-display text-xl font-bold text-ink">Enquiry received</h3>
+        <h3 className="mt-5 font-display text-xl font-bold text-ink">Thanks, we have it</h3>
         <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
-          Thank you — your enquiry has been delivered to {SITE.email}. We read every message
-          ourselves and usually reply within one working day.
+          Your enquiry has arrived at {SITE.email}. We read every message ourselves and
+          usually reply within one working day.
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Button href={whatsappLink()} variant="outline" size="md">
@@ -242,10 +259,10 @@ export default function ContactForm() {
       </h3>
       <p className="mt-2 text-[0.9375rem] text-ink-soft">
         Fields marked <span className="text-danger">*</span> are required. We reply to every
-        enquiry personally.
+        enquiry personally, wherever you are.
       </p>
 
-      {/* Honeypot — hidden from people, tempting to bots */}
+      {/* Honeypot, hidden from people but tempting to bots */}
       <div className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -266,7 +283,7 @@ export default function ContactForm() {
           name="fullName"
           type="text"
           autoComplete="name"
-          placeholder="Your full name"
+          placeholder="Your name"
           value={values.fullName}
           onChange={(event) => setValue('fullName', event.target.value)}
           onBlur={handleBlur}
@@ -289,18 +306,35 @@ export default function ContactForm() {
           required
         />
 
-        <TextField
+        <SelectField
+          id="country"
+          label="Country"
+          name="country"
+          value={country}
+          onChange={(event) => {
+            setCountry(event.target.value)
+            setErrors((current) => {
+              const next = { ...current }
+              delete next.phone
+              return next
+            })
+          }}
+          optionGroups={COUNTRY_GROUPS}
+          placeholder="Select your country"
+          required
+        />
+
+        <PhoneField
           id="phone"
           label="Phone number"
           name="phone"
-          type="tel"
-          autoComplete="tel"
-          inputMode="tel"
-          placeholder="+91 98765 43210"
+          dialCode={dialCode}
+          placeholder="98765 43210"
           value={values.phone}
           onChange={(event) => setValue('phone', event.target.value)}
           onBlur={handleBlur}
           error={errors.phone}
+          hint="Include your area code if it is not the default for your country."
           required
         />
 
@@ -347,7 +381,7 @@ export default function ContactForm() {
       <div className="mt-5">
         <TextAreaField
           id="description"
-          label="Project description"
+          label="Project requirements"
           name="description"
           placeholder="What are you building, who is it for, and is there a deadline you are working towards?"
           value={values.description}
@@ -361,7 +395,7 @@ export default function ContactForm() {
       <div className="mt-5">
         <RadioGroup
           id="preferredContact"
-          legend="Preferred contact method"
+          legend="Preferred communication method"
           name="preferredContact"
           options={CONTACT_METHODS}
           value={values.preferredContact}
@@ -375,7 +409,10 @@ export default function ContactForm() {
           role="alert"
           className="mt-6 flex items-start gap-3 rounded-xl border border-danger/25 bg-danger/[0.05] p-4"
         >
-          <CircleExclamationPoint className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
+          <CircleExclamationPoint
+            className="mt-0.5 h-5 w-5 shrink-0 text-danger"
+            aria-hidden="true"
+          />
           <div className="text-[0.875rem] leading-relaxed">
             <p className="font-medium text-danger">{errorMessage}</p>
             <div className="mt-2.5 flex flex-wrap gap-3">
@@ -412,7 +449,7 @@ export default function ContactForm() {
           {isSubmitting ? (
             <>
               <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Sending…
+              Sending
             </>
           ) : (
             <>

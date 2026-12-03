@@ -8,7 +8,7 @@ import { COMMITMENTS, COMMITMENT_INTRO } from '../../data/commitments.js'
 import { hasTestimonials, testimonials } from '../../data/testimonials.js'
 
 /**
- * Real testimonials — rendered only when genuine quotes have been added to
+ * Real testimonials, rendered only when genuine quotes have been added to
  * `src/data/testimonials.js`.
  */
 function TestimonialsSection() {

@@ -11,6 +11,7 @@
     "dev": "vite",
     "build": "npm run sitemap && vite build",
     "preview": "vite preview",
+    "smoke": "vite build --config vite.ssr.config.js && node dist-ssr/ssr-smoke.js",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "og": "node scripts/logo-assets.mjs prepare && node scripts/generate-og.mjs",
     "logos": "node scripts/logo-assets.mjs inspect",

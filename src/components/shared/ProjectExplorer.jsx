@@ -114,7 +114,7 @@ export default function ProjectExplorer({
           <p className="text-[0.9375rem] leading-relaxed text-brand-900/85">
             <strong className="font-semibold text-brand-900">Client work is being added here.</strong>{' '}
             We do not publish projects we have not completed. The work shown below are design
-            concepts created to demonstrate our approach — clearly marked as demo concepts, not
+            concepts created to demonstrate our approach. They are clearly marked as demo concepts, not
             client projects.
           </p>
         </div>

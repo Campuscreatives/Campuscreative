@@ -1,5 +1,5 @@
 /**
- * CAMPUSCREATIVES — BRAND TOKENS
+ * CAMPUSCREATIVES: BRAND TOKENS
  * ===============================
  *
  * The JavaScript mirror of the CSS design tokens. Use these for inline SVG
@@ -9,15 +9,15 @@
  */
 
 export const BRAND = {
-  /** Primary — navy. The anchor of the identity. */
+  /** Primary: navy. The anchor of the identity. */
   navy: '#102C50',
-  /** Secondary — blue. Carries the second half of the wordmark. */
+  /** Secondary: blue. Carries the second half of the wordmark. */
   blue: '#245B91',
-  /** Accent — used sparingly, for highlights and the accent rule. */
+  /** Accent: used sparingly, for highlights and the accent rule. */
   accent: '#65A9DD',
-  /** Light blue — tints, chips and soft fills. */
+  /** Light blue: tints, chips and soft fills. */
   light: '#DCEBFA',
-  /** Background — the canvas the site sits on. */
+  /** Background: the canvas the site sits on. */
   canvas: '#F5F8FC',
   /** Paper. */
   white: '#FFFFFF',
@@ -50,11 +50,11 @@ export const BRAND_PALETTE = {
 /**
  * Type system.
  *
- * Display / wordmark — Bricolage Grotesque, an editorial grotesque with real
+ * Display / wordmark: Bricolage Grotesque, an editorial grotesque with real
  * character that still holds up at navigation size. Variable axes: opsz 12–96,
  * wght 600–800.
  *
- * Body / UI — Inter. Neutral, highly legible, and pairs without competing.
+ * Body / UI: Inter. Neutral, highly legible, and pairs without competing.
  */
 export const TYPE = {
   display: {

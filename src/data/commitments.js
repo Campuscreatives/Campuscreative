@@ -1,42 +1,41 @@
 /**
- * "Our Commitment" — the section that stands in for testimonials until real
- * customer quotes exist.
+ * "Our Commitment", the section that stands in for testimonials.
  *
- * CampusCreatives has not published customer testimonials yet, and fabricating
- * them would be dishonest. Rather than filling the space with invented names
- * and reviews, the homepage shows these commitments — which are things the
+ * CampusCreatives has not published customer testimonials yet, and inventing
+ * them would be dishonest. Rather than filling the space with fake names and
+ * fake reviews, the homepage shows these commitments, which are things the
  * business can actually be held to.
  *
  * If genuine testimonials are added to `src/data/testimonials.js`, the
- * testimonial component takes over and this section steps aside automatically.
+ * testimonial component takes over and this section steps aside on its own.
  */
 
 export const COMMITMENTS = [
   {
     icon: 'FileCheck',
-    title: 'A scope you can rely on',
+    title: 'You know the price before we start',
     description:
-      'Before work starts, we agree what is included, what is not and what it costs. No scope changes discovered halfway through — and no surprise invoices at the end.',
+      'We agree what is included, what is not, and what it costs, before any work begins. If the scope changes because you change your mind, we tell you and agree a new price openly.',
   },
   {
     icon: 'CodeXml',
     title: 'You own the code',
     description:
-      'The source code, the content and the domain are yours. If you later want to work with a different developer, you can — nothing here is held hostage.',
+      'The source code, the content and the domain are yours. There is no licence fee and no lock in, so you can work with another developer whenever you like.',
   },
   {
     icon: 'Gauge',
-    title: 'Speed as a requirement',
+    title: 'Speed is included',
     description:
-      'Fast load times are not an upgrade on our list. Every site ships optimised, lazy-loaded and split for performance, because a slow site quietly loses you business.',
+      'Fast load times are not something we sell separately. Every site is optimised, lazy loaded and split for performance, because a slow site quietly loses you business.',
   },
   {
     icon: 'LifeBuoy',
-    title: 'Support after launch',
+    title: 'We are still here afterwards',
     description:
-      'A website is not a deliverable you are left alone with. We stay reachable for questions, corrections and the small changes that come up after launch.',
+      'A website is not something we hand over and forget. We stay contactable for questions, corrections and the small changes that always come up after launch.',
   },
 ]
 
 export const COMMITMENT_INTRO =
-  'We would rather show you what we stand for than publish reviews we have not earned yet. These are the commitments we hold ourselves to on every project.'
+  'We would rather show you what we stand for than publish reviews we have not earned yet. These are the things we hold ourselves to on every project.'

@@ -11,7 +11,7 @@ import { WhatsAppIcon } from '../shared/BrandIcons.jsx'
  */
 export default function CTABand({
   title = 'Ready to Take Your Business Online?',
-  description = 'Tell us what you are building. We will tell you honestly what it takes, how long it takes and what it costs — before you commit to anything.',
+  description = 'Tell us what you are planning. We will give you an honest view of what it takes, how long it takes and what it costs, before you commit to anything.',
   primaryLabel = CTA.project.label,
   primaryTo = CTA.project.to,
 }) {

@@ -6,7 +6,7 @@ import { absoluteUrl, normalizePath, pageTitle } from '../config/seo.js'
  * A tiny, dependency-free head manager.
  *
  * Every tag it touches is marked `data-seo-managed` so it can be replaced
- * safely. Tags are updated rather than removed on unmount — that avoids the
+ * safely. Tags are updated rather than removed on unmount, which avoids the
  * classic race where an outgoing page's cleanup deletes the incoming page's
  * tags during a route transition.
  */

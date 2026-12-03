@@ -1,20 +1,20 @@
 /**
- * CAMPUSCREATIVES — MOTION IDENTITY
+ * CAMPUSCREATIVES: MOTION IDENTITY
  * ==================================
  *
  * Three versions, built on the same choreography so they feel like one
  * system at different lengths.
  *
- * 1. LogoReveal — the full 3.4s brand reveal.
+ * 1. LogoReveal, the full 3.4s brand reveal.
  *      a. The large C draws itself into being.
  *      b. The small C travels in from below-right and locks onto the joint.
  *      c. The wordmark reveals through kinetic typography.
  *      d. The accent rule draws across.
  *      e. The whole lockup settles.
  *
- * 2. LogoIntro — a 1.4s cut for social avatars and reels.
+ * 2. LogoIntro, a 1.4s cut for social avatars and reels.
  *
- * 3. LogoLoop — a slow, continuous loop for the website.
+ * 3. LogoLoop, a slow, continuous loop for the website.
  *
  * Every version degrades to a static lockup when the visitor has
  * `prefers-reduced-motion: reduce` set, and the static markup is what the
@@ -34,7 +34,7 @@ import Wordmark from './Wordmark.jsx'
 const EASE_OUT = [0.16, 1, 0.3, 1]
 const EASE_SOFT = [0.22, 1, 0.36, 1]
 
-/** A word that rises out of a clipping mask — the kinetic typography unit. */
+/** A word that rises out of a clipping mask, the kinetic typography unit. */
 function KineticWord({ children, delay, className }) {
   return (
     <span className="inline-block overflow-hidden align-bottom">
@@ -145,7 +145,7 @@ export function LogoReveal({ className, tone = 'dark', size = 'md', showRule = t
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Short social intro — 1.4s                                               */
+/* 2. Short social intro, 1.4s                                                */
 /* -------------------------------------------------------------------------- */
 
 export function LogoIntro({ className, tone = 'dark', markSize = 'h-10 w-10' }) {
@@ -196,7 +196,7 @@ export function LogoIntro({ className, tone = 'dark', markSize = 'h-10 w-10' }) 
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. Small looping mark — for the website                                     */
+/* 3. Small looping mark, for the website                                     */
 /* -------------------------------------------------------------------------- */
 
 export function LogoLoop({ className, markSize = 'h-8 w-8', tone = 'dark' }) {
@@ -241,14 +241,14 @@ export function LogoLoop({ className, markSize = 'h-8 w-8', tone = 'dark' }) {
 /* -------------------------------------------------------------------------- */
 
 /**
- * The site loading animation — the mark draws itself in, then the accent rule
+ * The site loading animation. The mark draws itself in, then the accent rule
  * breathes beneath it. Used as the fallback while a route chunk loads.
  */
 export function LogoLoader({ className, markSize = 'h-14 w-14', tone = 'dark' }) {
   const reduceMotion = useReducedMotion()
 
   // The badge is raster artwork, so it cannot be drawn on with a stroke.
-  // Instead its entrance is animated — the original artwork is preserved
+  // Instead its entrance is animated, so the original artwork is preserved
   // exactly, and only the arrival is animated.
   if (LOGO_SOURCE === 'badge') {
     return (

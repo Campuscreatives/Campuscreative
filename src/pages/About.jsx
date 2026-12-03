@@ -24,7 +24,7 @@ const PRINCIPLES = [
     icon: Lightbulb,
     title: 'Clarity over decoration',
     description:
-      'A visitor should understand what you do within seconds. If a design choice does not help them decide, we leave it out — however good it looks.',
+      'A visitor should understand what you do within seconds. If a design choice does not help them decide, we leave it out, however good it looks.',
   },
   {
     icon: Wrench,
@@ -92,25 +92,29 @@ export default function About() {
             <div className="lg:col-span-7">
               <SectionHeading
                 eyebrow="Our story"
-                title="It started with one website that needed building properly."
+                title="A note from Hemalekha, the founder."
               />
 
               <Reveal className="mt-7 space-y-4">
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                  CampusCreatives is the work of Hemalekha, a MERN Stack developer based in
-                  Coimbatore, who spent a year learning the stack properly — MongoDB,
-                  Express, React and Node — by building websites rather than by collecting
-                  certificates. That year was spent learning how to make a site fast, how to
-                  structure it so it can grow, and how much of a website is decided before a
-                  single line of code is written.
+                  Hi, I&rsquo;m Hemalekha, the founder of CampusCreatives. I work with
+                  MERN Stack technologies and I enjoy building websites and applications
+                  that solve practical business problems. I started CampusCreatives to help
+                  individuals and businesses bring their ideas online.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                  What emerged from that was a studio with a particular shape: one person, a
+                  I spent a year learning the stack properly, MongoDB, Express, React and
+                  Node, by building websites rather than collecting certificates. That year
+                  taught me how to make a site fast, how to structure it so it can grow, and
+                  how much of a website is decided before a single line of code is written.
+                </p>
+                <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
+                  What came out of that was a studio with a particular shape. One person, a
                   direct line of communication, and a preference for doing a small number of
                   projects properly rather than a large number quickly.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                  We are early in our journey, and we would rather say so plainly than dress
+                  We are early in our journey and we would rather say so plainly than dress
                   it up. We have not run an agency for a decade. What we have is a solid
                   technical foundation, a clear process, and the kind of attention that only
                   happens when the person you speak to is the person doing the work.
@@ -133,7 +137,7 @@ export default function About() {
                       <dt className="w-32 shrink-0 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
                         Founder
                       </dt>
-                      <dd className="text-ink">Hemalekha — MERN Stack developer</dd>
+                      <dd className="text-ink">Hemalekha, MERN Stack developer</dd>
                     </div>
                     <div className="flex gap-3 border-b border-line pb-4">
                       <dt className="w-32 shrink-0 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
@@ -152,14 +156,15 @@ export default function About() {
                         Focus
                       </dt>
                       <dd className="text-ink">
-                        Websites for individuals, startups, shops and small businesses
+                        Websites and custom software for businesses, startups and
+                        individuals
                       </dd>
                     </div>
                     <div className="flex gap-3 border-b border-line pb-4">
                       <dt className="w-32 shrink-0 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
                         Stack
                       </dt>
-                      <dd className="text-ink">MERN Stack — MongoDB, Express, React, Node</dd>
+                      <dd className="text-ink">MERN Stack: MongoDB, Express, React, Node</dd>
                     </div>
                     <div className="flex gap-3 border-b border-line pb-4">
                       <dt className="w-32 shrink-0 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
@@ -171,7 +176,7 @@ export default function About() {
                       <dt className="w-32 shrink-0 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
                         Working with
                       </dt>
-                      <dd className="text-ink">Clients across India, remotely</dd>
+                      <dd className="text-ink">Clients across India and worldwide, remotely</dd>
                     </div>
                   </dl>
                 </div>
@@ -218,7 +223,7 @@ export default function About() {
               <SectionHeading
                 eyebrow="Technology"
                 title="Modern tools, chosen for a reason."
-                description="Every technology we use is picked because it makes the finished website faster, easier to maintain or easier for you to own — not because it is fashionable."
+                description="Every technology we use is picked because it makes the finished website faster, easier to maintain or easier for you to own, not because it is fashionable."
               />
               <Reveal delay={0.08} className="mt-7">
                 <Button to="/contact" variant="outline">
@@ -251,7 +256,7 @@ export default function About() {
         <Container>
           <SectionHeading
             eyebrow="What we do"
-            title="Nine services, from a landing page to a full application."
+            title="Six services, from a business website to a full application."
             action={
               <Link
                 to="/services"
@@ -291,7 +296,7 @@ export default function About() {
 
       <CTABand
         title="Let's build something worth putting your name on."
-        description="Whether you need a single landing page or a full application, the first step is the same — a conversation about what you are trying to achieve."
+        description="Whether you need a single landing page or a full application, the first step is the same: a conversation about what you are trying to achieve."
       />
     </PageTransition>
   )

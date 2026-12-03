@@ -8,8 +8,8 @@ import { CTA, LOGO_ASSETS, LOGO_SOURCE } from '../../config/site.js'
 const EASE = [0.22, 1, 0.36, 1]
 
 /**
- * Decorative browser mockup. Purely presentational — every element is
- * hidden from assistive technology so it does not read as content.
+ * Decorative browser mockup. Purely presentational, so every element is
+ * hidden from assistive technology and it does not read as content.
  */
 function BrowserMockup({ reduceMotion }) {
   return (
@@ -44,7 +44,7 @@ function BrowserMockup({ reduceMotion }) {
               <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-[26%] bg-brand-900 p-1">
                 <img
                   src={LOGO_ASSETS.badge.monogram}
-                  alt="CampusCreatives"
+                  alt=""
                   width="24"
                   height="24"
                   className="h-full w-full object-contain"
@@ -96,8 +96,8 @@ function BrowserMockup({ reduceMotion }) {
           <Gauge className="h-4 w-4" />
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="font-display text-[0.6875rem] font-bold text-ink">98 Perf</span>
-          <span className="text-[0.625rem] text-ink-faint">Lighthouse</span>
+          <span className="font-display text-[0.6875rem] font-bold text-ink">Fast loads</span>
+          <span className="text-[0.625rem] text-ink-faint">On mobile data</span>
         </span>
       </motion.div>
 
@@ -111,7 +111,7 @@ function BrowserMockup({ reduceMotion }) {
           <Search className="h-4 w-4" />
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="font-display text-[0.6875rem] font-bold text-ink">SEO Ready</span>
+          <span className="font-display text-[0.6875rem] font-bold text-ink">Search ready</span>
           <span className="text-[0.625rem] text-ink-faint">Built in</span>
         </span>
       </motion.div>
@@ -173,19 +173,20 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-brand-200 uppercase backdrop-blur-sm"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-brand-300" aria-hidden="true" />
-              Digital Services &amp; Website Development
+              Websites, custom software and business systems
             </motion.p>
 
             <motion.h1
               initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-              className="mt-6 text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+              className="mt-6 text-[2.25rem] leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]"
             >
-              Your Ideas Deserve a{' '}
+              Need a{' '}
               <span className="bg-linear-to-r from-white via-brand-100 to-brand-300 bg-clip-text text-transparent">
-                Powerful Digital Presence.
-              </span>
+                Website or Software
+              </span>{' '}
+              for Your Business?
             </motion.h1>
 
             <motion.p
@@ -194,9 +195,23 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.16, ease: EASE }}
               className="mt-6 max-w-xl text-base leading-relaxed text-brand-100/80 sm:text-lg"
             >
-              We create modern, responsive and impactful websites that help individuals and
-              businesses grow online — designed to look right, load fast and turn visitors
-              into enquiries.
+              We build websites and custom software for businesses, startups and individuals.
+              Whether you need an online store, a company website, a CRM or an HRM system, we
+              can help you plan and build it.
+            </motion.p>
+
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+              className="mt-4 flex items-start gap-2 text-[0.9375rem] text-brand-200/90"
+            >
+              <span
+                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"
+                aria-hidden="true"
+              />
+              Based in Coimbatore, Tamil Nadu. Working with clients across India and
+              worldwide.
             </motion.p>
 
             <motion.div
@@ -220,27 +235,29 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.8125rem] text-brand-100/65"
             >
-              {['MERN Stack development', 'Responsive by default', 'SEO-ready foundation'].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span
-                      className="grid h-4 w-4 place-items-center rounded-full border border-brand-400/60 text-brand-200"
-                      aria-hidden="true"
-                    >
-                      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none">
-                        <path
-                          d="M2.5 6.2 5 8.6l4.5-5"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    {item}
-                  </li>
-                ),
-              )}
+              {[
+                'MERN Stack development',
+                'Works on every device',
+                'Search friendly from the start',
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span
+                    className="grid h-4 w-4 place-items-center rounded-full border border-brand-400/60 text-brand-200"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none">
+                      <path
+                        d="M2.5 6.2 5 8.6l4.5-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  {item}
+                </li>
+              ))}
             </motion.ul>
           </div>
 

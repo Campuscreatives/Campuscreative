@@ -17,7 +17,7 @@ const CHANNELS = [
     label: 'WhatsApp',
     value: SITE.whatsappDisplay,
     href: whatsappLink('Hi CampusCreatives, I would like to discuss a website project.'),
-    note: 'Fastest way to reach us — usually the same day.',
+    note: 'Usually the quickest reply, often the same day.',
     external: true,
   },
   {
@@ -42,7 +42,7 @@ export default function Contact() {
   useSeo({
     title: 'Contact',
     description:
-      'Get in touch with CampusCreatives about your website project. Send an enquiry, message us on WhatsApp, email hello@campuscreatives.in or reach us on Instagram.',
+      'Get in touch with CampusCreatives about your project. Send an enquiry, message us on WhatsApp, email hello@campuscreatives.in or reach us on Instagram. We work with clients across India and worldwide.',
     canonical: '/contact',
     jsonLd: [
       breadcrumbSchema([
@@ -61,8 +61,8 @@ export default function Contact() {
     <PageTransition>
       <PageHero
         eyebrow="Contact"
-        title="Let's talk about your website."
-        description="Tell us what you are building and we will come back with honest advice on scope, timeline and cost. Most enquiries get a reply within one working day."
+        title="Have a Project in Mind?"
+        description="Tell us a little about what you need. We will review your requirements and get back to you, usually within one working day."
         breadcrumbs={breadcrumbs}
       />
 
@@ -129,7 +129,7 @@ export default function Contact() {
                     </li>
                     <li className="flex items-center gap-3">
                       <MapPin className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                      Working remotely with clients across India
+                      Working remotely with clients across India and worldwide
                     </li>
                     <li className="flex items-center gap-3">
                       <InstagramIcon className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
@@ -146,14 +146,15 @@ export default function Contact() {
                   </h3>
                   <ul className="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-brand-900/80">
                     <li>· What your business does and who your customers are</li>
-                    <li>· What you want the website to achieve</li>
-                    <li>· Any pages, features or services you already know you need</li>
+                    <li>· Which country or market you are in</li>
+                    <li>· What you want the website or system to achieve</li>
+                    <li>· Any pages, features or modules you already know you need</li>
                     <li>· Your timeline, if you have one</li>
                     <li>· Your budget range, if you are comfortable sharing it</li>
                   </ul>
                   <p className="mt-4 text-[0.8125rem] text-brand-900/65">
                     None of that is mandatory. A couple of sentences is enough for us to start a
-                    useful conversation.
+                    useful conversation, wherever you are in the world.
                   </p>
                 </div>
               </Reveal>

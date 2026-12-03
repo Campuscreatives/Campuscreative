@@ -13,7 +13,7 @@ export default function ServicesOverview() {
       <Container>
         <SectionHeading
           eyebrow="What we do"
-          title="Nine services, one standard of work."
+          title="Six services, one standard of work."
           description="Every service below is delivered by the same person, to the same quality bar, with the same care over the details that visitors actually notice."
           action={
             <Link
@@ -36,7 +36,7 @@ export default function ServicesOverview() {
 
         <Reveal delay={0.1} className="mt-12 text-center">
           <p className="text-[0.9375rem] text-ink-soft">
-            Every engagement starts with a conversation — no obligation, no sales script.
+            Every project starts with a conversation. No obligation and no sales script.
           </p>
         </Reveal>
       </Container>

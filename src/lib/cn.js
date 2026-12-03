@@ -1,4 +1,4 @@
-/** Tiny classnames joiner — avoids a dependency for something this simple. */
+/** Tiny classnames joiner, avoiding a dependency for something this simple. */
 export function cn(...parts) {
   const out = []
   for (const part of parts) {

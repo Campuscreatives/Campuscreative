@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react'
  *
  * Each route fades and lifts into place. An exit animation is deliberately
  * not used: with client-side routing, an exit phase keeps the outgoing route
- * mounted, and the incoming route's content renders into it immediately —
+ * mounted, and the incoming route's content renders into it immediately,
  * which produces a visible flash. An entrance-only transition reads the same
  * to a visitor and cannot glitch.
  */

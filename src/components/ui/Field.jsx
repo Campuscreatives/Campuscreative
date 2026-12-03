@@ -9,7 +9,7 @@ const CONTROL =
 const CONTROL_OK = 'border-line focus:border-brand-500 focus:ring-brand-100'
 const CONTROL_ERROR = 'border-danger focus:border-danger focus:ring-danger/15'
 
-function FieldShell({ id, label, error, hint, required, children, className }) {
+function FieldShell({ id, label, error, hint, required, optionalLabel, children, className }) {
   return (
     <div className={cn('flex flex-col', className)}>
       {label ? (
@@ -19,11 +19,11 @@ function FieldShell({ id, label, error, hint, required, children, className }) {
             <span className="ml-1 text-danger" aria-hidden="true">
               *
             </span>
-          ) : (
+          ) : optionalLabel ? (
             <span className="ml-1.5 text-[0.75rem] font-medium text-ink-faint normal-case">
-              (optional)
+              {optionalLabel}
             </span>
-          )}
+          ) : null}
         </label>
       ) : null}
 
@@ -55,6 +55,7 @@ export function TextField({
   error,
   hint,
   required = false,
+  optionalLabel = '(optional)',
   className,
   inputClassName,
   ...rest
@@ -66,6 +67,7 @@ export function TextField({
       error={error}
       hint={hint}
       required={required}
+      optionalLabel={optionalLabel}
       className={className}
     >
       <input
@@ -87,6 +89,7 @@ export function TextAreaField({
   error,
   hint,
   required = false,
+  optionalLabel = '(optional)',
   className,
   inputClassName,
   rows = 5,
@@ -99,6 +102,7 @@ export function TextAreaField({
       error={error}
       hint={hint}
       required={required}
+      optionalLabel={optionalLabel}
       className={className}
     >
       <textarea
@@ -121,11 +125,12 @@ export function SelectField({
   error,
   hint,
   required = false,
+  optionalLabel = '(optional)',
   className,
   inputClassName,
-  placeholder = 'Please select…',
+  placeholder = 'Please select',
   options = [],
-  children,
+  optionGroups = null,
   ...rest
 }) {
   return (
@@ -135,6 +140,7 @@ export function SelectField({
       error={error}
       hint={hint}
       required={required}
+      optionalLabel={optionalLabel}
       className={className}
     >
       <div className="relative">
@@ -153,11 +159,22 @@ export function SelectField({
           {...rest}
         >
           <option value="">{placeholder}</option>
-          {options.map((option) => (
-            <option key={option.value ?? option} value={option.value ?? option}>
-              {option.label ?? option}
-            </option>
-          ))}
+
+          {optionGroups
+            ? optionGroups.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))
+            : options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
         </select>
         <svg
           className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-ink-faint"
@@ -174,7 +191,60 @@ export function SelectField({
           />
         </svg>
       </div>
-      {children}
+    </FieldShell>
+  )
+}
+
+/**
+ * Phone field with the dialling code fixed alongside it.
+ *
+ * The country code is shown, not typed, so people cannot leave it out or
+ * mistype it. The full international number is assembled on submit.
+ */
+export function PhoneField({
+  id,
+  label,
+  error,
+  hint,
+  required = false,
+  optionalLabel = '(optional)',
+  dialCode = '+91',
+  className,
+  inputClassName,
+  ...rest
+}) {
+  return (
+    <FieldShell
+      id={id}
+      label={label}
+      error={error}
+      hint={hint}
+      required={required}
+      optionalLabel={optionalLabel}
+      className={className}
+    >
+      <div className="flex">
+        <span className="inline-flex shrink-0 items-center rounded-l-xl border border-r-0 border-line bg-canvas px-3.5 font-display text-sm font-semibold text-ink-soft">
+          {dialCode}
+        </span>
+        <input
+          id={id}
+          name={rest.name ?? id}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
+          aria-required={required || undefined}
+          className={cn(
+            CONTROL,
+            'rounded-l-none',
+            error ? CONTROL_ERROR : CONTROL_OK,
+            inputClassName,
+          )}
+          {...rest}
+        />
+      </div>
     </FieldShell>
   )
 }

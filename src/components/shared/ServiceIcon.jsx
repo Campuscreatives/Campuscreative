@@ -22,6 +22,9 @@ import {
   Zap,
   Compass,
   Boxes,
+  Globe,
+  Users,
+  UserRoundCog,
 } from 'lucide-react'
 
 /**
@@ -55,6 +58,9 @@ export const ICONS = {
   Zap,
   Compass,
   Boxes,
+  Globe,
+  Users,
+  UserRoundCog,
 }
 
 export function getIcon(name) {

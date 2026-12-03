@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn.js'
  * Project thumbnail.
  *
  * If a screenshot has been supplied in the data file it is rendered as a
- * lazy-loaded image. If not, a branded placeholder tile is drawn instead —
+ * lazy-loaded image. If not, a branded placeholder tile is drawn instead,
  * so a missing screenshot never results in a broken image on the page.
  */
 export default function ProjectThumb({ project, className, aspect = 'aspect-[16/10]' }) {
@@ -21,7 +21,7 @@ export default function ProjectThumb({ project, className, aspect = 'aspect-[16/
       <div className={cn('relative overflow-hidden bg-canvas', aspect, className)}>
         <img
           src={project.image}
-          alt={`${project.title} — website screenshot`}
+          alt={`${project.title} website screenshot`}
           loading="lazy"
           decoding="async"
           width="1200"

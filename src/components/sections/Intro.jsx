@@ -8,23 +8,23 @@ import Button from '../ui/Button.jsx'
 
 const PILLARS = [
   {
-    value: '1 year',
-    label: 'Hands-on MERN Stack development experience',
+    value: 'One year',
+    label: 'of hands on MERN Stack development experience',
     icon: Layers,
   },
   {
-    value: '9',
-    label: 'Services covering design, build and launch',
+    value: '6',
+    label: 'service areas, from websites to custom CRM and HRM systems',
     icon: Handshake,
   },
   {
     value: 'Hemalekha',
-    label: 'Founder, and the developer on your project',
+    label: 'founder, and the developer working on your project',
     icon: UserRound,
   },
   {
     value: 'Coimbatore',
-    label: 'Based in Tamil Nadu, working with clients across India',
+    label: 'based in Tamil Nadu, working with clients worldwide',
     icon: ArrowRight,
   },
 ]
@@ -37,28 +37,27 @@ export default function Intro() {
           <div className="lg:col-span-7">
             <SectionHeading
               eyebrow="Welcome to CampusCreatives"
-              title="A focused studio with a practical approach to building websites."
-              description="Founded by Hemalekha, a MERN Stack developer based in Coimbatore, CampusCreatives focuses on building modern and practical digital experiences using contemporary web technologies."
+              title="A small studio that builds carefully."
+              description="CampusCreatives was started by Hemalekha, a MERN Stack developer in Coimbatore, to build websites and custom software for businesses, startups and individuals."
             />
 
             <Reveal delay={0.08} className="mt-7 space-y-4">
               <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                That belief shapes everything about how we work. You speak directly to the
-                person designing and building your website — no account managers, no
-                hand-offs, and nobody relaying your requirements through a chain of people
-                who have never met you.
+                That shapes how we work. You talk to the person designing and building your
+                project. There is no account manager, nobody passing your requirements down a
+                chain of people who have never met you.
               </p>
               <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                We build on the MERN Stack — MongoDB, Express, React and Node — because it
-                produces sites that are fast, modern and straightforward to extend. And we
-                start every project from your business: what you sell, who you sell it to,
-                and what you want the website to make happen.
+                We work with React, Node and MongoDB because it produces software that is
+                quick, modern and straightforward to improve later. And every project starts
+                from your business: what you sell, who you sell it to, and what you want the
+                website or system to actually do for you.
               </p>
               <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                What we have not yet built is a long list of completed projects — and we
-                would rather show you honest work than a wall of claims. What we can show
-                you is how carefully we build, how clearly we communicate, and a codebase
-                that is genuinely yours at the end of it.
+                We have not built a long list of completed projects yet, and we would rather
+                show you honest work than a wall of claims. What we can show you is how
+                carefully we build, how clearly we communicate, and a codebase that is
+                genuinely yours at the end of it.
               </p>
             </Reveal>
 
@@ -100,8 +99,8 @@ export default function Intro() {
                   Not sure what you need yet?
                 </p>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-800/80">
-                  Tell us about your business and we will tell you honestly which service
-                  fits — even if the answer is the smaller one.
+                  Tell us about your business and we will say which service fits, even if the
+                  answer is the smaller and cheaper one.
                 </p>
                 <Button to="/pricing" variant="secondary" size="sm" className="mt-5">
                   See how we quote

@@ -1,10 +1,11 @@
 # CampusCreatives — Website
 
-Multi-page marketing website for **CampusCreatives**, a website development and digital
-services studio based in Coimbatore, Tamil Nadu. Built with React, Vite, Tailwind CSS v4,
-React Router and Motion.
+Multi-page marketing website for **CampusCreatives**, a website and custom software studio
+based in Coimbatore, Tamil Nadu, working with clients across India and worldwide. Built
+with React, Vite, Tailwind CSS v4, React Router and Motion.
 
 - **Domain:** https://campuscreatives.in
+- **Positioning:** From Coimbatore to the World.
 - **Founder:** Hemalekha — MERN Stack developer
 - **Stack:** React 19 · Vite 6 · Tailwind CSS 4 · React Router 7 · Lucide React 1.x · Motion 12 · Resend
 - **Deploy target:** Vercel (SPA + a serverless function for the contact form)
@@ -91,6 +92,14 @@ Browser  ──POST /api/contact──▶  Vercel serverless function  ──▶
   address.
 - `src/components/forms/ContactForm.jsx` — the client. Validation, loading, success and
   error states.
+- `src/data/countries.js` — the country list, grouped by region, with each country's
+  international dialling code.
+
+**International enquiries.** The form asks for a country and a phone number. The
+dialling code is shown as a fixed prefix next to the phone field, so it cannot be
+mistyped or left out, and the full international number is assembled on submit. The
+country and the assembled number are both validated on the server and both appear in
+the delivered email, so an enquiry from any market reaches us in a form we can read.
 
 **Spam protection** (applied on both sides): a hidden honeypot field, a minimum
 completion time, server-side field validation, payload length caps, and a rate limit of
@@ -248,17 +257,35 @@ All copy lives in `src/data/`. You can edit it without touching any component co
 
 | File | What to change |
 |---|---|
-| `src/data/services.js` | The nine services — copy, features, FAQs, timeline |
+| `src/data/services.js` | The six service areas — copy, features, FAQs, timeline |
 | `src/data/portfolio.js` | **Add your real completed projects** (see below) |
 | `src/data/blog.js` | The five articles — **these need editorial review before launch** |
 | `src/data/testimonials.js` | **Add real customer reviews** — the homepage switches to a testimonial carousel automatically. Until then the "Our commitment" section stands in |
 | `src/config/site.js` | Contact details, social links, nav, CTA labels |
 | `src/data/whyUs.js` | The six "Why choose us" strengths |
 | `src/data/commitments.js` | The "Our commitment" section (stands in for testimonials) |
+| `src/data/countries.js` | The country list and dialling codes used by the enquiry form |
+
+### Service areas
+
+Six, and the taxonomy is deliberately broad rather than split into nine narrow ones:
+
+| Slug | Title |
+|---|---|
+| `website-development` | Website Development |
+| `ecommerce-development` | E-commerce Development |
+| `crm-development` | CRM Development |
+| `hrm-development` | HRM Development |
+| `custom-software-development` | Custom Software Development |
+| `seo-digital-services` | SEO & Digital Services |
+
+The nine original slugs still resolve. `vercel.json` carries permanent redirects from
+each of them to the new service that covers it, so old links and old search results
+keep working.
 
 ### The portfolio
 
-**Subwikha's Hub** is published as a confirmed project — Business Website category,
+**Subwikha's Hub** is published as a confirmed project — Website Development category,
 React + Vite, live at <https://subwikha.campuscreatives.in/>.
 
 Its description, the list of features implemented and screenshots are still being
@@ -273,7 +300,7 @@ To publish another project, append to the `projects` array in `src/data/portfoli
   slug: 'your-project-slug',
   title: 'Project Name',
   description: 'One or two sentences on what it is and what it does.',
-  category: 'Business Website',        // must match a category in PORTFOLIO_CATEGORIES
+  category: 'Website Development',     // must match a category in PORTFOLIO_CATEGORIES
   tech: ['React', 'Node.js', 'MongoDB'],
   image: '/projects/your-project-slug.jpg',   // 1200x800 recommended
   url: 'https://example.com',                  // live site
@@ -359,7 +386,8 @@ files.
 
 `vercel.json` is already configured: the SPA rewrite excludes `/api/` so the serverless
 function keeps working, and every other route falls back to `index.html` so direct
-navigation and page refreshes work.
+navigation and page refreshes work. It also carries permanent redirects from the nine
+original service slugs to the six new service areas.
 
 ### Via the Vercel dashboard
 
@@ -465,7 +493,7 @@ campuscreatives/
 │   │                         Badge, Reveal, Field
 │   ├── config/               site.js (brand + nav), env.js (env access), seo.js
 │   ├── data/                 services, portfolio, blog, testimonials, process,
-│   │                         whyUs, commitments, faq
+│   │                         whyUs, commitments, faq, countries
 │   ├── hooks/                useSeo
 │   ├── lib/                  cn.js, links.js
 │   ├── pages/                13 routes
@@ -480,7 +508,7 @@ campuscreatives/
 |---|---|
 | `/` | Home |
 | `/services` | Services overview |
-| `/services/:slug` | Individual service (9 pages) |
+| `/services/:slug` | Individual service (6 pages) |
 | `/portfolio` | Portfolio with scope and category filters |
 | `/portfolio/:slug` | Project detail |
 | `/about` | About |

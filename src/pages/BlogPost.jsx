@@ -49,7 +49,7 @@ function ContentBlock({ block }) {
           {block.text}
           {block.cite ? (
             <cite className="mt-2 block text-[0.875rem] font-normal text-brand-700">
-              — {block.cite}
+              {block.cite ? ` ${block.cite}` : null}
             </cite>
           ) : null}
         </blockquote>
@@ -89,7 +89,7 @@ function ShareBar({ title }) {
   const targets = [
     {
       label: 'Share on WhatsApp',
-      href: `https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`,
+      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
       icon: WhatsAppIcon,
     },
     {
@@ -250,7 +250,7 @@ export default function BlogPost() {
                       </p>
                       <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">
                         We build modern, responsive websites for individuals and businesses.
-                        If this article raised a question about your own site, tell us — we will
+                        If this article raised a question about your own site, tell us and we will
                         give you an honest answer, including when the answer is that you do not
                         need a new website yet.
                       </p>

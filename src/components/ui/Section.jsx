@@ -16,7 +16,7 @@ const PADDING = {
 }
 
 /**
- * Page section wrapper — consistent vertical rhythm across the whole site.
+ * Page section wrapper, giving a consistent vertical rhythm across the site.
  */
 export default function Section({
   tone = 'canvas',

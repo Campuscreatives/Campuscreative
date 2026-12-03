@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   CampusCreatives — Design System
+   CampusCreatives: Design System
    Single source of truth for the palette, type scale, radii, shadows and
    motion tokens. Tailwind v4 reads these directly as utility generators:
    --color-brand-900 => bg-brand-900 / text-brand-900 / border-brand-900
@@ -275,7 +275,7 @@
 }
 
 /* ==========================================================================
-   Reduced motion — honoured globally, plus Motion's own opt-out
+   Reduced motion, honoured globally, plus Motion's own opt-out
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

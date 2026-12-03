@@ -60,7 +60,7 @@ export default function Blog() {
       <PageHero
         eyebrow="Blog"
         title="Notes on building a better online presence."
-        description="Written for owners, marketers and anyone responsible for a business website — practical advice, no developer jargon unless it earns its place."
+        description="Written for owners, marketers and anyone responsible for a business website. Practical advice, with no developer jargon unless it earns its place."
         breadcrumbs={breadcrumbs}
       />
 

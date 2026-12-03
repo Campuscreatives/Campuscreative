@@ -5,6 +5,53 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "redirects": [
+    {
+      "source": "/services/business-website-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/portfolio-website-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/landing-page-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/restaurant-website-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/website-redesign",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/ecommerce-website-development",
+      "destination": "/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-web-applications",
+      "destination": "/services/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo-services",
+      "destination": "/services/seo-digital-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/domain-hosting-setup",
+      "destination": "/services/seo-digital-services",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

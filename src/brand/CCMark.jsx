@@ -1,5 +1,5 @@
 /**
- * CAMPUSCREATIVES — CC MONOGRAM
+ * CAMPUSCREATIVES: CC MONOGRAM
  * =============================
  *
  * Concept: "The Linked Crescents".
@@ -12,13 +12,13 @@
  * side and around to a free, open tail at the lower left.
  *
  * Because both arcs share the exact same coordinate at the joint, the two
- * C forms read as a single ribbon that hands over from one curve to the next
- * — a chain link, a URL path, and a creative partner in one gesture.
+ * C forms read as a single ribbon that hands over from one curve to the next:
+ * a chain link, a URL path, and a creative partner in one gesture.
  *
  * Geometry (viewBox 0 0 100 100):
- *   Arc 1 — centre (36, 36), radius 21, gap centred on +x (90° opening)
- *   Arc 2 — centre (62, 62), radius 15.77, gap centred on -x
- *   Joint — (50.85, 50.85), shared by both arcs
+ *   Arc 1: centre (36, 36), radius 21, gap centred on +x (90° opening)
+ *   Arc 2: centre (62, 62), radius 15.77, gap centred on -x
+ *   Joint: (50.85, 50.85), shared by both arcs
  *
  * The stroke is left open at both free ends, which is what gives the mark
  * its sense of motion and keeps it legible at 16px.
@@ -26,10 +26,10 @@
 
 import { cn } from '../lib/cn.js'
 
-/** The large C — sweeps counter-clockwise and lands on the joint. */
+/** The large C, which sweeps counter-clockwise and lands on the joint. */
 export const CC_ARC_LARGE = 'M 50.85 21.15 A 21 21 0 1 0 50.85 50.85'
 
-/** The small C — leaves the joint and travels clockwise to a free tail. */
+/** The small C, which leaves the joint and travels clockwise to a free tail. */
 export const CC_ARC_SMALL = 'M 50.85 50.85 A 15.77 15.77 0 1 1 52.96 74.92'
 
 /** Both arcs as a single continuous path. */
@@ -72,7 +72,7 @@ export default function CCMark({
 }
 
 /**
- * The mark inside a container — used for the favicon, the Instagram profile
+ * The mark inside a container, used for the favicon, the Instagram profile
  * icon and the app tile. `shape` controls the container.
  */
 export function CCMarkTile({
@@ -98,7 +98,7 @@ export function CCMarkTile({
       <title>{title}</title>
       <rect width="100" height="100" fill={background} rx={shape === 'circle' ? 50 : 22} />
       {/* The mark is scaled to 86% and re-centred so it stays inside the
-          inscribed circle — Instagram crops to a circle. */}
+          inscribed circle, since Instagram crops to a circle. */}
       <g transform="translate(10.1 10.1) scale(0.86)">
         <path
           d={CC_PATH}

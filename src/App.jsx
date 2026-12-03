@@ -5,7 +5,7 @@ import ScrollToTop from './components/layout/ScrollToTop.jsx'
 import { LogoLoader } from './brand/LogoMotion.jsx'
 import Home from './pages/Home.jsx'
 
-// Home is bundled eagerly — it is the entry point for most visits.
+// Home is bundled eagerly, since it is the entry point for most visits.
 // Everything else is code-split so the initial download stays small.
 const Services = lazy(() => import('./pages/Services.jsx'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))

@@ -19,7 +19,7 @@ export default function Services() {
   useSeo({
     title: 'Services',
     description:
-      'Nine web services from CampusCreatives — business websites, e-commerce stores, portfolios, landing pages, restaurant sites, redesigns, SEO, domain and hosting setup, and custom web applications.',
+      'Websites, online stores, CRM and HRM systems, custom applications and SEO from CampusCreatives in Coimbatore, working with clients across India and worldwide.',
     canonical: '/services',
     jsonLd: [
       breadcrumbSchema([
@@ -39,7 +39,7 @@ export default function Services() {
       <PageHero
         eyebrow="Our services"
         title="Everything you need to build a website that works."
-        description="Nine services, each with a clear scope, an agreed price and a delivery process you can follow. Start with the one that matches where you are right now."
+        description="Six service areas, each with a clear scope, an agreed price and a delivery process you can follow. Start with the one that matches where you are right now."
         breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -156,7 +156,7 @@ export default function Services() {
           <SectionHeading
             eyebrow="Common questions"
             title="Before you get in touch."
-            description="The things people ask us most often. If your question is not here, ask it directly — we answer honestly."
+            description="The things people ask us most often. If your question is not here, ask us directly and we will answer honestly."
           />
 
           <Reveal className="mt-10">
@@ -167,7 +167,7 @@ export default function Services() {
 
       <CTABand
         title="Not sure which service you need?"
-        description="Describe your business and what you want the website to achieve. We will tell you which service fits — including when the answer is the smaller, cheaper one."
+        description="Describe your business and what you want the website to achieve. We will tell you which service fits, including when the answer is the smaller and cheaper one."
         primaryLabel="Talk to us"
       />
     </PageTransition>

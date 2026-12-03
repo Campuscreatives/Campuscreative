@@ -34,7 +34,7 @@ export default function WhyUs() {
 
         <Reveal delay={0.1} className="mt-10">
           <p className="text-center text-[0.9375rem] text-ink-soft">
-            Every one of these is included as standard — not sold as an upgrade.
+            Every one of these is included as standard, not sold as an upgrade.
           </p>
         </Reveal>
       </Container>
