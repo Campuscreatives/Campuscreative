@@ -1,12 +1,13 @@
 import Hero from '../components/sections/Hero.jsx'
+import ScrollStory from '../components/sections/ScrollStory.jsx'
 import Intro from '../components/sections/Intro.jsx'
-import ServicesOverview from '../components/sections/ServicesOverview.jsx'
-import FeaturedWork from '../components/sections/FeaturedWork.jsx'
+import ServicesShowcase from '../components/sections/ServicesShowcase.jsx'
+import WorkShowcase from '../components/sections/WorkShowcase.jsx'
+import GlobalCoverage from '../components/sections/GlobalCoverage.jsx'
 import WhyUs from '../components/sections/WhyUs.jsx'
 import Process from '../components/sections/Process.jsx'
 import Commitment from '../components/sections/Commitment.jsx'
 import BlogPreview from '../components/sections/BlogPreview.jsx'
-import GlobalCoverage from '../components/sections/GlobalCoverage.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
 import PageTransition from '../components/layout/PageTransition.jsx'
 import { useSeo } from '../hooks/useSeo.js'
@@ -23,9 +24,10 @@ export default function Home() {
   return (
     <PageTransition>
       <Hero />
+      <ScrollStory />
       <Intro />
-      <ServicesOverview />
-      <FeaturedWork />
+      <ServicesShowcase />
+      <WorkShowcase />
       <GlobalCoverage />
       <WhyUs />
       <Process />

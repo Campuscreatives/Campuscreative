@@ -4,6 +4,7 @@ import Section from '../ui/Section.jsx'
 import Container from '../ui/Container.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import { SITE } from '../../config/site.js'
+import { LEGAL_PENDING } from '../../config/legal.js'
 import { mailtoLink } from '../../lib/links.js'
 
 /**
@@ -12,27 +13,52 @@ import { mailtoLink } from '../../lib/links.js'
  * `sections` is an array of { heading, paragraphs?, list?, note? }.
  */
 export default function LegalPage({ title, description, updated, sections, breadcrumbs }) {
+  const pending = LEGAL_PENDING
+
   return (
     <PageTransition>
       <PageHero eyebrow="Legal" title={title} description={description} breadcrumbs={breadcrumbs} />
 
       <Section tone="white" padding="md">
         <Container size="prose">
-          <Reveal>
-            <div className="flex items-start gap-3 rounded-card border border-brand-100 bg-brand-50 p-5">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-600 text-[0.6875rem] font-bold text-white">
-                i
-              </span>
-              <p className="text-[0.875rem] leading-relaxed text-brand-900/85">
-                <strong className="font-semibold text-brand-900">
-                  Template notice.
-                </strong>{' '}
-                This document is a starting point prepared for CampusCreatives, not legal
-                advice. Replace every bracketed placeholder with your own details, and have a
-                qualified adviser review it before your business relies on it.
-              </p>
-            </div>
-          </Reveal>
+          {pending.length ? (
+            <Reveal>
+              <div className="rounded-card border border-warning/30 bg-warning/[0.06] p-5">
+                <h2 className="font-display text-[1.0625rem] font-bold text-ink">
+                  Still to be confirmed
+                </h2>
+                <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-soft">
+                  This document is prepared for CampusCreatives and is not legal advice. A few
+                  details still have to be confirmed by the business before the document can be
+                  relied on, and they are listed below rather than filled in with a guess.
+                </p>
+
+                <ul className="mt-4 space-y-3">
+                  {pending.map((item) => (
+                    <li
+                      key={item.field}
+                      className="rounded-lg border border-line bg-white px-4 py-3"
+                    >
+                      <p className="font-display text-[0.875rem] font-semibold text-ink">
+                        {item.field}
+                      </p>
+                      <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">
+                        {item.note}
+                      </p>
+                      <p className="mt-1.5 text-[0.75rem] text-ink-faint">
+                        Appears in: {item.usedIn}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-4 text-[0.8125rem] leading-relaxed text-ink-faint">
+                  A qualified adviser should review this document before your business relies on
+                  it.
+                </p>
+              </div>
+            </Reveal>
+          ) : null}
 
           {sections.map((section, index) => (
             <Reveal key={section.heading} delay={0.04} className="mt-10 first:mt-8">

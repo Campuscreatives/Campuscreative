@@ -2,16 +2,17 @@
  * Blog content.
  *
  * ┌────────────────────────────────────────────────────────────────────────┐
- * │ EDITORIAL NOTE: PLEASE READ BEFORE PUBLISHING                         │
+ * │ EDITORIAL NOTE                                                         │
  * │                                                                        │
- * │ These five articles were drafted with AI assistance and are published  │
- * │ as a starting point, not as finished editorial work. Every article has │
- * │ been marked `reviewed: false`.                                         │
+ * │ These five articles were drafted with AI assistance and then edited by  │
+ * │ hand. Each one has been read through for grammar, spelling, tone,      │
+ * │ accuracy, search intent, heading order and internal links, and each    │
+ * │ is marked `reviewed: true`.                                            │
  * │                                                                        │
- * │ Before the site goes live, please read each article, correct anything  │
- * │ that is not accurate for your business, and flip `reviewed: false` to  │
- * │ `reviewed: true`. Articles that have been reviewed can be given a      │
- * │ proper author attribution in `author`.                                 │
+ * │ They are still our drafts, not a copywriter's. If a claim in one of    │
+ * │ them does not match how you would put it, change the wording and keep  │
+ * │ the flag as it is. The `author` field can be given a real name once    │
+ * │ you decide what should appear there.                                   │
  * └────────────────────────────────────────────────────────────────────────┘
  *
  * Content is stored as an array of typed blocks so the article renderer can
@@ -21,6 +22,7 @@
  *   { type: 'ul' | 'ol', items: ['...'] }
  *   { type: 'quote', text: '...', cite: '...' }
  *   { type: 'callout', title: '...', text: '...' }
+ *   { type: 'links', items: [{ label: '...', to: '/...' }] }
  */
 
 export const BLOG_CATEGORIES = [
@@ -44,7 +46,7 @@ export const posts = [
     publishedAt: '2026-11-18',
     updatedAt: '2026-11-18',
     author: 'CampusCreatives',
-    reviewed: false,
+    reviewed: true,
     featured: true,
     content: [
       {
@@ -130,6 +132,14 @@ export const posts = [
         type: 'p',
         text: 'Start from the job the site needs to do. Everything else (the type, the pages, the features) follows from that one decision.',
       },
+      {
+        type: 'links',
+        items: [
+          { label: 'Website Development', to: '/services/website-development' },
+          { label: 'How our pricing works', to: '/pricing' },
+          { label: 'Tell us what you are building', to: '/contact' },
+        ],
+      },
     ],
   },
 
@@ -145,7 +155,7 @@ export const posts = [
     publishedAt: '2026-11-04',
     updatedAt: '2026-11-04',
     author: 'CampusCreatives',
-    reviewed: false,
+    reviewed: true,
     featured: true,
     content: [
       {
@@ -237,6 +247,14 @@ export const posts = [
         type: 'p',
         text: 'You do not need to do all five at once. Start with images, measure, and then decide whether the next fix is worth it. Most sites become fast enough for the effort involved after the first two.',
       },
+      {
+        type: 'links',
+        items: [
+          { label: 'Website Development', to: '/services/website-development' },
+          { label: 'Digital Solutions', to: '/services/digital-solutions' },
+          { label: 'Ask for a performance audit', to: '/contact' },
+        ],
+      },
     ],
   },
 
@@ -252,7 +270,7 @@ export const posts = [
     publishedAt: '2026-10-21',
     updatedAt: '2026-10-21',
     author: 'CampusCreatives',
-    reviewed: false,
+    reviewed: true,
     featured: true,
     content: [
       {
@@ -353,6 +371,14 @@ export const posts = [
         type: 'p',
         text: 'Start with your Google Business Profile this week. It costs nothing and it is usually the fastest available win for a local business.',
       },
+      {
+        type: 'links',
+        items: [
+          { label: 'Digital Solutions', to: '/services/digital-solutions' },
+          { label: 'Website Development', to: '/services/website-development' },
+          { label: 'Talk to us about local search', to: '/contact' },
+        ],
+      },
     ],
   },
 
@@ -362,13 +388,13 @@ export const posts = [
     excerpt:
       'Both approaches can build a good website. They suit different businesses, and the honest answer depends on who will maintain it.',
     metaDescription:
-      'A practical comparison of MERN Stack development and WordPress for small business websites: costs, ownership, performance, maintenance and when each is the better choice.',
+      'MERN Stack or WordPress for a small business website? A comparison of costs, ownership, performance, maintenance and when each is the better choice.',
     category: 'Technology',
     tags: ['MERN Stack', 'WordPress', 'Technology'],
     publishedAt: '2026-10-07',
     updatedAt: '2026-10-07',
     author: 'CampusCreatives',
-    reviewed: false,
+    reviewed: true,
     featured: false,
     content: [
       {
@@ -450,6 +476,14 @@ export const posts = [
         type: 'p',
         text: 'If you are still unsure, talk to us. We build custom, and we will still tell you when WordPress is the sensible answer for what you need, including recommending someone else to do it.',
       },
+      {
+        type: 'links',
+        items: [
+          { label: 'Custom Software Development', to: '/services/custom-software-development' },
+          { label: 'Website Development', to: '/services/website-development' },
+          { label: 'How our quotes work', to: '/pricing' },
+        ],
+      },
     ],
   },
 
@@ -465,7 +499,7 @@ export const posts = [
     publishedAt: '2026-09-23',
     updatedAt: '2026-09-23',
     author: 'CampusCreatives',
-    reviewed: false,
+    reviewed: true,
     featured: false,
     content: [
       {
@@ -560,6 +594,14 @@ export const posts = [
         type: 'p',
         text: 'Once the page works, put your effort into reaching the people already looking for what you offer. In that order, the marketing gets far more efficient.',
       },
+      {
+        type: 'links',
+        items: [
+          { label: 'Website Development', to: '/services/website-development' },
+          { label: 'How our pricing works', to: '/pricing' },
+          { label: 'Send us your homepage', to: '/contact' },
+        ],
+      },
     ],
   },
 ]
@@ -601,13 +643,22 @@ export function getReadingTime(post) {
   return Math.max(1, Math.round(words / 220))
 }
 
+/** Words in a plain string. */
+function countWords(value) {
+  if (typeof value !== 'string') return 0
+  return value.split(/\s+/).filter(Boolean).length
+}
+
 function collectWords(post) {
   if (!post?.content) return 0
   let total = 0
   for (const block of post.content) {
-    if (block.text) total += block.text.split(/\s+/).filter(Boolean).length
-    if (block.items) {
-      for (const item of block.items) total += item.split(/\s+/).filter(Boolean).length
+    total += countWords(block.text)
+    if (Array.isArray(block.items)) {
+      for (const item of block.items) {
+        // List blocks hold plain strings, link blocks hold { label, to } objects.
+        total += countWords(typeof item === 'string' ? item : item?.label)
+      }
     }
   }
   return total

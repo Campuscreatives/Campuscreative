@@ -38,7 +38,7 @@ export const PORTFOLIO_CATEGORIES = [
   'CRM',
   'HRM',
   'Custom Software',
-  'SEO & Digital Services',
+  'Digital Solutions',
 ]
 
 /** Real, completed client projects. */
@@ -46,22 +46,97 @@ export const projects = [
   {
     slug: 'subwikhas-hub',
     title: "Subwikha's Hub",
+    tagline: 'Where Memories Become Gifts.',
     description:
-      "A business website for Subwikha's Hub, built with React and Vite and running on Vercel as a live subdomain of campuscreatives.in.",
-    category: 'Website Development',
-    tech: ['React', 'Vite'],
-    image: null,
+      "A handmade gift studio in Coimbatore, Tamil Nadu. Subwikha's Hub sells personalised chocolate bouquets, resin art, photo frames, keychains and night lights, priced from ₹49 to ₹699 and delivered across India. CampusCreatives designed and built the storefront: the catalogue, the gift finder, the hamper builder and a secure Razorpay checkout.",
+    category: 'E-commerce',
+    tech: ['React', 'Vite', 'React Router', 'Framer Motion', 'Razorpay'],
+    image: '/projects/subwikhas-hub/homepage.webp',
     url: 'https://subwikha.campuscreatives.in/',
-    year: null,
+    year: '2024',
     role: 'Design and Development',
     /**
-     * The write-up for this project, the full description, the list of
-     * features implemented and screenshots, is still being confirmed by the
-     * owner. Until then the entry publishes only what has been verified, and
-     * the detail page says so plainly rather than inventing detail.
+     * Everything below was read off the live site rather than assumed.
+     * The catalogue holds nineteen products across twelve categories, every
+     * price shown is the price the customer actually pays, and the features
+     * listed are the ones you can use on the site today.
      */
-    highlights: [],
-    pendingDetails: true,
+    highlights: [
+      'A catalogue of nineteen handmade products across twelve categories, from ₹49 keychains to ₹699 chocolate bouquets',
+      'Personalisation built into the product pages, so names, dates, photos, colours and messages are chosen per order',
+      'A gift finder that asks three questions about the occasion, the person and the budget, then recommends a gift',
+      'A hamper builder where two to four gifts are combined and the bundle is discounted automatically',
+      'Occasion and budget filters, including gifts under ₹500 and under ₹1000',
+      'Secure checkout through Razorpay, with delivery charges worked out from the PIN code before payment',
+      'Order tracking, and a review request sent by email once a gift has been delivered',
+      'Delivery across India, from two to seven business days of making before the courier takes it',
+    ],
+    features: [
+      {
+        title: 'A catalogue that sells, not just lists',
+        description:
+          'Every product page carries the price, the making time, what is included and how long it takes, so a customer can decide without needing to ask. Products with more than one size carry each price separately rather than a vague starting figure.',
+      },
+      {
+        title: 'Personalisation the customer actually completes',
+        description:
+          'The customisation options are part of the product, not a note in the description. Name to engrave, ribbon colour, chocolate preference, bouquet size, the photo and the message are all captured against the order.',
+      },
+      {
+        title: 'Two ways to find a gift',
+        description:
+          'The gift finder takes three quick questions and points at one gift. The hamper builder lets the customer assemble two to four gifts and takes a tenth off the bundle.',
+      },
+      {
+        title: 'Delivery that is priced honestly',
+        description:
+          'The delivery charge is calculated from the customer’s PIN code and shown before they pay, with free collection from the studio for nearby customers. If a PIN code is not serviceable, the checkout says so rather than taking the money.',
+      },
+      {
+        title: 'Made for a phone',
+        description:
+          'Most orders arrive on a phone, so the catalogue, the hamper builder and the checkout are all built to be used one-handed, with the ordering steps kept short.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/projects/subwikhas-hub/homepage.webp',
+        caption: 'The homepage, with the catalogue, the studio story and the delivery promise in one scroll.',
+      },
+      {
+        src: '/projects/subwikhas-hub/catalogue.webp',
+        caption: 'The shop, filterable by category, by occasion and by budget.',
+      },
+      {
+        src: '/projects/subwikhas-hub/product-detail.webp',
+        caption: 'A product page, with the making time, what is included and the customisation options.',
+      },
+      {
+        src: '/projects/subwikhas-hub/hamper-builder.webp',
+        caption: 'The hamper builder. Pick two to four gifts and the bundle discount applies automatically.',
+      },
+      {
+        src: '/projects/subwikhas-hub/checkout.webp',
+        caption: 'Checkout, with the delivery charge worked out from the PIN code before payment.',
+      },
+      {
+        src: '/projects/subwikhas-hub/gift-finder.webp',
+        caption: 'The gift finder, which asks three questions and points at one gift.',
+      },
+      {
+        src: '/projects/subwikhas-hub/mobile-homepage.webp',
+        caption: 'The same storefront on a phone, which is where most orders are placed.',
+      },
+    ],
+    facts: [
+      { label: 'Live at', value: 'subwikha.campuscreatives.in' },
+      { label: 'Built with', value: 'React, Vite, React Router, Framer Motion' },
+      { label: 'Payments', value: 'Razorpay' },
+      { label: 'Catalogue', value: '19 products, 12 categories' },
+      { label: 'Price range', value: '₹49 to ₹699' },
+      { label: 'Delivery', value: 'Across India' },
+    ],
+    pendingDetails: false,
     isDemo: false,
   },
 ]

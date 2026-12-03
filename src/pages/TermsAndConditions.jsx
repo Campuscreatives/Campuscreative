@@ -1,14 +1,24 @@
 import LegalPage from '../components/layout/LegalPage.jsx'
 import { useSeo } from '../hooks/useSeo.js'
 import { breadcrumbSchema } from '../config/seo.js'
+import { LEGAL } from '../config/legal.js'
 
 const UPDATED = '2 December 2026'
+
+/**
+ * The registered entity and the governing law, read from the legal
+ * configuration. Nothing is published that has not been confirmed.
+ */
+const OPERATED_BY = LEGAL.legalName || 'the business that trades as CampusCreatives'
+const REGISTERED_IN = LEGAL.registration || 'a business registered in India'
+const JURISDICTION = LEGAL.jurisdiction || 'the jurisdiction where the business is registered'
+const SUPPORT_DAYS = LEGAL.supportDays || 'the support period stated in your quotation'
 
 const SECTIONS = [
   {
     heading: '1. Acceptance of these terms',
     paragraphs: [
-      'These Terms and Conditions form an agreement between you and CampusCreatives, operated by [Your legal business name], a business registered in [Country/State]. They apply to your use of campuscreatives.in and to any website, application or other work we provide to you.',
+      `These Terms and Conditions form an agreement between you and CampusCreatives, operated by ${OPERATED_BY}, ${REGISTERED_IN}. They apply to your use of campuscreatives.in and to any website, application or other work we provide to you.`,
       'By using this website or commissioning work from us, you accept these terms. If you do not accept them, please do not use the website.',
     ],
   },
@@ -74,7 +84,7 @@ const SECTIONS = [
   {
     heading: '8. Support after launch',
     paragraphs: [
-      'Unless your quotation includes a support arrangement, we will fix genuine defects in the delivered work that arise from the build, reported within [30] days of launch.',
+      `Unless your quotation includes a support arrangement, we will fix genuine defects in the delivered work that arise from the build, reported within ${SUPPORT_DAYS} of launch.`,
       'Support covers the correction of errors, not new features, new content, or work required because you or a third party has modified the site.',
       'We are always happy to quote for continued maintenance, updates and improvements.',
     ],
@@ -99,7 +109,7 @@ const SECTIONS = [
   {
     heading: '11. Governing law',
     paragraphs: [
-      'These terms are governed by the laws of [Jurisdiction], and the courts of [Jurisdiction] have exclusive jurisdiction over any dispute arising out of them, except that either party may seek injunctive relief in any competent court to protect its confidential information or intellectual property.',
+      `These terms are governed by the laws of ${JURISDICTION}, and the courts of ${JURISDICTION} have exclusive jurisdiction over any dispute arising out of them, except that either party may seek injunctive relief in any competent court to protect its confidential information or intellectual property.`,
     ],
   },
   {

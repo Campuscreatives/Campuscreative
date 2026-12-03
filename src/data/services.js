@@ -12,7 +12,7 @@
  * here that CampusCreatives does not actually build.
  */
 
-/** The six service areas, each with the work that sits under it. */
+/** The service areas, each with the work that sits under it. */
 export const serviceCategories = [
   {
     key: 'Website Development',
@@ -42,6 +42,20 @@ export const serviceCategories = [
     ],
   },
   {
+    key: 'MERN Stack Development',
+    label: 'MERN Stack Development',
+    summary:
+      'One language from the database to the screen, handed over with the source code.',
+    items: [
+      'MongoDB data modelling',
+      'Express APIs',
+      'React interfaces',
+      'Node.js services',
+      'Authentication and roles',
+      'CI and deployment pipelines',
+    ],
+  },
+  {
     key: 'CRM',
     label: 'CRM Development',
     summary:
@@ -57,7 +71,7 @@ export const serviceCategories = [
   },
   {
     key: 'HRM',
-    label: 'HRM Solutions',
+    label: 'HRM Development',
     summary:
       'Employee records, attendance and leave, so HR stops rebuilding them by hand.',
     items: [
@@ -83,12 +97,28 @@ export const serviceCategories = [
     ],
   },
   {
-    key: 'SEO & Digital Services',
-    label: 'SEO & Digital Services',
+    key: 'AI Integration and Automation',
+    label: 'AI Integration and Automation',
+    summary:
+      'The repetitive work off your team, and a language model on the parts that need one.',
+    items: [
+      'Workflow automation',
+      'Language model integration',
+      'Document processing',
+      'Automatic reporting',
+      'Human approval steps',
+      'System integrations',
+    ],
+  },
+  {
+    key: 'Digital Solutions',
+    label: 'Digital Solutions',
     summary:
       'Getting found by search, staying registered, and keeping the site healthy.',
     items: [
       'SEO optimisation',
+      'Performance work',
+      'Analytics setup',
       'Domain registration assistance',
       'Hosting setup',
       'Website maintenance',
@@ -96,7 +126,7 @@ export const serviceCategories = [
   },
 ]
 
-export const services = [
+const SERVICE_LIST = [
   {
     slug: 'website-development',
     title: 'Website Development',
@@ -1055,20 +1085,20 @@ export const services = [
   },
 
   {
-    slug: 'seo-digital-services',
-    title: 'SEO & Digital Services',
-    shortTitle: 'SEO & Digital',
+    slug: 'digital-solutions',
+    title: 'Digital Solutions',
+    shortTitle: 'Digital',
     icon: 'Search',
-    category: 'SEO & Digital Services',
+    category: 'Digital Solutions',
     featured: true,
     tagline:
-      'Getting found by search, staying registered, and keeping the site healthy.',
+      'Getting found by search, understood by your customers, and kept healthy once it is live.',
     metaDescription:
-      'SEO and digital services from CampusCreatives. Search optimisation, domain registration assistance, hosting setup and website maintenance, so your site stays found, secure and online.',
+      'Digital solutions from CampusCreatives. SEO, performance work, analytics setup, domain registration assistance, hosting and website maintenance, so your site stays found, fast and online.',
     overview: [
       'SEO means making a website easier to find and easier to trust for the people already searching for what you offer. It is slower than advertising and it keeps adding up, which is why it is worth doing properly.',
       'We start with the fundamentals. A site search engines can actually crawl, pages with clear metadata, a structure that matches how customers search, and content that answers real questions.',
-      'Alongside that we handle the practical side: domain registration, hosting and ongoing maintenance, so your site stays registered, secure and online without you having to think about it.',
+      'Around that we handle the parts that keep a site healthy once it is live: performance, analytics, domain registration, hosting and ongoing maintenance, so your site stays registered, secure, fast and online without you having to think about it.',
     ],
     problems: [
       {
@@ -1248,7 +1278,381 @@ export const services = [
       },
     ],
   },
+  {
+    slug: 'mern-stack-development',
+    title: 'MERN Stack Development',
+    shortTitle: 'MERN Stack',
+    icon: 'CodeXml',
+    category: 'MERN Stack Development',
+    featured: true,
+    tagline:
+      'One stack, one language, from the database all the way to the button on screen.',
+    metaDescription:
+      'MERN Stack development from CampusCreatives in Coimbatore. MongoDB, Express, React and Node.js applications built to be fast, maintainable and handed over with the source code.',
+    overview: [
+      'MERN is four technologies that all speak JavaScript: MongoDB for the data, Express for the server, React for the interface and Node.js to run it. Once a team works in one language, ideas travel from the database to the screen without being translated.',
+      'That matters more than it sounds. A feature that needs a database change, a server route and a new screen is one feature, not three tickets in three languages.',
+      'We build on the MERN Stack because it is what we know well and what we can hand over cleanly. You get the source code, the database schema and the documentation. Nothing sits in a proprietary builder waiting for us to come back.',
+    ],
+    problems: [
+      {
+        title: 'The site is slow and nobody knows why',
+        description:
+          'A front end that waits for a slow server, which waits for a slow query, which waits for a database that was never indexed.',
+      },
+      {
+        title: 'Three languages, three sets of bugs',
+        description:
+          'A PHP front end, a Python service and a JavaScript app means three ways to do the same thing and three places for a mistake to hide.',
+      },
+      {
+        title: 'You cannot find the developer who maintains it',
+        description:
+          'Code written in a language your next hire does not know is code you are stuck with.',
+      },
+      {
+        title: 'Scaling means rewriting',
+        description:
+          'A stack chosen for one small site ends up carrying a shop ten times the size, with the same single server doing everything.',
+      },
+    ],
+    features: [
+      {
+        title: 'MongoDB, modelled properly',
+        description:
+          'Collections and indexes designed around the way your business actually queries, rather than around whatever was quickest to write.',
+      },
+      {
+        title: 'Express APIs that stay small',
+        description:
+          'Routes split by responsibility, with validation, error handling and rate limits in place from the start.',
+      },
+      {
+        title: 'React, component by component',
+        description:
+          'A component library that matches your design, so a new page is assembled rather than rebuilt.',
+      },
+      {
+        title: 'Node.js on the server',
+        description:
+          'The same language on both sides of the wire, with process management and graceful restarts.',
+      },
+      {
+        title: 'Authentication done properly',
+        description:
+          'Hashed passwords, session or token handling, role checks on every protected route.',
+      },
+      {
+        title: 'Deployment you can repeat',
+        description:
+          'A documented build and deploy pipeline, so the next release is a command rather than an afternoon.',
+      },
+      {
+        title: 'Tests around the parts that matter',
+        description:
+          'Coverage on the logic that would cost you money if it broke, not on the parts that only render text.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your own database shape',
+        description:
+          'We model the schema around your business. Bring an existing database and we will work with its structure rather than replacing it.',
+      },
+      {
+        title: 'The interfaces you already use',
+        description:
+          'Payment gateways, messaging, email, storage, maps. We work with the providers you have already chosen.',
+      },
+      {
+        title: 'Real time where it helps',
+        description:
+          'Live order status, chat, notifications. Added only where they remove a real wait for the person using it.',
+      },
+      {
+        title: 'Roles and permissions',
+        description:
+          'One application serving a customer, a support agent and an administrator, with each seeing only what they should.',
+      },
+      {
+        title: 'Your own hosting',
+        description:
+          'A VPS, a container platform or a managed host. We write the deployment for the platform you actually have.',
+      },
+    ],
+    deliverables: [
+      'The full source code, in your own repository',
+      'Database schema and seed data',
+      'A documented API with every endpoint listed',
+      'Environment setup instructions',
+      'A repeatable build and deploy pipeline',
+      'Tests for the core logic',
+      'A handover walkthrough and written documentation',
+    ],
+    tech: [
+      'MongoDB',
+      'Express',
+      'React',
+      'Node.js',
+      'Vite',
+      'Tailwind CSS',
+    ],
+    timeline:
+      'Usually four to ten weeks, depending on how much of the business the software has to cover.',
+    process: [
+      {
+        step: 1,
+        title: 'Discovery',
+        description:
+          'We map the process the software has to support, the data it holds and the people who will use it.',
+      },
+      {
+        step: 2,
+        title: 'Planning',
+        description:
+          'The schema, the API and the screens are agreed in writing before anybody starts typing.',
+      },
+      {
+        step: 3,
+        title: 'Implementation',
+        description:
+          'The server, the data and the interface are built in short cycles you can see running.',
+      },
+      {
+        step: 4,
+        title: 'Testing',
+        description:
+          'Every endpoint is tested from the outside, and the whole thing is checked on a phone and on slow data.',
+      },
+      {
+        step: 5,
+        title: 'Final report',
+        description:
+          'You get the code, the documentation and a walkthrough of how to run and change it.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why MERN rather than something else?',
+        a: 'Because JavaScript runs on the server, in the browser and in the database layer, so there is one language across the whole application. It also means the code you get is easy to hand to another developer.',
+      },
+      {
+        q: 'Can you work with our existing database?',
+        a: 'Yes. We will look at the structure you have and design around it where that makes sense, rather than insisting on a rebuild.',
+      },
+      {
+        q: 'Do I own the code?',
+        a: 'Yes. The repository is yours, in your name, from the first commit. There is no licence fee and no dependency on us.',
+      },
+      {
+        q: 'What happens if you are unavailable later?',
+        a: 'You should not need us for small changes, because you own the code and it is documented. If you do want us, that is a support arrangement we quote separately.',
+      },
+      {
+        q: 'How does this differ from custom software development?',
+        a: 'MERN Stack development is the same work with a specific, well understood set of technologies. Custom software development is for when the shape of the problem does not fit those assumptions.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-integration-automation',
+    title: 'AI Integration and Automation',
+    shortTitle: 'AI and Automation',
+    icon: 'Cpu',
+    category: 'AI Integration and Automation',
+    featured: true,
+    tagline:
+      'Take the repetitive part of the work off your team, and put a language model on the parts that need one.',
+    metaDescription:
+      'AI integration and workflow automation from CampusCreatives in Coimbatore. Language models, document processing, reporting and handovers connected to the systems you already run.',
+    overview: [
+      'Most businesses do not have a data problem. They have a repetition problem. The same email gets read, the same enquiry gets copied into a spreadsheet, the same report gets assembled every Friday, and a person does it every time.',
+      'Automation removes that repetition. We connect the systems you already run, so information moves on its own and arrives where it is needed. Where a task genuinely needs judgement or language, we add a language model to it, with a person still in charge of the decisions that matter.',
+      'The useful part is not the model. It is the hours back, and the fact that nothing falls between two systems any more.',
+    ],
+    problems: [
+      {
+        title: 'Work is copied between systems by hand',
+        description:
+          'An enquiry in one place, a spreadsheet somewhere else, and a message to the team in a third.',
+      },
+      {
+        title: 'The same question gets answered by hand',
+        description:
+          'Staff answering the same enquiry about opening hours, pricing or delivery every single day.',
+      },
+      {
+        title: 'Reporting takes a day of the week',
+        description:
+          'Pulling figures out of three systems to write a summary that was the same last week.',
+      },
+      {
+        title: 'Documents arrive and nothing happens',
+        description:
+          'Invoices, applications and forms land in an inbox and wait for somebody to notice and read them.',
+      },
+      {
+        title: 'Knowledge leaves with the person who has it',
+        description:
+          'The answer to a common question lives in one colleague’s head and leaves with them.',
+      },
+    ],
+    features: [
+      {
+        title: 'A workflow map before any tool',
+        description:
+          'We draw the process as it is now, mark the parts that repeat, and only then decide what to automate.',
+      },
+      {
+        title: 'Integrations that hold up',
+        description:
+          'Your CRM, your store, your email, your accounting. Connected properly, with errors reported rather than swallowed.',
+      },
+      {
+        title: 'Language models where they earn their place',
+        description:
+          'Drafting, summarising, classifying and extracting. Not for decisions that need a person accountable.',
+      },
+      {
+        title: 'Document handling',
+        description:
+          'Reading an invoice or an application and pulling the useful fields out of it automatically.',
+      },
+      {
+        title: 'Reporting that runs itself',
+        description:
+          'The weekly summary built and sent on time, from the same numbers every week.',
+      },
+      {
+        title: 'Human approval where it counts',
+        description:
+          'Anything with a consequence stops and asks a person. The system never sends on its own.',
+      },
+      {
+        title: 'A record of what happened',
+        description:
+          'Every automated action is logged, so you can see what the system did and why.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your tools, not ours',
+        description:
+          'We automate inside the software you already pay for. If a new tool is genuinely needed, we will say so and explain why.',
+      },
+      {
+        title: 'Your own data, your own rules',
+        description:
+          'Prompts, tone and decision rules are written down and agreed with you, so the output sounds like your business.',
+      },
+      {
+        title: 'The level of caution you need',
+        description:
+          'Some steps run automatically, some need approval, some are only ever a suggestion. You choose which is which.',
+      },
+      {
+        title: 'Volume aware',
+        description:
+          'Built for the number of enquiries you actually get, with a sensible ceiling for a busy month.',
+      },
+    ],
+    deliverables: [
+      'A written map of the process before and after',
+      'The integrations, running in your environment',
+      'Documented prompts and decision rules',
+      'Approval steps where they were agreed',
+      'Logging and alerting for the automated steps',
+      'An explanation of what it does and what it does not',
+      'A handover walkthrough with the documentation',
+    ],
+    tech: [
+      'Node.js',
+      'Express',
+      'React',
+      'MongoDB',
+      'REST APIs',
+      'Webhooks',
+      'Model APIs',
+    ],
+    timeline:
+      'Usually three to eight weeks for a first workflow, longer if several processes need rebuilding.',
+    process: [
+      {
+        step: 1,
+        title: 'Discovery',
+        description:
+          'We find the tasks that repeat, the people who repeat them and what a good result looks like.',
+      },
+      {
+        step: 2,
+        title: 'Planning',
+        description:
+          'Each task is marked automate, assist or leave alone, and the plan is agreed before anything is built.',
+      },
+      {
+        step: 3,
+        title: 'Implementation',
+        description:
+          'We build the workflow, starting with the part that saves the most time and carries the least risk.',
+      },
+      {
+        step: 4,
+        title: 'Testing',
+        description:
+          'The workflow is run against real examples, including the awkward ones, until it behaves.',
+      },
+      {
+        step: 5,
+        title: 'Final report',
+        description:
+          'You get the documentation, the logs and a plain explanation of what now happens without you.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Will this replace our team?',
+        a: 'No. It removes the parts of the work nobody wanted to do. Your team keeps the judgement, the conversations and the decisions that need a person.',
+      },
+      {
+        q: 'Which model do you use?',
+        a: 'Whichever fits the task and the terms you are comfortable with. We keep the provider behind a thin layer, so it can be changed later without rewriting the workflow.',
+      },
+      {
+        q: 'What happens to our data?',
+        a: 'That is part of the planning conversation. We document exactly what is sent where, and if a step cannot be done without sending data somewhere you do not want it sent, we say so.',
+      },
+      {
+        q: 'Can we see what it did?',
+        a: 'Yes. Every automated action is logged with its input and its output, so anything can be checked afterwards.',
+      },
+      {
+        q: 'What if the model gets it wrong?',
+        a: 'That is why approval steps exist. The steps with consequences stop and wait for a person, and nothing is sent to a customer without that check.',
+      },
+    ],
+  },
 ]
+
+/**
+ * The order the services are presented in.
+ *
+ * This is how we talk about the work, from the site a customer sees through
+ * to the systems behind it and the tools that keep it found and healthy.
+ */
+const SERVICE_ORDER = [
+  'website-development',
+  'ecommerce-development',
+  'mern-stack-development',
+  'crm-development',
+  'hrm-development',
+  'custom-software-development',
+  'ai-integration-automation',
+  'digital-solutions',
+]
+
+export const services = SERVICE_ORDER.map((slug) =>
+  SERVICE_LIST.find((service) => service.slug === slug),
+).filter(Boolean)
 
 /** Lookup helper used by the router and detail pages. */
 export function getServiceBySlug(slug) {

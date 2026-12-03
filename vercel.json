@@ -43,12 +43,17 @@
     },
     {
       "source": "/services/seo-services",
-      "destination": "/services/seo-digital-services",
+      "destination": "/services/digital-solutions",
       "permanent": true
     },
     {
       "source": "/services/domain-hosting-setup",
-      "destination": "/services/seo-digital-services",
+      "destination": "/services/digital-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo-digital-services",
+      "destination": "/services/digital-solutions",
       "permanent": true
     }
   ],

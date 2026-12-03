@@ -47,3 +47,6 @@ public/logo/derived/
 
 # Never committed
 public/favicon.ico
+
+# Scratch screenshots taken while working on the site
+.shots/

@@ -25,11 +25,13 @@
 
   /* ---- Neutrals ---- */
   --color-canvas: #f5f8fc;
+  --color-paper: #fbfcfe;
   --color-line: #dee7f0;
   --color-line-soft: #e9eff6;
   --color-ink: #14243a;
   --color-ink-soft: #4d5f75;
   --color-ink-faint: #62748a;
+  --color-night: #070f1c;
 
   /* ---- Semantic accents (used sparingly) ---- */
   --color-success: #12704f;
@@ -39,6 +41,8 @@
   /* ---- Typography ---- */
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Editorial serif, used sparingly for pull quotes and display accents. */
+  --font-editorial: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
 
   /* ---- Layout ---- */
   --container-page: 1200px;
@@ -53,6 +57,9 @@
   --shadow-soft: 0 1px 2px rgb(16 44 80 / 0.04), 0 10px 30px -18px rgb(16 44 80 / 0.28);
   --shadow-lift: 0 2px 4px rgb(16 44 80 / 0.04), 0 22px 48px -24px rgb(16 44 80 / 0.38);
   --shadow-glow: 0 18px 40px -20px rgb(36 91 145 / 0.55);
+  /* Hardware shadows for the device mockups. */
+  --shadow-device: 0 2px 6px rgb(7 15 28 / 0.14), 0 40px 80px -32px rgb(7 15 28 / 0.5);
+  --shadow-device-deep: 0 4px 12px rgb(7 15 28 / 0.2), 0 80px 140px -50px rgb(7 15 28 / 0.7);
 
   /* ---- Motion ---- */
   --animate-float: float 7s ease-in-out infinite;

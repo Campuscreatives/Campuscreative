@@ -65,6 +65,28 @@ function ContentBlock({ block }) {
           </p>
         </div>
       )
+    case 'links':
+      return (
+        <div className="my-9 rounded-card border border-line bg-canvas p-6">
+          <p className="font-display text-[0.9375rem] font-bold text-ink">Read next</p>
+          <ul className="mt-3 space-y-2.5">
+            {block.items.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="group inline-flex items-center gap-1.5 font-display text-[0.9375rem] font-semibold text-brand-700 transition-colors hover:text-brand-900"
+                >
+                  {item.label}
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
     case 'p':
     default:
       return <p>{block.text}</p>

@@ -82,4 +82,4 @@ export const TYPE = {
 
 /** Google Fonts request used by the site (single combined request). */
 export const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap'

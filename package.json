@@ -15,7 +15,8 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "og": "node scripts/logo-assets.mjs prepare && node scripts/generate-og.mjs",
     "logos": "node scripts/logo-assets.mjs inspect",
-    "logos:prepare": "node scripts/logo-assets.mjs prepare"
+    "logos:prepare": "node scripts/logo-assets.mjs prepare",
+    "shots:optimise": "node scripts/optimise-shots.mjs"
   },
   "dependencies": {
     "lucide-react": ">=0.469.0",

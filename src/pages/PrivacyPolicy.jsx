@@ -1,15 +1,26 @@
 import LegalPage from '../components/layout/LegalPage.jsx'
 import { useSeo } from '../hooks/useSeo.js'
 import { breadcrumbSchema } from '../config/seo.js'
+import { LEGAL } from '../config/legal.js'
 
 const UPDATED = '2 December 2026'
+
+/**
+ * The registered entity, read from the legal configuration.
+ *
+ * Until the owner confirms the registered name and the country of
+ * registration, this reads as the trading name and a note. Nothing is
+ * invented, and the gap is listed at the top of the page.
+ */
+const OPERATED_BY = LEGAL.legalName || 'the business that trades as CampusCreatives'
+const REGISTERED_IN = LEGAL.registration || 'a business registered in India'
 
 const SECTIONS = [
   {
     heading: '1. Introduction',
     paragraphs: [
       'This Privacy Policy explains how CampusCreatives collects, uses and protects the personal information of visitors to campuscreatives.in and of the clients we work with.',
-      'CampusCreatives is operated by [Your legal business name], a business registered in [Country/State]. If you have questions about this policy or how we handle your information, contact us using the details at the end of this document.',
+      `CampusCreatives is operated by ${OPERATED_BY}, ${REGISTERED_IN}. If you have questions about this policy or how we handle your information, contact us using the details at the end of this document.`,
     ],
   },
   {
@@ -38,6 +49,7 @@ const SECTIONS = [
     heading: '4. Cookies and analytics',
     paragraphs: [
       'This website may set cookies and use analytics tools to understand aggregate usage. These help us see which pages are useful and where the site is slow.',
+      'Where analytics is enabled, nothing loads until you have agreed to it. A short notice appears the first time you visit, and your choice is remembered. Declining means no analytics code is loaded at all.',
       'Any analytics provider we use is configured with IP anonymisation where the provider supports it, and loads only after you have loaded the page.',
       'You can block or delete cookies through your browser settings. Doing so may affect how some parts of the site behave, although the core content will remain readable.',
     ],

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { NAV_LINKS } from '../../config/site.js'
 import { services } from '../../data/services.js'
 import { cn } from '../../lib/cn.js'
@@ -14,6 +14,8 @@ import ServiceIcon from '../shared/ServiceIcon.jsx'
 function hasDarkHero(pathname) {
   return pathname === '/' || pathname.startsWith('/services/')
 }
+
+const EASE = [0.22, 1, 0.36, 1]
 
 export default function Navbar() {
   const { pathname } = useLocation()
@@ -52,6 +54,17 @@ export default function Navbar() {
     }
   }, [mobileOpen])
 
+  // The drawer belongs to small screens only. If the window grows past the
+  // tablet breakpoint while it is open, close it and release the scroll lock.
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 768px)')
+    const onChange = (event) => {
+      if (event.matches) setMobileOpen(false)
+    }
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
   // Escape closes the open panel.
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -63,43 +76,85 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  /** Shared link treatment: quiet colour change plus a hairline indicator. */
   const linkClasses = ({ isActive }) =>
     cn(
-      'relative py-2 font-display text-[0.9375rem] font-semibold transition-colors duration-200',
-      overlay ? 'text-white/85 hover:text-white' : 'text-ink-soft hover:text-brand-700',
-      isActive && (overlay ? 'text-white' : 'text-brand-700'),
+      'group relative inline-flex items-center px-2.5 py-2 font-display text-[0.875rem] font-semibold tracking-[-0.01em] transition-colors duration-200 lg:text-[0.9375rem]',
+      isActive
+        ? overlay
+          ? 'text-white'
+          : 'text-brand-700'
+        : overlay
+          ? 'text-white/85 hover:text-white'
+          : 'text-ink-soft hover:text-brand-700',
     )
+
+  /**
+   * The indicator under a link. The active one is always visible; the
+   * inactive one draws in from the centre on hover.
+   */
+  const indicatorClasses = (isActive) =>
+    cn(
+      'pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-center rounded-full transition-[transform,opacity] duration-300 ease-out',
+      isActive
+        ? cn('scale-x-100 opacity-100', overlay ? 'bg-white' : 'bg-brand-600')
+        : cn(
+            'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100',
+            overlay ? 'bg-white/60' : 'bg-brand-300',
+          ),
+    )
+
+  /** Staggered reveal for the mobile drawer items. */
+  const drawerItem = (index) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduceMotion ? 0 : 0.34,
+      delay: reduceMotion ? 0 : 0.035 * index,
+      ease: EASE,
+    },
+  })
 
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
         solid
-          ? 'border-b border-line bg-white/95 shadow-soft backdrop-blur-md'
+          ? 'border-b border-line bg-white/90 shadow-soft backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent',
       )}
     >
       <Container>
-        <div className="flex h-[72px] items-center justify-between gap-4">
-          <Logo tone={overlay ? 'light' : 'dark'} />
+        {/*
+          Flex on small screens (logo left, links right), a three column
+          grid from large screens up so the links sit truly centred between
+          the logo and the call to action.
+        */}
+        <div className="flex h-[72px] items-center justify-between gap-4 md:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-0">
+          <Logo tone={overlay ? 'light' : 'dark'} className="lg:justify-self-start" />
 
-          {/* ---------------- Desktop navigation ---------------- */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {/* ---------------- Desktop / tablet navigation ---------------- */}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-1 md:flex lg:gap-2"
+          >
             {NAV_LINKS.map((link) => {
               if (!link.hasDropdown) {
                 return (
-                  <NavLink key={link.to} to={link.to} className={linkClasses} end={link.to === '/'}>
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    className={linkClasses}
+                    end={link.to === '/'}
+                  >
                     {({ isActive }) => (
-                      <>
+                      <span className="relative inline-flex items-center">
                         {link.label}
                         <span
-                          className={cn(
-                            'absolute inset-x-1 -bottom-0.5 h-0.5 rounded-full bg-brand-600 transition-transform duration-300',
-                            isActive ? 'scale-x-100' : 'scale-x-0',
-                          )}
+                          className={indicatorClasses(isActive)}
                           aria-hidden="true"
                         />
-                      </>
+                      </span>
                     )}
                   </NavLink>
                 )
@@ -126,25 +181,22 @@ export default function Navbar() {
                     }}
                   >
                     {({ isActive }) => (
-                      <>
-                        <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1">
+                        <span className="relative inline-flex items-center">
                           {link.label}
-                          <ChevronDown
-                            className={cn(
-                              'h-4 w-4 transition-transform duration-300',
-                              dropdownOpen && 'rotate-180',
-                            )}
+                          <span
+                            className={indicatorClasses(isActive)}
                             aria-hidden="true"
                           />
                         </span>
-                        <span
+                        <ChevronDown
                           className={cn(
-                            'absolute inset-x-1 -bottom-0.5 h-0.5 rounded-full bg-brand-600 transition-transform duration-300',
-                            isActive ? 'scale-x-100' : 'scale-x-0',
+                            'h-3.5 w-3.5 transition-transform duration-300',
+                            dropdownOpen && 'rotate-180',
                           )}
                           aria-hidden="true"
                         />
-                      </>
+                      </span>
                     )}
                   </NavLink>
 
@@ -154,8 +206,8 @@ export default function Navbar() {
                         initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.99 }}
-                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 top-full z-50 w-[620px] -translate-x-1/2 pt-4"
+                        transition={{ duration: 0.22, ease: EASE }}
+                        className="absolute left-1/2 top-full z-50 w-[min(620px,calc(100vw-3rem))] -translate-x-1/2 pt-4"
                       >
                         <div className="surface-card overflow-hidden p-2 shadow-lift">
                           <div className="grid grid-cols-2 gap-1">
@@ -197,8 +249,9 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <Button to="/contact" size="sm" className="px-4">
+          {/* ---------------- Call to action ---------------- */}
+          <div className="hidden items-center lg:flex lg:justify-self-end">
+            <Button to="/contact" size="md">
               Let&apos;s Talk
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
@@ -206,10 +259,11 @@ export default function Navbar() {
 
           {/* ---------------- Mobile toggle ---------------- */}
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
             className={cn(
-              'grid h-11 w-11 place-items-center rounded-xl border transition-colors duration-200 lg:hidden',
+              'grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition-colors duration-200 md:hidden',
               overlay
                 ? 'border-white/25 text-white hover:bg-white/10'
                 : 'border-line bg-white text-ink hover:border-brand-300 hover:text-brand-700',
@@ -218,7 +272,24 @@ export default function Navbar() {
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {/* Three bars that fold into a cross. */}
+            <span className="relative block h-4 w-5" aria-hidden="true">
+              <motion.span
+                animate={mobileOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.32, ease: EASE }}
+                className="absolute top-0 left-0 h-[2px] w-5 rounded-full bg-current"
+              />
+              <motion.span
+                animate={mobileOpen ? { opacity: 0, x: -10 } : { opacity: 1, x: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.18, ease: EASE }}
+                className="absolute top-[7px] left-0 h-[2px] w-5 rounded-full bg-current"
+              />
+              <motion.span
+                animate={mobileOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.32, ease: EASE }}
+                className="absolute top-[14px] left-0 h-[2px] w-5 rounded-full bg-current"
+              />
+            </span>
           </button>
         </div>
       </Container>
@@ -234,32 +305,33 @@ export default function Navbar() {
             initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line bg-white lg:hidden"
+            transition={{ duration: reduceMotion ? 0 : 0.3, ease: EASE }}
+            className="overflow-hidden border-t border-line bg-white md:hidden"
           >
             <Container className="max-h-[calc(100vh-72px)] overflow-y-auto py-5">
               <nav aria-label="Mobile" className="flex flex-col">
-                {NAV_LINKS.map((link) => {
+                {NAV_LINKS.map((link, index) => {
                   if (!link.hasDropdown) {
                     return (
-                      <NavLink
-                        key={link.to}
-                        to={link.to}
-                        end={link.to === '/'}
-                        className={({ isActive }) =>
-                          cn(
-                            'border-b border-line-soft py-3.5 font-display text-base font-semibold transition-colors',
-                            isActive ? 'text-brand-700' : 'text-ink hover:text-brand-700',
-                          )
-                        }
-                      >
-                        {link.label}
-                      </NavLink>
+                      <motion.div key={link.to} {...drawerItem(index)}>
+                        <NavLink
+                          to={link.to}
+                          end={link.to === '/'}
+                          className={({ isActive }) =>
+                            cn(
+                              'block border-b border-line-soft py-3.5 font-display text-base font-semibold transition-colors',
+                              isActive ? 'text-brand-700' : 'text-ink hover:text-brand-700',
+                            )
+                          }
+                        >
+                          {link.label}
+                        </NavLink>
+                      </motion.div>
                     )
                   }
 
                   return (
-                    <div key={link.to} className="border-b border-line-soft">
+                    <motion.div key={link.to} {...drawerItem(index)} className="border-b border-line-soft">
                       <button
                         type="button"
                         onClick={() => setMobileServicesOpen((open) => !open)}
@@ -284,7 +356,7 @@ export default function Navbar() {
                             initial={reduceMotion ? false : { height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.26, ease: EASE }}
                             className="overflow-hidden"
                           >
                             {services.map((service) => (
@@ -312,12 +384,12 @@ export default function Navbar() {
                           </motion.ul>
                         ) : null}
                       </AnimatePresence>
-                    </div>
+                    </motion.div>
                   )
                 })}
               </nav>
 
-              <div className="mt-6 flex flex-col gap-3">
+              <motion.div {...drawerItem(NAV_LINKS.length)} className="mt-6 flex flex-col gap-3">
                 <Button to="/contact" size="lg">
                   Let&apos;s Talk
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -325,7 +397,7 @@ export default function Navbar() {
                 <Button to="/pricing" variant="outline" size="lg">
                   Request a Quote
                 </Button>
-              </div>
+              </motion.div>
             </Container>
           </motion.div>
         ) : null}

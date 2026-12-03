@@ -122,6 +122,54 @@ export default function ProjectDetail() {
                   </ul>
                 </Reveal>
               ) : null}
+
+              {project.features?.length ? (
+                <Reveal delay={0.1} className="mt-12">
+                  <h2 className="font-display text-xl font-bold text-ink">How it was built</h2>
+                  <div className="mt-6 space-y-8">
+                    {project.features.map((feature) => (
+                      <div key={feature.title} className="border-l-2 border-brand-100 pl-5">
+                        <h3 className="font-display text-[1.0625rem] font-bold text-ink">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+                          {feature.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </Reveal>
+              ) : null}
+
+              {project.gallery?.length ? (
+                <Reveal delay={0.12} className="mt-12">
+                  <h2 className="font-display text-xl font-bold text-ink">Screens</h2>
+                  <p className="mt-2 text-[0.9375rem] text-ink-soft">
+                    Captured from the live site.
+                  </p>
+
+                  <div className="mt-6 space-y-8">
+                    {project.gallery.map((shot) => (
+                      <figure key={shot.src}>
+                        <div className="overflow-hidden rounded-panel border border-line bg-canvas">
+                          <img
+                            src={shot.src}
+                            alt={shot.caption}
+                            loading="lazy"
+                            decoding="async"
+                            width="1440"
+                            height="900"
+                            className="h-auto w-full"
+                          />
+                        </div>
+                        <figcaption className="mt-3 text-[0.875rem] leading-relaxed text-ink-faint">
+                          {shot.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </Reveal>
+              ) : null}
             </div>
 
             <aside className="lg:col-span-4">
@@ -165,6 +213,23 @@ export default function ProjectDetail() {
                             >
                               {tech}
                             </span>
+                          ))}
+                        </dd>
+                      </div>
+                    ) : null}
+                    {project.facts?.length ? (
+                      <div>
+                        <dt className="font-display text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">
+                          At a glance
+                        </dt>
+                        <dd className="mt-3 space-y-2.5">
+                          {project.facts.map((fact) => (
+                            <div key={fact.label} className="flex items-baseline justify-between gap-4">
+                              <span className="text-[0.8125rem] text-ink-faint">{fact.label}</span>
+                              <span className="text-right text-[0.875rem] font-medium text-ink">
+                                {fact.value}
+                              </span>
+                            </div>
                           ))}
                         </dd>
                       </div>

@@ -48,6 +48,13 @@ Set in `.env` locally, and in Vercel under **Settings → Environment Variables*
 |---|---|---|
 | `VITE_GA_MEASUREMENT_ID` | Google Analytics 4 (format `G-XXXXXXXXXX`) | No — analytics stays completely off without it |
 
+**Analytics and consent.** Nothing loads until this variable is set, and even then a
+short notice asks the visitor first. Their answer is remembered in `localStorage` under
+`cc-analytics-consent`. Declining means the analytics code is never loaded at all, so
+you are not sending anything to Google without permission. Page views are sent by hand
+on each route change, with automatic page views switched off in the config call, so a
+single navigation is never counted twice.
+
 ### Server only (never reaches the browser)
 
 Set **only** in Vercel's environment. Never put these in `.env` and never prefix them
@@ -65,9 +72,8 @@ with `VITE_`.
 ### Resend setup
 
 1. Create an account at <https://resend.com> and add a **domain** — `campuscreatives.in`.
-2. Resend gives you DNS records (usually two `TXT` records plus two `MX` records).
-   Add them at your domain registrar. Verification usually completes within minutes,
-   occasionally a few hours.
+2. Resend gives you DNS records. Add them at your domain registrar. Verification usually
+   completes within minutes, occasionally a few hours.
 3. Create an **API key** and copy it into `RESEND_API_KEY` in Vercel.
 4. Set `RESEND_FROM_EMAIL` to an address on the verified domain, e.g.
    `CampusCreatives <info@campuscreatives.in>`.
@@ -76,6 +82,37 @@ with `VITE_`.
 Until `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set, the endpoint responds `503` and
 the form shows an honest "not connected yet" message with WhatsApp and email
 fallbacks. **It never displays a success it did not produce.**
+
+### DNS records Resend needs
+
+Resend shows the exact values for your account on the Domains page. The shape of them is:
+
+| Type | Name | Value | What it does |
+|---|---|---|---|
+| `TXT` | `resend._domainkey` | `p=MIGf...` (Resend's value) | **SPF**, authorises Resend to send as the domain |
+| `TXT` | `resend._domainkey` | `p=MIGf...` (a second value) | **DKIM**, signs each message so receivers can verify it |
+| `MX` | `send` | `feedback-smtp.us-east-1.amazonses.com` | Feedback loop, so bounces and complaints reach Resend |
+| `TXT` | `send` | `v=spf1 include:amazonses.com ~all` | SPF for the sending subdomain |
+
+Notes:
+
+- Both `TXT` records share the name `resend._domainkey`. That is normal and they are
+  published as two separate values under the same name.
+- **SPF** says which servers may send as `@campuscreatives.in`. **DKIM** signs each
+  message so the receiver can tell it really came from you. Gmail and Outlook are strict
+  about both.
+- Keep only **one** SPF record on a domain. If you already have one, merge the
+  `include:amazonses.com` part into it rather than adding a second.
+- If you use a DMARC record, start it at `p=none` and move to `p=quarantine` and then
+  `p=reject` once you are confident every legitimate message passes.
+- Set the sending subdomain to `send` rather than the root domain. That keeps a
+  reputation problem on the transactional mail away from anything you send by hand.
+- Resend's own dashboard shows a green tick per record once it verifies. Until then,
+  delivery to Gmail often lands in spam.
+
+**What is needed from you:** the Resend API key, a verified `campuscreatives.in`
+domain with the records above, and `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` set in
+Vercel. The key is never written into the repository and never reaches the browser.
 
 ---
 
@@ -257,31 +294,36 @@ All copy lives in `src/data/`. You can edit it without touching any component co
 
 | File | What to change |
 |---|---|
-| `src/data/services.js` | The six service areas — copy, features, FAQs, timeline |
+| `src/data/services.js` | The eight service areas — copy, features, FAQs, timeline |
 | `src/data/portfolio.js` | **Add your real completed projects** (see below) |
-| `src/data/blog.js` | The five articles — **these need editorial review before launch** |
-| `src/data/testimonials.js` | **Add real customer reviews** — the homepage switches to a testimonial carousel automatically. Until then the "Our commitment" section stands in |
+| `src/data/blog.js` | The five articles, all reviewed and marked `reviewed: true` |
+| `src/data/testimonials.js` | **Add real customer reviews** — the homepage switches to the testimonial grid automatically. Until then the "Our commitment" section stands in |
 | `src/config/site.js` | Contact details, social links, nav, CTA labels |
+| `src/config/legal.js` | **The legal details still to confirm** — the legal pages list anything outstanding |
 | `src/data/whyUs.js` | The six "Why choose us" strengths |
 | `src/data/commitments.js` | The "Our commitment" section (stands in for testimonials) |
 | `src/data/countries.js` | The country list and dialling codes used by the enquiry form |
 
 ### Service areas
 
-Six, and the taxonomy is deliberately broad rather than split into nine narrow ones:
+Eight. The order they are presented in is set by `SERVICE_ORDER` in
+`src/data/services.js`, so the site talks about them from the storefront the customer sees
+through to the systems behind it.
 
 | Slug | Title |
 |---|---|
 | `website-development` | Website Development |
 | `ecommerce-development` | E-commerce Development |
+| `mern-stack-development` | MERN Stack Development |
 | `crm-development` | CRM Development |
 | `hrm-development` | HRM Development |
 | `custom-software-development` | Custom Software Development |
-| `seo-digital-services` | SEO & Digital Services |
+| `ai-integration-automation` | AI Integration and Automation |
+| `digital-solutions` | Digital Solutions |
 
-The nine original slugs still resolve. `vercel.json` carries permanent redirects from
-each of them to the new service that covers it, so old links and old search results
-keep working.
+Every older slug still resolves. `vercel.json` carries permanent redirects from the nine
+original services and from `seo-digital-services` to the service that now covers it, so
+old links and old search results keep working.
 
 ### The portfolio
 
@@ -316,17 +358,33 @@ Real projects appear in the grid and filters automatically. Demo concepts live i
 separate `demoProjects` array and are always badged "Demo concept" — they can never be
 mistaken for client work.
 
-### Blog articles need review
+### Blog articles
 
-The five articles in `src/data/blog.js` were drafted with AI assistance and are marked
-`reviewed: false`. **Please read and correct each one before launch**, then flip the flag
-to `reviewed: true`.
+The five articles in `src/data/blog.js` were drafted with AI assistance, then edited by
+hand. Each one has been read through for grammar, spelling, tone, accuracy, search
+intent, heading order and internal links, and each is marked `reviewed: true`.
+
+They are still our drafts rather than a copywriter's. If a claim in one of them does not
+match how you would put it, change the wording and leave the flag where it is.
 
 ### Legal pages
 
-`src/pages/PrivacyPolicy.jsx` and `src/pages/TermsAndConditions.jsx` contain bracketed
-placeholders — `[Your legal business name]`, `[Jurisdiction]`, `[30]`, and so on. Replace
-them and have a qualified adviser review both documents before relying on them.
+`src/pages/PrivacyPolicy.jsx` and `src/pages/TermsAndConditions.jsx` need four details
+that only you can confirm:
+
+| Detail | Where it appears |
+|---|---|
+| The registered legal name of the business | Privacy Policy section 1, Terms section 1 |
+| The country and state of registration | Privacy Policy section 1, Terms section 1 |
+| The governing law and jurisdiction | Terms section 11 |
+| The free support window after launch | Terms section 8 |
+
+They live in `src/config/legal.js`. Fill them in there and the pages pick them up. Until
+they are filled in, the pages show a short list of what is outstanding rather than a
+bracketed placeholder or a guess, and `LEGAL_PENDING` keeps track of what is still
+missing.
+
+Have a qualified adviser review both documents before your business relies on them.
 
 The privacy policy already covers the contact form's real data flow — what is collected,
 that it is transmitted to our own server, and that Resend is the processor that delivers
@@ -479,7 +537,9 @@ campuscreatives/
 │   ├── generate-sitemap.mjs
 │   ├── generate-og.mjs
 │   ├── og-template.svg
-│   └── logo-assets.mjs       inspect + optimise the original logo assets
+│   ├── logo-assets.mjs       inspect + optimise the original logo assets
+│   ├── screenshot.mjs        real screenshots of a live site, via Chrome
+│   └── optimise-shots.mjs    converts the screenshots to WebP
 ├── src/
 │   ├── brand/                CCMark, Wordmark, LogoLockup, LogoMotion, tokens
 │   ├── components/
@@ -489,9 +549,11 @@ campuscreatives/
 │   │   ├── sections/         Homepage sections
 │   │   ├── shared/           ServiceCard, ProjectCard, BlogCard, ProjectExplorer,
 │   │   │                     FaqAccordion, Breadcrumbs, Logo, BrandIcons
-│   │   └── ui/               Button, Card, Container, Section, SectionHeading,
-│   │                         Badge, Reveal, Field
-│   ├── config/               site.js (brand + nav), env.js (env access), seo.js
+│   │   ├── ui/               Button, Card, Container, Section, SectionHeading,
+│   │   │                     Badge, Reveal, Field, Magnetic
+│   │   └── visual/           DeviceFrame and Screens, the mockups
+│   ├── config/               site.js (brand + nav), env.js (env access), seo.js,
+│   │                         legal.js (what is still to be confirmed)
 │   ├── data/                 services, portfolio, blog, testimonials, process,
 │   │                         whyUs, commitments, faq, countries
 │   ├── hooks/                useSeo
@@ -502,13 +564,35 @@ campuscreatives/
 └── vercel.json
 ```
 
+### The mockups
+
+`src/components/visual/` holds the device hardware and the screens that go in it.
+
+- `DeviceFrame.jsx` draws a laptop, a phone and a tablet in CSS, with a shared
+  perspective so they sit in one arrangement. No image downloads, sharp at any size.
+- `Screens.jsx` holds what appears on the screens. The storefront screens are built
+  from the **real** Subwikha's Hub catalogue, so the product names and prices are the
+  ones customers pay. Everything else is a drawn interface and carries a visible
+  **Concept** tag, so it can never be mistaken for a screenshot of a live client system.
+
+`npm run screenshot` captures the real site for the portfolio:
+
+```bash
+node scripts/screenshot.mjs "https://subwikha.campuscreatives.in/" "out.png" 1440 --height=1100
+node scripts/optimise-shots.mjs
+```
+
+It drives Chrome over the DevTools protocol, so it can dismiss overlays such as the
+welcome modal before capturing, and it can click through to a page first. See the
+comments at the top of `scripts/screenshot.mjs` for the full set of options.
+
 ### Routes
 
 | Route | Page |
 |---|---|
 | `/` | Home |
 | `/services` | Services overview |
-| `/services/:slug` | Individual service (6 pages) |
+| `/services/:slug` | Individual service (8 pages) |
 | `/portfolio` | Portfolio with scope and category filters |
 | `/portfolio/:slug` | Project detail |
 | `/about` | About |
