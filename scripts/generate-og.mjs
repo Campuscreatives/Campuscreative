@@ -103,7 +103,7 @@ writeFileSync(resolve(publicDir, 'og-cover.svg'), template, 'utf8')
 console.log('✔ og-cover.svg written')
 
 // The browser tab icon — the badge on a navy tile, 512px.
-await badgeTile(512).toFile(resolve(publicDir, 'favicon.png'))
+await (await badgeTile(512)).toFile(resolve(publicDir, 'favicon.png'))
 console.log('✔ favicon.png written (512×512)')
 
 // A self-contained SVG favicon — the badge is embedded as a data URI so the
@@ -119,5 +119,5 @@ writeFileSync(resolve(publicDir, 'favicon.svg'), faviconSvg, 'utf8')
 console.log('✔ favicon.svg written (512×512, self-contained)')
 
 // The Apple touch icon — added to a home screen, so it needs the opaque tile.
-await badgeTile(180).toFile(resolve(publicDir, 'apple-touch-icon.png'))
+await (await badgeTile(180)).toFile(resolve(publicDir, 'apple-touch-icon.png'))
 console.log('✔ apple-touch-icon.png written (180×180)')

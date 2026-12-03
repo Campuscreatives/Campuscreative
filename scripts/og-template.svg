@@ -34,17 +34,17 @@
   </g>
 
   <!-- Descriptor, sitting alongside the badge -->
-  <text x="204" y="118" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">WEBSITE DEVELOPMENT</text>
+  <text x="204" y="118" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">WEBSITES, SOFTWARE</text>
   <text x="204" y="146" fill="#93C4E8" font-size="13" font-weight="600" letter-spacing="4.4">&amp; DIGITAL SERVICES</text>
   <text x="204" y="176" fill="#DCEBFA" font-size="14" font-weight="400">Coimbatore, Tamil Nadu, India</text>
 
   <!-- Headline -->
-  <text x="80" y="320" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Your Ideas Deserve a</text>
-  <text x="80" y="402" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">Powerful Digital Presence.</text>
+  <text x="80" y="320" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">From Coimbatore</text>
+  <text x="80" y="402" fill="url(#accent)" font-size="66" font-weight="800" letter-spacing="-2.2">to the World.</text>
 
   <!-- Supporting line -->
-  <text x="80" y="468" fill="#DCEBFA" font-size="23" font-weight="400">Modern, responsive and creative websites for</text>
-  <text x="80" y="500" fill="#DCEBFA" font-size="23" font-weight="400">individuals, entrepreneurs, startups and businesses.</text>
+  <text x="80" y="468" fill="#DCEBFA" font-size="23" font-weight="400">Websites, e-commerce, CRM and HRM systems, and</text>
+  <text x="80" y="500" fill="#DCEBFA" font-size="23" font-weight="400">custom software for businesses anywhere.</text>
 
   <!-- Accent rule -->
   <rect x="80" y="540" width="180" height="3" rx="1.5" fill="url(#rule)" />
