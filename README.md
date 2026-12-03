@@ -56,8 +56,8 @@ with `VITE_`.
 | Variable | Purpose | Required? |
 |---|---|---|
 | `RESEND_API_KEY` | Resend API key, from <https://resend.com/api-keys> | Yes, for the contact form |
-| `RESEND_FROM_EMAIL` | The verified sender, e.g. `CampusCreatives <website@campuscreatives.in>` | Yes |
-| `CONTACT_TO_EMAIL` | Where enquiries are delivered. Defaults to `hello@campuscreatives.in` | No |
+| `RESEND_FROM_EMAIL` | The verified sender, e.g. `CampusCreatives <info@campuscreatives.in>` | Yes |
+| `CONTACT_TO_EMAIL` | Where enquiries are delivered. Defaults to `info@campuscreatives.in` | No |
 
 > The Resend key lives only inside the `/api/contact` function's server environment.
 > It is never bundled into the browser code and can never be read by a visitor.
@@ -70,7 +70,7 @@ with `VITE_`.
    occasionally a few hours.
 3. Create an **API key** and copy it into `RESEND_API_KEY` in Vercel.
 4. Set `RESEND_FROM_EMAIL` to an address on the verified domain, e.g.
-   `CampusCreatives <website@campuscreatives.in>`.
+   `CampusCreatives <info@campuscreatives.in>`.
 5. Deploy, then send a test enquiry from `/contact` to confirm real delivery.
 
 Until `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set, the endpoint responds `503` and
@@ -84,7 +84,7 @@ fallbacks. **It never displays a success it did not produce.**
 The form does not talk to Resend from the browser. It POSTs to our own endpoint:
 
 ```
-Browser  ──POST /api/contact──▶  Vercel serverless function  ──▶  Resend  ──▶  hello@campuscreatives.in
+Browser  ──POST /api/contact──▶  Vercel serverless function  ──▶  Resend  ──▶  info@campuscreatives.in
 ```
 
 - `api/contact.js` — the serverless function. Validates the payload, applies the spam

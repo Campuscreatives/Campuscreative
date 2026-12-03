@@ -42,7 +42,7 @@ export default function Contact() {
   useSeo({
     title: 'Contact',
     description:
-      'Get in touch with CampusCreatives about your project. Send an enquiry, message us on WhatsApp, email hello@campuscreatives.in or reach us on Instagram. We work with clients across India and worldwide.',
+      'Get in touch with CampusCreatives about your project. Send an enquiry, message us on WhatsApp, email info@campuscreatives.in or reach us on Instagram. We work with clients across India and worldwide.',
     canonical: '/contact',
     jsonLd: [
       breadcrumbSchema([

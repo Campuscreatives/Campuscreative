@@ -11,8 +11,8 @@
  * Environment variables (set in Vercel → Settings → Environment Variables):
  *   RESEND_API_KEY      required, from https://resend.com/api-keys
  *   RESEND_FROM_EMAIL   the verified sender, e.g.
- *                         "CampusCreatives <website@campuscreatives.in>"
- *   CONTACT_TO_EMAIL    optional, defaults to hello@campuscreatives.in
+ *                         "CampusCreatives <info@campuscreatives.in>"
+ *   CONTACT_TO_EMAIL    optional, defaults to info@campuscreatives.in
  *
  * Until RESEND_API_KEY is set the endpoint responds 503 with a clear
  * "not configured" error, and the form falls back to WhatsApp and email.
@@ -21,7 +21,7 @@
 
 import { Resend } from 'resend'
 
-const RECIPIENT = process.env.CONTACT_TO_EMAIL || 'hello@campuscreatives.in'
+const RECIPIENT = process.env.CONTACT_TO_EMAIL || 'info@campuscreatives.in'
 
 /** Allowed origins. Vercel sets VERCEL_URL in production. */
 const ALLOWED_ORIGINS = [

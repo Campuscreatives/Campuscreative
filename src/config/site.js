@@ -24,7 +24,7 @@ export const SITE = {
   founderRole: 'Founder and MERN Stack developer',
   founderDescription:
     "Founded by Hemalekha, a MERN Stack developer based in Coimbatore, CampusCreatives builds modern and practical digital experiences for businesses, startups and individuals worldwide.",
-  email: 'hello@campuscreatives.in',
+  email: 'info@campuscreatives.in',
   /** Full international number, digits only, as required by wa.me links. */
   whatsapp: '916374852487',
   whatsappDisplay: '+91 63748 52487',
