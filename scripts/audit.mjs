@@ -21,6 +21,7 @@
 
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -262,6 +263,54 @@ try {
       const overflowBy = overflow.canScroll
         ? Math.max(overflow.doc - overflow.viewport, overflow.body - overflow.viewport)
         : 0
+
+      if (process.env.AUDIT_PROBE) {
+        const probe = await evaluate(process.env.AUDIT_PROBE)
+        console.log(`\nprobe ${route} @ ${width}px:`)
+        console.log(JSON.stringify(probe, null, 1))
+      }
+
+      if (process.env.AUDIT_SHOT) {
+        const name = route.replace(/\//g, '_') || '_home'
+        const file = `.shots/audit-${width}-${name}.png`
+        const shot = await send('Page.captureScreenshot', { format: 'png' })
+        await mkdir('.shots', { recursive: true })
+        await writeFile(file, Buffer.from(shot.data, 'base64'))
+        console.log(`shot ${file}`)
+      }
+
+      if (process.env.AUDIT_SCROLL) {
+        await evaluate(
+          `(async () => {
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+            const step = window.innerHeight
+            for (let y = 0; y < ${Number(process.env.AUDIT_SCROLL)}; y += step) {
+              window.scrollTo(0, y)
+              await sleep(70)
+            }
+            window.scrollTo(0, ${Number(process.env.AUDIT_SCROLL)})
+            await sleep(1200)
+
+            // Wait for the images in view and the webfont, otherwise the
+            // capture catches a half painted frame.
+            await document.fonts.ready
+            const images = [...document.images].filter((img) => !img.complete)
+            await Promise.all(
+              images.map((img) => new Promise((done) => {
+                img.addEventListener('load', done, { once: true })
+                img.addEventListener('error', done, { once: true })
+              })),
+            )
+            await sleep(600)
+            return true
+          })()`,
+        )
+        const file = `.shots/audit-${width}-${route.replace(/\//g, '_') || '_home'}-at${process.env.AUDIT_SCROLL}.png`
+        const shot = await send('Page.captureScreenshot', { format: 'png' })
+        await mkdir('.shots', { recursive: true })
+        await writeFile(file, Buffer.from(shot.data, 'base64'))
+        console.log(`shot ${file}`)
+      }
 
       report.push({ width, route, overflow, overflowBy, consoleLog: [...consoleLog] })
     }

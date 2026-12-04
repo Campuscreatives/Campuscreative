@@ -14,6 +14,7 @@ import { WHY_US } from '../../data/whyUs.js'
  */
 export default function WhyUs() {
   const [featured, ...rest] = WHY_US
+  const last = rest[rest.length - 1]
 
   return (
     <Section tone="white" padding="md" id="why-us">
@@ -25,9 +26,9 @@ export default function WhyUs() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
           {/* The big one */}
-          <RevealItem>
+          <RevealItem className="sm:col-span-2 lg:col-span-2 lg:row-span-2">
             <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-brand-900 p-7 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-9">
               {/* A light behind the card */}
               <span
@@ -52,26 +53,36 @@ export default function WhyUs() {
             </article>
           </RevealItem>
 
-          {/* The rest */}
-          <RevealGroup className="grid gap-5 sm:grid-cols-2" stagger={0.06}>
-            {rest.map((item, index) => (
-              <RevealItem
-                key={item.title}
-                className={index === rest.length - 1 ? 'sm:col-span-2' : undefined}
-              >
-                <article className="group h-full rounded-card border border-line bg-canvas p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-lift sm:p-7">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-white text-brand-700 shadow-soft transition-colors duration-300 group-hover:bg-brand-900 group-hover:text-white">
-                    <ServiceIcon name={item.icon} className="h-[1.35rem] w-[1.35rem]" />
-                  </span>
-                  <h3 className="mt-5 font-display text-[1.0625rem] font-bold text-ink">{item.title}</h3>
-                  <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
-                    {item.description}
-                  </p>
-                </article>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
+          {/* Four reasons, as a block beside it */}
+          {rest.slice(0, 4).map((item) => (
+            <RevealItem key={item.title}>
+              <article className="group h-full rounded-card border border-line bg-canvas p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-lift sm:p-7">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-white text-brand-700 shadow-soft transition-colors duration-300 group-hover:bg-brand-900 group-hover:text-white">
+                  <ServiceIcon name={item.icon} className="h-[1.35rem] w-[1.35rem]" />
+                </span>
+                <h3 className="mt-5 font-display text-[1.0625rem] font-bold text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
+                  {item.description}
+                </p>
+              </article>
+            </RevealItem>
+          ))}
+
+          {/* The last one, as a strip across the bottom */}
+          <RevealItem className="sm:col-span-2 lg:col-span-4">
+            <article className="group flex h-full flex-col gap-5 rounded-card border border-line bg-canvas p-6 transition-all duration-300 hover:border-brand-200 hover:bg-white hover:shadow-lift sm:flex-row sm:items-center sm:p-7">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-brand-700 shadow-soft transition-colors duration-300 group-hover:bg-brand-900 group-hover:text-white">
+                <ServiceIcon name={last.icon} className="h-[1.35rem] w-[1.35rem]" />
+              </span>
+              <span className="min-w-0">
+                <h3 className="font-display text-[1.0625rem] font-bold text-ink">{last.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+                  {last.description}
+                </p>
+              </span>
+            </article>
+          </RevealItem>
+        </RevealGroup>
 
         <Reveal delay={0.1} className="mt-10">
           <p className="text-center text-[0.9375rem] text-ink-soft">
