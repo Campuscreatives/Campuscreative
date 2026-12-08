@@ -103,8 +103,8 @@ writeFileSync(resolve(publicDir, 'og-cover.svg'), template, 'utf8')
 console.log('✔ og-cover.svg written')
 
 // The browser tab icon — the badge on a navy tile, 512px.
-await (await badgeTile(512)).toFile(resolve(publicDir, 'favicon.png'))
-console.log('✔ favicon.png written (512×512)')
+await (await badgeTile(96)).toFile(resolve(publicDir, 'favicon.png'))
+console.log('✔ favicon.png written (96×96)')
 
 // A self-contained SVG favicon — the badge is embedded as a data URI so the
 // file works on its own, with no external references to resolve.

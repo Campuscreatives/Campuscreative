@@ -152,6 +152,21 @@ export const serviceCategories = [
       'Website maintenance',
     ],
   },
+  {
+    key: 'SEO & Search Visibility',
+    label: 'SEO & Search Visibility',
+    summary:
+      'Getting found by the right people, in search and in AI.',
+    items: [
+      'On-Page SEO',
+      'Technical SEO',
+      'Keyword research',
+      'Content SEO',
+      'Local SEO',
+      'AEO',
+      'GEO',
+    ],
+  },
 ]
 
 const SERVICE_LIST = [
@@ -1834,6 +1849,198 @@ const SERVICE_LIST = [
   },
 
   {
+    slug: 'seo-services',
+    title: 'SEO Services',
+    shortTitle: 'SEO',
+    icon: 'Target',
+    category: 'SEO & Search Visibility',
+    featured: true,
+    tagline: 'Get found by the right people, in search and in AI.',
+    metaDescription:
+      'Professional SEO services in Coimbatore. On-page SEO, technical SEO, keyword research, local SEO, content optimisation, AEO and GEO from CampusCreatives.',
+    techNote:
+      'These are the tools and platforms our SEO work is built on. Each one gives us the data to make decisions based on what is actually happening in search, not guesswork.',
+    overview: [
+      'Most websites get built and then hope for traffic. We work the other way: understanding what your customers search for first, then making sure your website is the one they find.',
+      'We cover on-page optimisation, technical SEO, keyword research, local search, content strategy, and optimisation for AI search tools including AEO and GEO. Each is a distinct piece of work and we do not bundle them when only one is needed.',
+      'SEO takes time. Technical fixes can show results within weeks. Competitive keyword positions usually take three to six months of consistent work. We report honestly either way, and we never promise specific rankings.',
+    ],
+    problems: [
+      {
+        title: 'Your website is invisible on Google',
+        description:
+          'Your competitors rank for the searches that bring them work. You have a website, but nobody finds it.',
+      },
+      {
+        title: 'You are getting the wrong traffic',
+        description:
+          'Visitors who have no interest in what you sell cost you time and money and produce nothing.',
+      },
+      {
+        title: 'Nobody finds you locally',
+        description:
+          'If you are not showing up when someone nearby searches for what you do, you are losing those customers.',
+      },
+      {
+        title: 'Your content does not answer real questions',
+        description:
+          'Pages that do not match what people actually search for will not rank, however well written they are.',
+      },
+      {
+        title: 'AI search tools do not mention your business',
+        description:
+          'As more searches happen through AI assistants and AI overviews, businesses with weak entity signals are left out.',
+      },
+    ],
+    features: [
+      {
+        title: 'On-Page SEO',
+        description:
+          'Title tags, meta descriptions, heading structure, keyword placement, internal linking and image optimisation on every page that matters.',
+      },
+      {
+        title: 'Technical SEO',
+        description:
+          'Crawlability, indexing, page speed, Core Web Vitals, schema markup, canonical URLs and sitemap management.',
+      },
+      {
+        title: 'Keyword Research',
+        description:
+          'Primary and long-tail keyword research, People Also Ask coverage, competitor gap analysis and keyword mapping to pages.',
+      },
+      {
+        title: 'Content SEO',
+        description:
+          'Writing and optimising website content, service pages, landing pages and blog posts around what your customers search for.',
+      },
+      {
+        title: 'Local SEO',
+        description:
+          'Google Business Profile optimisation, location-specific content, LocalBusiness schema and NAP consistency.',
+      },
+      {
+        title: 'AEO',
+        description:
+          'Structuring content to appear as direct answers in Google AI Overviews using clear formatting, FAQs and relevant structured data.',
+      },
+      {
+        title: 'GEO',
+        description:
+          'Making your business easy for AI search tools to understand, cite and recommend through entity consistency and topical authority.',
+      },
+      {
+        title: 'SEO Audit',
+        description:
+          'A prioritised report covering technical health, on-page optimisation, content gaps and local search performance.',
+      },
+    ],
+    customisation: [
+      {
+        title: 'Your market and location',
+        description:
+          'Local, national or international. Strategy is built for where your customers are searching.',
+      },
+      {
+        title: 'Your existing website',
+        description:
+          'We work with any website platform. No rebuild is required for SEO improvements.',
+      },
+      {
+        title: 'Content written for you',
+        description:
+          'We write, rewrite or optimise the pages that are missing or underperforming.',
+      },
+      {
+        title: 'Ongoing or one-off',
+        description:
+          'An SEO audit and fix as a one-off project, or ongoing monthly optimisation and reporting.',
+      },
+    ],
+    deliverables: [
+      'SEO audit with prioritised action list',
+      'On-page optimisation across key pages',
+      'Technical SEO fixes',
+      'Keyword research and mapping document',
+      'Content written or optimised for target searches',
+      'Local SEO setup and Google Business Profile guidance',
+      'Schema markup implementation',
+      'Monthly reporting (ongoing engagements)',
+    ],
+    tech: [
+      'Google Search Console',
+      'Google Analytics',
+      'Screaming Frog',
+      'Ahrefs',
+      'Rank Math SEO',
+      'Schema.org',
+    ],
+    timeline:
+      'An audit is usually delivered within one week. Ongoing optimisation is scoped monthly.',
+    process: [
+      {
+        step: 1,
+        title: 'Audit and baseline',
+        description:
+          'Technical, on-page and competitor analysis to establish where you stand.',
+      },
+      {
+        step: 2,
+        title: 'Keyword research',
+        description:
+          'We map the searches your customers make, their intent, and which pages should rank for each.',
+      },
+      {
+        step: 3,
+        title: 'On-page and technical fixes',
+        description:
+          'Metadata, heading structure, internal links, schema and technical corrections go live.',
+      },
+      {
+        step: 4,
+        title: 'Content',
+        description:
+          'Pages written or optimised to match the keyword map, with structured content that works for AI search.',
+      },
+      {
+        step: 5,
+        title: 'Measure and adjust',
+        description:
+          'Results tracked in Google Search Console with honest reporting and adjustments each month.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long does SEO take to show results?',
+        a: 'Technical fixes can show improvements within a few weeks. Competitive keyword positions usually take three to six months of consistent work. Anyone promising first-page rankings by next week is overpromising.',
+      },
+      {
+        q: 'Do you guarantee rankings?',
+        a: 'No. No honest SEO provider can guarantee specific positions, because search engines decide where pages rank. We guarantee that the work is done properly and that you receive honest reporting on what changed.',
+      },
+      {
+        q: 'What is the difference between on-page SEO and technical SEO?',
+        a: 'On-page SEO is about the visible content and structure of each page: titles, headings, copy and internal links. Technical SEO is about how the website is built and how search engines read it: speed, crawlability, indexing, schema and redirects.',
+      },
+      {
+        q: 'What is AEO?',
+        a: 'Answer Engine Optimisation is structuring content so it appears as direct answers in search results and AI-generated overviews. It involves clear question-and-answer formats, FAQ markup and direct, factual writing.',
+      },
+      {
+        q: 'What is GEO?',
+        a: 'Generative Engine Optimisation prepares your content to be cited and recommended by AI search tools such as ChatGPT, Perplexity and Google AI Mode. It focuses on entity clarity, topical authority, source-backed content and consistent information across the web.',
+      },
+      {
+        q: 'Do you offer SEO for websites not built by you?',
+        a: 'Yes. We can audit and optimise any website regardless of who built it or which platform it runs on.',
+      },
+      {
+        q: 'How much does SEO cost?',
+        a: 'That depends on how much needs doing and whether you need a one-off project or ongoing work. A technical audit with an action list is a fixed-scope project. Ongoing optimisation is scoped monthly. We quote once we have looked at the site.',
+      },
+    ],
+  },
+
+  {
     slug: 'digital-branding',
     title: 'Digital Branding',
     shortTitle: 'Branding',
@@ -2024,6 +2231,7 @@ const SERVICE_ORDER = [
   'ai-integration-automation',
   'digital-branding',
   'digital-solutions',
+  'seo-services',
 ]
 
 export const services = SERVICE_ORDER.map((slug) =>

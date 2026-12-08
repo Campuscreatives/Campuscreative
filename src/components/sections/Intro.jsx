@@ -5,6 +5,8 @@ import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import Button from '../ui/Button.jsx'
+import Unfold from '../ui/Unfold.jsx'
+import { services } from '../../data/services.js'
 
 const PILLARS = [
   {
@@ -13,7 +15,7 @@ const PILLARS = [
     icon: Layers,
   },
   {
-    value: '6',
+    value: String(services.length),
     label: 'service areas, from websites to custom CRM and HRM systems',
     icon: Handshake,
   },
@@ -73,8 +75,8 @@ export default function Intro() {
           </div>
 
           <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <div className="surface-card divide-y divide-line overflow-hidden">
+            <Unfold>
+              <div className="surface-card divide-y divide-line overflow-hidden shadow-lift">
                 {PILLARS.map((pillar) => (
                   <div key={pillar.label} className="flex items-center gap-5 p-6">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
@@ -91,7 +93,7 @@ export default function Intro() {
                   </div>
                 ))}
               </div>
-            </Reveal>
+            </Unfold>
 
             <Reveal delay={0.18} className="mt-6">
               <div className="rounded-card border border-brand-100 bg-brand-50 p-6">

@@ -8,6 +8,7 @@ import SectionHeading from '../components/ui/SectionHeading.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import Badge from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
+import Unfold from '../components/ui/Unfold.jsx'
 import ProjectThumb from '../components/shared/ProjectThumb.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
 import NotFound from './NotFound.jsx'
@@ -73,11 +74,11 @@ export default function ProjectDetail() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-8">
-              <Reveal>
-                <div className="overflow-hidden rounded-panel border border-line">
+              <Unfold>
+                <div className="overflow-hidden rounded-panel border border-line shadow-lift">
                   <ProjectThumb project={project} aspect="aspect-[16/9]" />
                 </div>
-              </Reveal>
+              </Unfold>
 
               {project.pendingDetails ? (
                 <Reveal delay={0.06} className="mt-6">
@@ -151,7 +152,8 @@ export default function ProjectDetail() {
                   <div className="mt-6 space-y-8">
                     {project.gallery.map((shot) => (
                       <figure key={shot.src}>
-                        <div className="overflow-hidden rounded-panel border border-line bg-canvas">
+                        <Unfold angle={14}>
+                        <div className="overflow-hidden rounded-panel border border-line bg-canvas shadow-soft">
                           <img
                             src={shot.src}
                             alt={shot.caption}
@@ -162,6 +164,7 @@ export default function ProjectDetail() {
                             className="h-auto w-full"
                           />
                         </div>
+                        </Unfold>
                         <figcaption className="mt-3 text-[0.875rem] leading-relaxed text-ink-faint">
                           {shot.caption}
                         </figcaption>

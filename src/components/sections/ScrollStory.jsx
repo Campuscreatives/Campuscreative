@@ -14,51 +14,12 @@ import {
   AnalyticsScreen,
 } from '../visual/Screens.jsx'
 import Container from '../ui/Container.jsx'
+import { SCENES } from '../../data/story.js'
 
 // The live product previews. They carry the whole demo application, so they
 // are only fetched when the story reaches them.
 const CrmAppPreview = lazy(() => import('../visual/previews/CrmAppPreview.jsx'))
 const HrmAppPreview = lazy(() => import('../visual/previews/HrmAppPreview.jsx'))
-
-/**
- * The five scenes.
- *
- * Each one is a real screen rather than an abstract shape: the storefront we
- * built, the same storefront on a phone, a CRM pipeline, an HR dashboard, and
- * finally the whole set of devices together.
- */
-const SCENES = [
-  {
-    key: 'site',
-    index: '01',
-    title: 'A website that arrives',
-    body: 'We start with the work itself. A storefront, a catalogue, a checkout that takes payment. That is the thing being designed, so it is the thing you see.',
-  },
-  {
-    key: 'mobile',
-    index: '02',
-    title: 'The same thing on a phone',
-    body: 'Most people will meet your business on a phone, so the phone is not a smaller version of the site. It is the version that has to be quick and clear.',
-  },
-  {
-    key: 'crm',
-    index: '03',
-    title: 'The pipeline behind it',
-    body: 'Once the enquiry lands, it has to go somewhere. A CRM gives the team one place for the conversation, the follow up and the history.',
-  },
-  {
-    key: 'hrm',
-    index: '04',
-    title: 'The people behind it',
-    body: 'And behind that, the people doing the work. Attendance, leave, open roles. An HR system that saves the admin, not the working day.',
-  },
-  {
-    key: 'system',
-    index: '05',
-    title: 'One system, not a stack of tabs',
-    body: 'The point is not that we can build all of it. The point is that we build the parts that fit together, and hand it over so you own all of it.',
-  },
-]
 
 /**
  * Maps the scroll progress onto the entry and exit of one scene.
@@ -119,26 +80,16 @@ export default function ScrollStory() {
       aria-label="How the work comes together"
     >
       <div className={reduceMotion ? 'relative' : 'sticky top-0 h-screen overflow-hidden'}>
-        {/* Light */}
-        <div
-          className="pointer-events-none absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-brand-700/25 blur-[130px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-32 bottom-0 h-[30rem] w-[30rem] rounded-full bg-brand-500/15 blur-[130px]"
-          aria-hidden="true"
-        />
-
         <Container className="relative flex h-full items-center">
           <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             {/* ---- Copy ---- */}
             <div className="relative min-h-[15rem] lg:min-h-[20rem]">
               {/* The full story for screen readers and for reduced motion */}
-              <div className={reduceMotion ? '' : 'sr-only'}>
+              <div className={reduceMotion ? 'grid gap-10 py-20' : 'sr-only'}>
                 {SCENES.map((scene) => (
                   <section key={scene.key}>
-                    <h2>{scene.title}</h2>
-                    <p>{scene.body}</p>
+                    <h2 className="font-display text-2xl font-extrabold text-white">{scene.title}</h2>
+                    <p className="mt-3 max-w-md leading-relaxed text-brand-100/70">{scene.body}</p>
                   </section>
                 ))}
               </div>
@@ -159,7 +110,9 @@ export default function ScrollStory() {
             </div>
 
             {/* ---- The devices ---- */}
-            <div className="relative flex h-[24rem] items-center justify-center sm:h-[30rem] lg:h-[34rem]">
+            <div
+              className={`relative h-[24rem] items-center justify-center sm:h-[30rem] lg:h-[34rem] ${reduceMotion ? 'hidden' : 'flex'}`}
+            >
               <motion.div
                 style={reduceMotion ? undefined : { scale: stageScale, rotate: stageRotate }}
                 className="relative w-full max-w-2xl"
@@ -301,9 +254,9 @@ function SceneCopy({ scene, index, total, progress }) {
       <p className="font-display text-[0.6875rem] font-semibold tracking-[0.22em] text-brand-400">
         {scene.index}
       </p>
-      <h2 className="mt-4 font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-[2.75rem]">
+      <p className="mt-4 font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-[2.75rem]">
         {scene.title}
-      </h2>
+      </p>
       <p className="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-brand-100/65">
         {scene.body}
       </p>

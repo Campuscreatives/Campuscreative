@@ -9,6 +9,7 @@ import Reveal from '../components/ui/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
 import FaqAccordion from '../components/shared/FaqAccordion.jsx'
 import ServiceIcon from '../components/shared/ServiceIcon.jsx'
+import ServiceBlockVisual from '../components/visual/ServiceBlockVisual.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
 import { services } from '../data/services.js'
 import { generalFaqs } from '../data/faq.js'
@@ -115,6 +116,7 @@ export default function Services() {
                           isEven ? 'lg:order-2 lg:border-l' : 'lg:order-1 lg:border-r'
                         } border-t lg:border-t-0`}
                       >
+                        <ServiceBlockVisual service={service} />
                         <h3 className="font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-ink-faint uppercase">
                           What you get
                         </h3>

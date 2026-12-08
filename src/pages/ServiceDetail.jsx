@@ -9,6 +9,7 @@ import Reveal, { RevealGroup, RevealItem } from '../components/ui/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
 import FaqAccordion from '../components/shared/FaqAccordion.jsx'
 import ServiceIcon from '../components/shared/ServiceIcon.jsx'
+import ServiceVisual from '../components/visual/ServiceVisual.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
 import NotFound from './NotFound.jsx'
 import { getServiceBySlug, services } from '../data/services.js'
@@ -56,6 +57,15 @@ export default function ServiceDetail() {
         title={service.title}
         description={service.tagline}
         breadcrumbs={breadcrumbs}
+        aside={
+          <ServiceVisual
+            key={service.slug}
+            service={service}
+            active
+            tone="dark"
+            className="h-72 w-full"
+          />
+        }
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button to="/contact" size="lg" variant="onDark">
@@ -73,7 +83,7 @@ export default function ServiceDetail() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <SectionHeading eyebrow="Overview" title={`What ${service.shortTitle.toLowerCase()} means for your business.`} />
+              <SectionHeading eyebrow="Overview" title={`What ${service.shortTitle.replace(/[A-Z][a-z]+/g, (word) => word.toLowerCase())} means for your business.`} />
 
               <Reveal className="mt-7 space-y-4">
                 {service.overview.map((paragraph) => (
@@ -184,10 +194,8 @@ export default function ServiceDetail() {
                 ))}
               </ul>
               <p className="mt-5 text-[0.875rem] leading-relaxed text-ink-soft">
-                We reach for these because they make the finished work quick to load, quick to
-                change and easy for you to keep. You get the source code for everything we
-                build, with no proprietary builder, no per page licence fees and no
-                dependency on us to make a change later.
+                {service.techNote ||
+                  'We reach for these because they make the finished work quick to load, quick to change and easy for you to keep. You get the source code for everything we build, with no proprietary builder, no per page licence fees and no dependency on us to make a change later.'}
               </p>
             </div>
           </Reveal>

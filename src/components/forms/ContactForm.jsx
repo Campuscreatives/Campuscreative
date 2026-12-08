@@ -360,10 +360,13 @@ export default function ContactForm() {
           onBlur={handleBlur}
           error={errors.service}
           required
-          options={services.map((service) => ({
-            value: service.title,
-            label: service.title,
-          }))}
+          options={[
+            ...services.map((service) => ({
+              value: service.title,
+              label: service.title,
+            })),
+            { value: 'Website + SEO Package', label: 'Website + SEO Package' },
+          ]}
         />
 
         <SelectField

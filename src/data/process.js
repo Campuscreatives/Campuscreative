@@ -23,8 +23,8 @@ export const PROCESS_STEPS = [
   },
   {
     step: 2,
-    key: 'plan',
-    title: 'Plan',
+    key: 'strategize',
+    title: 'Strategize',
     heading: 'We agree the scope before anyone builds it.',
     description:
       'We settle the pages or modules, the data each one needs, anything that has to connect to a system you already run, the timeline and the price. It is easier to change a plan than a finished product.',
@@ -83,8 +83,8 @@ export const PROCESS_STEPS = [
   },
   {
     step: 6,
-    key: 'support',
-    title: 'Support',
+    key: 'grow',
+    title: 'Grow',
     heading: 'We stay contactable afterwards.',
     description:
       'Websites are not finished when they launch. We remain contactable for the fixes and questions that come up, and we will tell you honestly when something is better left alone.',

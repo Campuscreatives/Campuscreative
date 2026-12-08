@@ -3,6 +3,7 @@ import { ArrowUpRight, Eye } from 'lucide-react'
 import Card from '../ui/Card.jsx'
 import Badge from '../ui/Badge.jsx'
 import ProjectThumb from './ProjectThumb.jsx'
+import Tilt from '../ui/Tilt.jsx'
 
 /**
  * Portfolio project card.
@@ -12,7 +13,8 @@ import ProjectThumb from './ProjectThumb.jsx'
  */
 export default function ProjectCard({ project }) {
   return (
-    <Card hover className="group flex flex-col overflow-hidden">
+    <Tilt className="h-full rounded-card">
+    <Card hover className="group flex h-full flex-col overflow-hidden">
       <ProjectThumb project={project} />
 
       <div className="flex flex-1 flex-col p-6">
@@ -85,5 +87,6 @@ export default function ProjectCard({ project }) {
         </div>
       </div>
     </Card>
+    </Tilt>
   )
 }

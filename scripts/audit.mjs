@@ -66,7 +66,10 @@ const chrome = spawn(
   chromePath,
   [
     '--headless=new',
-    '--disable-gpu',
+    // WebGL on by default, so the 3D scenes are what gets audited.
+    ...(process.env.AUDIT_NOGPU
+      ? ['--disable-gpu', '--disable-webgl', '--disable-3d-apis']
+      : ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']),
     '--hide-scrollbars',
     '--no-sandbox',
     '--no-first-run',
@@ -224,6 +227,12 @@ try {
   await send('Runtime.enable')
   await send('Log.enable')
 
+  if (process.env.AUDIT_REDUCED) {
+    await send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    })
+  }
+
   for (const width of widths) {
     for (const route of targets) {
       consoleLog = []
@@ -294,13 +303,17 @@ try {
             // Wait for the images in view and the webfont, otherwise the
             // capture catches a half painted frame.
             await document.fonts.ready
-            const images = [...document.images].filter((img) => !img.complete)
-            await Promise.all(
+            // Only images on screen: a lazy one further down never loads.
+            const images = [...document.images].filter((img) => {
+              const r = img.getBoundingClientRect()
+              return !img.complete && r.bottom > 0 && r.top < window.innerHeight
+            })
+            await Promise.race([sleep(4000), Promise.all(
               images.map((img) => new Promise((done) => {
                 img.addEventListener('load', done, { once: true })
                 img.addEventListener('error', done, { once: true })
               })),
-            )
+            )])
             await sleep(600)
             return true
           })()`,

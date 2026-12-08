@@ -14,7 +14,9 @@ import {
   DesignScreen,
   BrandScreen,
 } from '../visual/Screens.jsx'
-import { services } from '../../data/services.js'
+import Tilt from '../ui/Tilt.jsx'
+import ServiceVisual from '../visual/ServiceVisual.jsx'
+import { services, serviceCategories } from '../../data/services.js'
 
 // The live product previews are code-split. They are only needed once a
 // visitor reaches for one of the software products, and they carry the whole
@@ -64,6 +66,7 @@ const SCREENS = {
   'ai-integration-automation': { node: <AutomationScreen />, frame: 'browser', url: 'campuscreatives.in/automation', real: false },
   'digital-branding': { node: <BrandScreen />, frame: 'browser', url: 'brand/campuscreatives', real: false },
   'digital-solutions': { node: <AnalyticsScreen />, frame: 'browser', url: 'campuscreatives.in/insights', real: false },
+  'seo-services': { node: <AnalyticsScreen />, frame: 'browser', url: 'campuscreatives.in/seo', real: false },
 }
 
 /**
@@ -101,7 +104,7 @@ export default function ServicesShowcase() {
         <div className="max-w-2xl">
           <p className="eyebrow">What we build</p>
           <h2 className="mt-4 font-display text-[2.1rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink sm:text-[2.75rem]">
-            Ten ways we can help, each one built to be used rather than admired.
+            {services.length} ways we can help, each one built to be used rather than admired.
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-soft">
             Pick a service to see what it looks like in practice. Some of these are live: a site we
@@ -114,12 +117,6 @@ export default function ServicesShowcase() {
           {/* ---- The preview ---- */}
           <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start">
             <div className="relative">
-              {/* Key light behind the hardware */}
-              <div
-                className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-brand-200/50 blur-[90px]"
-                aria-hidden="true"
-              />
-
               <Suspense fallback={<PreviewLoading />}>
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -183,62 +180,16 @@ export default function ServicesShowcase() {
 
           {/* ---- The list ---- */}
           <div className="lg:order-1">
-            <ul className="divide-y divide-line border-y border-line">
-              {services.map((item, index) => {
-                const isActive = index === active
-
-                return (
-                  <li key={item.slug}>
-                    <div
-                      onMouseEnter={() => setActive(index)}
-                      onFocus={() => setActive(index)}
-                      className="group flex items-start gap-4 py-6"
-                    >
-                      <span
-                        className={
-                          isActive
-                            ? 'mt-1.5 font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-brand-600'
-                            : 'mt-1.5 font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-ink-faint transition-colors group-hover:text-brand-500'
-                        }
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-
-                      <span className="min-w-0 flex-1">
-                        <Link
-                          to={`/services/${item.slug}`}
-                          onFocus={() => setActive(index)}
-                          className={
-                            isActive
-                              ? 'block font-display text-[1.25rem] leading-snug font-bold text-ink'
-                              : 'block font-display text-[1.25rem] leading-snug font-semibold text-ink-soft transition-colors group-hover:text-ink'
-                          }
-                        >
-                          {item.title}
-                        </Link>
-
-                        <span
-                          className={
-                            isActive
-                              ? 'mt-2 block text-[0.9375rem] leading-relaxed text-ink-soft'
-                              : 'mt-2 hidden text-[0.9375rem] leading-relaxed text-ink-faint sm:block'
-                          }
-                        >
-                          {item.tagline}
-                        </span>
-                      </span>
-
-                      <Link
-                        to={`/services/${item.slug}`}
-                        className="mt-1.5 inline-flex shrink-0 items-center gap-1.5 font-display text-[0.8125rem] font-semibold text-brand-700 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-                      >
-                        Details
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </li>
-                )
-              })}
+            <ul className="grid gap-3">
+              {services.map((item, index) => (
+                <ServiceCard
+                  key={item.slug}
+                  service={item}
+                  index={index}
+                  isActive={index === active}
+                  onSelect={() => setActive(index)}
+                />
+              ))}
             </ul>
 
             <p className="mt-8 text-[0.9375rem] leading-relaxed text-ink-soft">
@@ -256,5 +207,62 @@ export default function ServicesShowcase() {
         </div>
       </Container>
     </Section>
+  )
+}
+
+/**
+ * One service as a card with its own 3D object. The object moves while the
+ * card is the one in focus; the title and "Details" go to the service page.
+ */
+function ServiceCard({ service, index, isActive, onSelect }) {
+  const [engaged, setEngaged] = useState(false)
+  const offers = serviceCategories.find((group) => group.key === service.category)?.items ?? []
+
+  const enter = () => {
+    setEngaged(true)
+    onSelect()
+  }
+
+  return (
+    <li onMouseEnter={enter} onMouseLeave={() => setEngaged(false)} onFocus={enter} onBlur={() => setEngaged(false)}>
+      <Tilt
+        max={5}
+        className={`rounded-panel border bg-white p-4 sm:p-5 ${
+          isActive ? 'border-brand-300 shadow-lift' : 'border-line'
+        }`}
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <ServiceVisual
+            service={service}
+            active={engaged}
+            className="h-28 w-full shrink-0 rounded-xl bg-linear-to-b from-canvas to-brand-100/60 sm:w-32"
+          />
+
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-brand-600">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 className="mt-1 font-display text-[1.2rem] leading-snug font-bold text-ink">
+              <Link to={`/services/${service.slug}`} className="hover:text-brand-700">
+                {service.title}
+              </Link>
+            </h3>
+            <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-soft">{service.tagline}</p>
+            {offers.length ? (
+              <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-faint">
+                {offers.join(' · ')}
+              </p>
+            ) : null}
+            <Link
+              to={`/services/${service.slug}`}
+              className="mt-3 inline-flex items-center gap-1.5 font-display text-[0.8125rem] font-semibold text-brand-700 hover:text-brand-900"
+            >
+              Details<span className="sr-only"> of {service.title}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </Tilt>
+    </li>
   )
 }

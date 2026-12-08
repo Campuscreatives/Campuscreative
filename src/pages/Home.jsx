@@ -1,5 +1,4 @@
-import Hero from '../components/sections/Hero.jsx'
-import ScrollStory from '../components/sections/ScrollStory.jsx'
+import Experience from '../components/hero/Experience.jsx'
 import Intro from '../components/sections/Intro.jsx'
 import ServicesShowcase from '../components/sections/ServicesShowcase.jsx'
 import SoftwareProducts from '../components/sections/SoftwareProducts.jsx'
@@ -17,16 +16,15 @@ import { SITE } from '../config/site.js'
 
 export default function Home() {
   useSeo({
-    title: 'CampusCreatives | Website and Custom Software Development in Coimbatore',
+    title: 'CampusCreatives | Website Development & SEO Services in Coimbatore',
     description:
-      'CampusCreatives builds websites, online stores, CRM and HRM systems and custom software for businesses, startups and individuals. Based in Coimbatore, working with clients across India and worldwide.',
+      'CampusCreatives builds websites, online stores, CRM and HRM systems and custom software — and gets them found through SEO. Based in Coimbatore, working with clients across India and worldwide.',
     canonical: '/',
   })
 
   return (
     <PageTransition>
-      <Hero />
-      <ScrollStory />
+      <Experience />
       <Intro />
       <ServicesShowcase />
       <SoftwareProducts />

@@ -9,7 +9,12 @@ import Reveal, { RevealGroup, RevealItem } from '../components/ui/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
 import ServiceIcon from '../components/shared/ServiceIcon.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
+import DepthType from '../components/visual/DepthType.jsx'
+import Unfold from '../components/ui/Unfold.jsx'
+import Tilt from '../components/ui/Tilt.jsx'
+import TeamCard from '../components/shared/TeamCard.jsx'
 import { services } from '../data/services.js'
+import { TEAM } from '../data/team.js'
 import { useSeo } from '../hooks/useSeo.js'
 import { breadcrumbSchema } from '../config/seo.js'
 
@@ -61,7 +66,7 @@ export default function About() {
   useSeo({
     title: 'About',
     description:
-      'CampusCreatives is a focused web development studio founded by a developer with one year of hands-on MERN Stack experience. We build modern, business-focused websites with direct communication.',
+      'CampusCreatives is a collaborative digital studio combining web development and SEO expertise. We build modern, business-focused websites and get them found through search.',
     canonical: '/about',
     jsonLd: [
       breadcrumbSchema([
@@ -80,9 +85,10 @@ export default function About() {
     <PageTransition>
       <PageHero
         eyebrow="About CampusCreatives"
-        title="A small studio that builds websites carefully."
-        description="CampusCreatives was started by a developer with one year of hands-on MERN Stack experience, and a simple idea: that small studios can deliver better work than large ones, because nothing gets lost in the handover."
+        title="A small studio that builds websites carefully — and gets them found."
+        description="CampusCreatives brings together web development and SEO under one roof. We build sites that work, then make sure the right people can find them."
         breadcrumbs={breadcrumbs}
+        aside={<DepthType words={['Design', 'Build', 'Hand over']} className="mx-auto" />}
       />
 
       {/* ---- Story ---- */}
@@ -109,9 +115,10 @@ export default function About() {
                   how much of a website is decided before a single line of code is written.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                  What came out of that was a studio with a particular shape. One person, a
-                  direct line of communication, and a preference for doing a small number of
-                  projects properly rather than a large number quickly.
+                  What came out of that was a studio with a particular shape. A direct line of
+                  communication, a preference for doing a small number of projects properly rather
+                  than a large number quickly, and the right collaborators brought in when the work
+                  calls for it.
                 </p>
                 <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
                   We are early in our journey and we would rather say so plainly than dress
@@ -127,8 +134,8 @@ export default function About() {
             </div>
 
             <div className="lg:col-span-5">
-              <Reveal delay={0.08}>
-                <div className="rounded-card border border-line bg-canvas p-7">
+              <Unfold>
+                <div className="rounded-card border border-line bg-canvas p-7 shadow-lift">
                   <h2 className="font-display text-[1.0625rem] font-bold text-ink">
                     The studio in brief
                   </h2>
@@ -156,7 +163,7 @@ export default function About() {
                         Focus
                       </dt>
                       <dd className="text-ink">
-                        Websites and custom software for businesses, startups and
+                        Websites, custom software and SEO for businesses, startups and
                         individuals
                       </dd>
                     </div>
@@ -180,7 +187,7 @@ export default function About() {
                     </div>
                   </dl>
                 </div>
-              </Reveal>
+              </Unfold>
             </div>
           </div>
         </Container>
@@ -198,7 +205,7 @@ export default function About() {
           <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
             {PRINCIPLES.map((principle) => (
               <RevealItem key={principle.title}>
-                <div className="group h-full rounded-card border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+                <Tilt className="group h-full rounded-card border border-line bg-white p-7 hover:border-brand-200 hover:shadow-lift">
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-700 transition-colors duration-300 group-hover:bg-brand-900 group-hover:text-white">
                     <principle.icon className="h-[1.35rem] w-[1.35rem]" aria-hidden="true" />
                   </span>
@@ -208,7 +215,26 @@ export default function About() {
                   <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
                     {principle.description}
                   </p>
-                </div>
+                </Tilt>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Container>
+      </Section>
+
+      {/* ---- Team ---- */}
+      <Section tone="white" padding="md" id="team">
+        <Container>
+          <SectionHeading
+            eyebrow="The team"
+            title="Meet the minds behind CampusCreatives."
+            description="A focused studio built on collaboration. Each project gets the right expertise, working together from brief to delivery."
+            align="center"
+          />
+          <RevealGroup className="mt-12 flex flex-wrap justify-center gap-6" stagger={0.08}>
+            {TEAM.filter((m) => m.showOnSite).map((member) => (
+              <RevealItem key={member.id}>
+                <TeamCard member={member} />
               </RevealItem>
             ))}
           </RevealGroup>
@@ -216,7 +242,7 @@ export default function About() {
       </Section>
 
       {/* ---- Technology ---- */}
-      <Section tone="white" padding="md">
+      <Section tone="canvas" padding="md">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -256,7 +282,7 @@ export default function About() {
         <Container>
           <SectionHeading
             eyebrow="What we do"
-            title="Six services, from a business website to a full application."
+            title={`${services.length} services, from a business website to a full application.`}
             action={
               <Link
                 to="/services"

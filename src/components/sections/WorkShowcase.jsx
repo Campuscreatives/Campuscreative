@@ -6,7 +6,9 @@ import Container from '../ui/Container.jsx'
 import Section from '../ui/Section.jsx'
 import Button from '../ui/Button.jsx'
 import Badge from '../ui/Badge.jsx'
-import { BrowserWindow, Laptop } from '../visual/DeviceFrame.jsx'
+import Tilt from '../ui/Tilt.jsx'
+import Unfold from '../ui/Unfold.jsx'
+import { BrowserWindow, Laptop, Phone } from '../visual/DeviceFrame.jsx'
 import DemoPreview from '../visual/DemoPreview.jsx'
 import { allProjects } from '../../data/portfolio.js'
 
@@ -87,25 +89,40 @@ export default function WorkShowcase() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14"
           >
-            <div className="relative">
-              <div
-                className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-brand-100 blur-[80px]"
-                aria-hidden="true"
-              />
-              <Laptop>
-                <BrowserWindow url="subwikha.campuscreatives.in">
-                  <img
-                    src={project.image}
-                    alt={`The live ${project.title} website`}
-                    loading="lazy"
-                    decoding="async"
-                    width="1440"
-                    height="1100"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </BrowserWindow>
-              </Laptop>
-            </div>
+            <Unfold>
+              <Tilt max={8} glare={false} className="group/mock pb-6">
+                <Laptop>
+                  <BrowserWindow url="subwikha.campuscreatives.in">
+                    <img
+                      src={project.image}
+                      alt={`The live ${project.title} website`}
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="1100"
+                      className="h-full w-full object-cover object-top transition-[object-position] duration-[3500ms] ease-in-out group-hover/mock:object-bottom motion-reduce:transition-none"
+                    />
+                  </BrowserWindow>
+                </Laptop>
+                {/* The phone version, held in front of the screen in depth */}
+                <div
+                  className="absolute -right-2 bottom-0 w-[19%] max-w-[130px]"
+                  style={{ transform: 'translateZ(60px)' }}
+                >
+                  <Phone>
+                    <img
+                      src="/projects/subwikhas-hub/mobile-homepage.webp"
+                      alt={`The ${project.title} website on a phone`}
+                      loading="lazy"
+                      decoding="async"
+                      width="390"
+                      height="844"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </Phone>
+                </div>
+              </Tilt>
+            </Unfold>
 
             <div>
               <div className="flex flex-wrap items-center gap-3">
@@ -182,10 +199,8 @@ export default function WorkShowcase() {
           className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:scroll-px-[calc((100vw_-_1200px)/2_+_2rem)] lg:px-[calc((100vw_-_1200px)/2_+_2rem)] [&::-webkit-scrollbar]:hidden"
         >
           {demos.map((project) => (
-            <article
-              key={project.slug}
-              className="group flex w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-line bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift sm:w-[380px]"
-            >
+            <article key={project.slug} className="flex w-[78vw] shrink-0 snap-start sm:w-[380px]">
+              <Tilt className="group flex w-full flex-col overflow-hidden rounded-card border border-line bg-canvas hover:border-brand-200 hover:shadow-lift">
               {/* The concept, drawn as a small interface */}
               <div className="relative h-[218px] overflow-hidden border-b border-line bg-white">
                 <DemoPreview slug={project.slug} title={project.title} />
@@ -223,6 +238,7 @@ export default function WorkShowcase() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
+              </Tilt>
             </article>
           ))}
         </div>

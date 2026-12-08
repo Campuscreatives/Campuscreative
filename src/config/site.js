@@ -12,14 +12,14 @@ export const SITE = {
   name: 'CampusCreatives',
   domain: 'campuscreatives.in',
   url: SITE_URL,
-  tagline: 'From Coimbatore to the World.',
+  tagline: 'Web Development Meets Search Strategy.',
   description:
-    'CampusCreatives builds websites and custom software for businesses, startups and individuals. Based in Coimbatore, Tamil Nadu, working with clients across India and worldwide.',
+    'CampusCreatives is a collaborative digital studio in Coimbatore offering website development, SEO, and content strategy. We build fast, responsive websites and help businesses get found online.',
   positioning:
-    'From Coimbatore to the World.',
-  headline: 'Need a Website or Software for Your Business?',
+    'Web Development Meets Search Strategy.',
+  headline: 'Build a Website That Gets Found.',
   subheadline:
-    'We build websites, applications and business software that move your business forward.',
+    'We design and develop websites, then make sure the right people can find them. Website development, SEO, and content strategy — handled together.',
   founder: 'Hemalekha',
   founderRole: 'Founder and MERN Stack developer',
   founderDescription:
@@ -49,7 +49,7 @@ export const SITE = {
   /** Social preview image. Produced by `npm run og`. */
   ogImage: '/og-cover.png',
   ogImageAlt:
-    'CampusCreatives, website and custom software development for businesses in Coimbatore and worldwide',
+    'CampusCreatives, website development and SEO services for businesses in Coimbatore and worldwide',
   locale: 'en_IN',
   founded: '2024',
   founderExperience: 'One year of MERN Stack development experience',

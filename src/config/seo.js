@@ -172,6 +172,31 @@ export function articleSchema(post) {
   }
 }
 
+/**
+ * Person schema for a named individual.
+ *
+ * Only call this for a person who has explicitly approved the information
+ * published about them. `worksFor` should reference the Organization @id.
+ */
+export function personSchema({ id, name, jobTitle, url, knowsAbout = [] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': id,
+    name,
+    jobTitle,
+    url,
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.location.city,
+      addressRegion: SITE.location.region,
+      addressCountry: SITE.location.country,
+    },
+    knowsAbout,
+  }
+}
+
 export function breadcrumbSchema(items = []) {
   return {
     '@context': 'https://schema.org',

@@ -26,7 +26,7 @@ export default function ProjectThumb({ project, className, aspect = 'aspect-[16/
           decoding="async"
           width="1200"
           height="750"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition-[object-position] duration-[3500ms] ease-in-out group-hover:object-bottom motion-reduce:transition-none"
         />
       </div>
     )

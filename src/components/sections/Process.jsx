@@ -1,5 +1,11 @@
-import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useRef, useState } from 'react'
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from 'motion/react'
 import Section from '../ui/Section.jsx'
 import Container from '../ui/Container.jsx'
 import Reveal from '../ui/Reveal.jsx'
@@ -9,9 +15,10 @@ import { PROCESS_STEPS, TESTING_CHECKLIST } from '../../data/process.js'
 /**
  * How we work.
  *
- * A timeline you can move through. The rail runs across the page with a node
- * for each stage, and the line fills in as you move between them. The stage
- * you are on is written out underneath.
+ * A journey across a floor seen in perspective: one raised platform per stage,
+ * joined by a track that fills as you advance. Scrolling walks through the
+ * stages until the reader picks one, after which the choice is theirs. The
+ * stage you are on is written out underneath.
  *
  * The rail is horizontal on a wide screen and vertical on a phone, so the
  * line always connects the steps in the order they happen.
@@ -20,6 +27,21 @@ export default function Process() {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const step = PROCESS_STEPS[active]
+
+  const journeyRef = useRef(null)
+  const picked = useRef(false)
+  const { scrollYProgress } = useScroll({ target: journeyRef, offset: ['start 80%', 'start 12%'] })
+
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    // Desktop only: on a phone the panel changing under a thumb is a nuisance.
+    if (picked.current || reduceMotion || window.innerWidth < 768) return
+    setActive(Math.min(PROCESS_STEPS.length - 1, Math.floor(value * PROCESS_STEPS.length)))
+  })
+
+  const select = (index) => {
+    picked.current = true
+    setActive(index)
+  }
 
   return (
     <Section tone="canvas" padding="md" id="process">
@@ -35,20 +57,25 @@ export default function Process() {
           </p>
         </div>
 
-        {/* ---- The rail, horizontal ---- */}
-        <div className="mt-14 hidden md:block">
-          <ol className="flex items-center">
+        {/* ---- The journey, in perspective ---- */}
+        <div ref={journeyRef} className="mt-10 hidden md:block" style={{ perspective: 1100 }}>
+          <ol
+            className="flex items-center rounded-panel border border-line bg-linear-to-b from-white to-brand-100/50 px-8 py-14"
+            style={{ transform: 'rotateX(34deg)', transformStyle: 'preserve-3d' }}
+          >
             {PROCESS_STEPS.map((item, index) => (
-              <li key={item.key} className="flex flex-1 items-center last:flex-none">
-                <StageNode
+              <li
+                key={item.key}
+                className="flex flex-1 items-center last:flex-none"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                <Platform
                   step={item}
-                  index={index}
                   active={index === active}
-                  onSelect={() => setActive(index)}
+                  done={index < active}
+                  onSelect={() => select(index)}
                 />
-                {index < PROCESS_STEPS.length - 1 ? (
-                  <Segment filled={index < active} />
-                ) : null}
+                {index < PROCESS_STEPS.length - 1 ? <Segment filled={index < active} /> : null}
               </li>
             ))}
           </ol>
@@ -63,7 +90,7 @@ export default function Process() {
                   step={item}
                   index={index}
                   active={index === active}
-                  onSelect={() => setActive(index)}
+                  onSelect={() => select(index)}
                 />
                 {index < PROCESS_STEPS.length - 1 ? (
                   <span
@@ -74,7 +101,7 @@ export default function Process() {
               </div>
               <button
                 type="button"
-                onClick={() => setActive(index)}
+                onClick={() => select(index)}
                 className="pb-8 text-left"
                 aria-current={index === active ? 'step' : undefined}
               >
@@ -185,45 +212,60 @@ export default function Process() {
   )
 }
 
-/** One node on the rail. A button, so the timeline works from a keyboard. */
-function StageNode({ step, index, active, onSelect }) {
-  const reduceMotion = useReducedMotion()
-
+/**
+ * One stage as a raised platform. It stands up out of the tilted floor, and
+ * the one you are on stands higher. A button, so it works from a keyboard.
+ */
+function Platform({ step, active, done, onSelect }) {
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-current={active ? 'step' : undefined}
       className="group relative shrink-0"
+      style={{ transformStyle: 'preserve-3d' }}
     >
       <span
-        className={`grid h-12 w-12 place-items-center rounded-full border text-[0.8125rem] font-display font-bold transition-all duration-300 ${
+        className={`grid h-16 w-16 place-items-center rounded-2xl border font-display text-[0.9375rem] font-bold transition-all duration-500 lg:h-20 lg:w-20 ${
           active
-            ? 'border-brand-600 bg-brand-900 text-white shadow-[0_0_0_6px_rgb(36_91_145/0.12)]'
-            : 'border-line bg-white text-ink-faint group-hover:border-brand-300 group-hover:text-brand-700'
+            ? '-translate-y-4 border-brand-700 bg-brand-900 text-white shadow-[0_14px_0_#245b91,0_30px_30px_rgb(16_44_80/0.35)]'
+            : done
+              ? 'border-brand-300 bg-brand-100 text-brand-900 shadow-[0_8px_0_#93c4e8,0_18px_20px_rgb(16_44_80/0.18)]'
+              : 'border-line bg-white text-ink-faint shadow-[0_8px_0_#cbd8e8,0_18px_20px_rgb(16_44_80/0.14)] group-hover:-translate-y-1.5'
         }`}
       >
         {String(step.step).padStart(2, '0')}
       </span>
-
       <span
-        className={`mt-3 hidden text-center font-display text-[0.8125rem] font-semibold transition-colors md:block ${
-          active ? 'text-ink' : 'text-ink-faint group-hover:text-brand-700'
+        className={`absolute top-full left-1/2 mt-6 -translate-x-1/2 font-display text-[0.875rem] font-semibold whitespace-nowrap ${
+          active ? 'text-ink' : 'text-ink-faint'
         }`}
       >
         {step.title}
       </span>
+    </button>
+  )
+}
 
-      {/* A ring that pulses on the stage in view */}
-      {active ? (
-        <motion.span
-          className="pointer-events-none absolute inset-0 rounded-full border border-brand-400/60"
-          initial={reduceMotion ? false : { opacity: 0.55, scale: 1 }}
-          animate={{ opacity: 0, scale: 1.35 }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-          aria-hidden="true"
-        />
-      ) : null}
+/** One node on the vertical rail used on phones. */
+function StageNode({ step, active, onSelect }) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-current={active ? 'step' : undefined}
+      aria-label={step.title}
+      className="shrink-0"
+    >
+      <span
+        className={`grid h-12 w-12 place-items-center rounded-xl border font-display text-[0.8125rem] font-bold transition-all duration-300 ${
+          active
+            ? 'border-brand-700 bg-brand-900 text-white shadow-[0_5px_0_#245b91]'
+            : 'border-line bg-white text-ink-faint shadow-[0_5px_0_#cbd8e8]'
+        }`}
+      >
+        {String(step.step).padStart(2, '0')}
+      </span>
     </button>
   )
 }
@@ -231,7 +273,7 @@ function StageNode({ step, index, active, onSelect }) {
 /** One section of the line between two nodes. */
 function Segment({ filled }) {
   return (
-    <span className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-line">
+    <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-line">
       <motion.span
         className="absolute inset-0 origin-left rounded-full bg-brand-500"
         initial={{ scaleX: 0 }}
