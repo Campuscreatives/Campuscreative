@@ -2,6 +2,9 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere } from '@react-three/drei'
 import * as THREE from 'three'
+import { canUseWebGL, WebGLBoundary } from '../shared/SceneSafe.jsx'
+
+const FALLBACK = <div style={{ width: '100%', height: '100%', background: 'radial-gradient(ellipse at 60% 40%, #f59e0b18 0%, #09090f 70%)' }} />
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -84,20 +87,23 @@ function ConnectionLines() {
 }
 
 export default function EdvantaScene() {
+  if (!canUseWebGL()) return FALLBACK
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 46 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
-      <color attach="background" args={['#09090f']} />
-      <fog attach="fog" args={['#09090f', 10, 20]} />
+    <WebGLBoundary fallback={FALLBACK}>
+      <Canvas camera={{ position: [0, 0, 5], fov: 46 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
+        <color attach="background" args={['#09090f']} />
+        <fog attach="fog" args={['#09090f', 10, 20]} />
 
-      <ambientLight intensity={0.3} />
-      <pointLight position={[4, 4, 4]} intensity={2} color="#f59e0b" />
-      <pointLight position={[-4, -2, 2]} intensity={1.5} color="#3b4fd8" />
-      <pointLight position={[0, 0, 4]} intensity={1} color="#8b5cf6" />
+        <ambientLight intensity={0.3} />
+        <pointLight position={[4, 4, 4]} intensity={2} color="#f59e0b" />
+        <pointLight position={[-4, -2, 2]} intensity={1.5} color="#3b4fd8" />
+        <pointLight position={[0, 0, 4]} intensity={1} color="#8b5cf6" />
 
-      <Float speed={0.5} rotationIntensity={0.1} floatIntensity={0.2}>
-        <ParticleGlobe />
-        <ConnectionLines />
-      </Float>
-    </Canvas>
+        <Float speed={0.5} rotationIntensity={0.1} floatIntensity={0.2}>
+          <ParticleGlobe />
+          <ConnectionLines />
+        </Float>
+      </Canvas>
+    </WebGLBoundary>
   )
 }

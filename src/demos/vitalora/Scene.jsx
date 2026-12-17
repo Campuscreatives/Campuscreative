@@ -2,6 +2,9 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
+import { canUseWebGL, WebGLBoundary } from '../shared/SceneSafe.jsx'
+
+const FALLBACK = <div style={{ width: '100%', height: '100%', background: 'radial-gradient(ellipse at 60% 40%, #0ea5e918 0%, #f0f7ff 70%)' }} />
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -74,19 +77,22 @@ function PulsingRings() {
 }
 
 export default function VitoraScene() {
+  if (!canUseWebGL()) return FALLBACK
   return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 42 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
-      <color attach="background" args={['#f0f7ff']} />
+    <WebGLBoundary fallback={FALLBACK}>
+      <Canvas camera={{ position: [0, 0, 6], fov: 42 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
+        <color attach="background" args={['#f0f7ff']} />
 
-      <ambientLight intensity={0.6} />
-      <pointLight position={[4, 4, 4]} intensity={2} color="#0ea5e9" />
-      <pointLight position={[-3, 3, 3]} intensity={1.5} color="#38bdf8" />
-      <spotLight position={[0, 8, 2]} intensity={3} color="#fff" angle={0.5} penumbra={0.8} />
+        <ambientLight intensity={0.6} />
+        <pointLight position={[4, 4, 4]} intensity={2} color="#0ea5e9" />
+        <pointLight position={[-3, 3, 3]} intensity={1.5} color="#38bdf8" />
+        <spotLight position={[0, 8, 2]} intensity={3} color="#fff" angle={0.5} penumbra={0.8} />
 
-      <Float speed={0.6} floatIntensity={0.3} rotationIntensity={0.1}>
-        <DNAHelix />
-      </Float>
-      <PulsingRings />
-    </Canvas>
+        <Float speed={0.6} floatIntensity={0.3} rotationIntensity={0.1}>
+          <DNAHelix />
+        </Float>
+        <PulsingRings />
+      </Canvas>
+    </WebGLBoundary>
   )
 }

@@ -2,6 +2,9 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, MeshDistortMaterial, Environment, Stars } from '@react-three/drei'
 import * as THREE from 'three'
+import { canUseWebGL, WebGLBoundary } from '../shared/SceneSafe.jsx'
+
+const FALLBACK = <div style={{ width: '100%', height: '100%', background: 'radial-gradient(ellipse at 60% 40%, #c9a96e18 0%, #0a0a0f 70%)' }} />
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -79,27 +82,30 @@ function SmallOrbs() {
 }
 
 export default function AurelleScene() {
+  if (!canUseWebGL()) return FALLBACK
   return (
-    <Canvas
-      camera={{ position: [0, 0, 5], fov: 45 }}
-      gl={{ antialias: true, alpha: true }}
-      dpr={[1, 1.5]}
-    >
-      <color attach="background" args={['#0a0a0f']} />
-      <fog attach="fog" args={['#0a0a0f', 8, 20]} />
+    <WebGLBoundary fallback={FALLBACK}>
+      <Canvas
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        gl={{ antialias: true, alpha: true }}
+        dpr={[1, 1.5]}
+      >
+        <color attach="background" args={['#0a0a0f']} />
+        <fog attach="fog" args={['#0a0a0f', 8, 20]} />
 
-      <ambientLight intensity={0.2} />
-      <pointLight position={[4, 4, 4]} intensity={2} color="#c9a96e" />
-      <pointLight position={[-4, -2, 2]} intensity={1.5} color="#e8d5b7" />
-      <spotLight position={[0, 6, 2]} intensity={3} color="#fff8e7" angle={0.4} penumbra={0.8} />
+        <ambientLight intensity={0.2} />
+        <pointLight position={[4, 4, 4]} intensity={2} color="#c9a96e" />
+        <pointLight position={[-4, -2, 2]} intensity={1.5} color="#e8d5b7" />
+        <spotLight position={[0, 6, 2]} intensity={3} color="#fff8e7" angle={0.4} penumbra={0.8} />
 
-      <Stars radius={60} depth={40} count={800} factor={2} fade speed={0.3} />
+        <Stars radius={60} depth={40} count={800} factor={2} fade speed={0.3} />
 
-      <GoldOrb />
-      <RingGeometry />
-      <SmallOrbs />
+        <GoldOrb />
+        <RingGeometry />
+        <SmallOrbs />
 
-      <Environment preset="city" />
-    </Canvas>
+        <Environment preset="city" />
+      </Canvas>
+    </WebGLBoundary>
   )
 }

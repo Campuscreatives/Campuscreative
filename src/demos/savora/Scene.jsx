@@ -2,6 +2,9 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, Environment, Stars } from '@react-three/drei'
 import * as THREE from 'three'
+import { canUseWebGL, WebGLBoundary } from '../shared/SceneSafe.jsx'
+
+const FALLBACK = <div style={{ width: '100%', height: '100%', background: 'radial-gradient(ellipse at 60% 40%, #d4854a18 0%, #1a0d08 70%)' }} />
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -92,23 +95,26 @@ function SteamParticles() {
 }
 
 export default function SavoraScene() {
+  if (!canUseWebGL()) return FALLBACK
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 42 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
-      <color attach="background" args={['#1a0d08']} />
-      <fog attach="fog" args={['#1a0d08', 10, 22]} />
+    <WebGLBoundary fallback={FALLBACK}>
+      <Canvas camera={{ position: [0, 0, 5], fov: 42 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
+        <color attach="background" args={['#1a0d08']} />
+        <fog attach="fog" args={['#1a0d08', 10, 22]} />
 
-      <ambientLight intensity={0.15} />
-      <pointLight position={[3, 4, 3]} intensity={2.5} color="#d4854a" />
-      <pointLight position={[-3, 2, 2]} intensity={1.8} color="#f2e4d3" />
-      <spotLight position={[0, 6, 1]} intensity={4} color="#fff3e0" angle={0.35} penumbra={0.9} castShadow />
+        <ambientLight intensity={0.15} />
+        <pointLight position={[3, 4, 3]} intensity={2.5} color="#d4854a" />
+        <pointLight position={[-3, 2, 2]} intensity={1.8} color="#f2e4d3" />
+        <spotLight position={[0, 6, 1]} intensity={4} color="#fff3e0" angle={0.35} penumbra={0.9} castShadow />
 
-      <Stars radius={50} depth={30} count={500} factor={1.5} fade speed={0.2} />
+        <Stars radius={50} depth={30} count={500} factor={1.5} fade speed={0.2} />
 
-      <WineGlass />
-      <FloatingPlate />
-      <SteamParticles />
+        <WineGlass />
+        <FloatingPlate />
+        <SteamParticles />
 
-      <Environment preset="apartment" />
-    </Canvas>
+        <Environment preset="apartment" />
+      </Canvas>
+    </WebGLBoundary>
   )
 }

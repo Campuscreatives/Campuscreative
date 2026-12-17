@@ -2,6 +2,9 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
 import * as THREE from 'three'
+import { canUseWebGL, WebGLBoundary } from '../shared/SceneSafe.jsx'
+
+const FALLBACK = <div style={{ width: '100%', height: '100%', background: 'radial-gradient(ellipse at 60% 40%, #0ea5b818 0%, #030f1c 70%)' }} />
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -111,20 +114,23 @@ function Stars() {
 }
 
 export default function WayoraScene() {
+  if (!canUseWebGL()) return FALLBACK
   return (
-    <Canvas camera={{ position: [0, 1, 5.5], fov: 46 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
-      <color attach="background" args={['#030f1c']} />
-      <fog attach="fog" args={['#030f1c', 15, 30]} />
+    <WebGLBoundary fallback={FALLBACK}>
+      <Canvas camera={{ position: [0, 1, 5.5], fov: 46 }} gl={{ antialias: true, alpha: true }} dpr={[1, 1.5]}>
+        <color attach="background" args={['#030f1c']} />
+        <fog attach="fog" args={['#030f1c', 15, 30]} />
 
-      <ambientLight intensity={0.15} />
-      <pointLight position={[5, 3, 4]} intensity={3} color="#0ea5b8" />
-      <pointLight position={[-4, -2, 2]} intensity={2} color="#f5d78a" />
-      <spotLight position={[0, 8, 0]} intensity={4} color="#c8e8ff" angle={0.5} penumbra={0.9} />
+        <ambientLight intensity={0.15} />
+        <pointLight position={[5, 3, 4]} intensity={3} color="#0ea5b8" />
+        <pointLight position={[-4, -2, 2]} intensity={2} color="#f5d78a" />
+        <spotLight position={[0, 8, 0]} intensity={4} color="#c8e8ff" angle={0.5} penumbra={0.9} />
 
-      <Stars />
-      <Earth />
-      <DestinationPins />
-      <OrbitRings />
-    </Canvas>
+        <Stars />
+        <Earth />
+        <DestinationPins />
+        <OrbitRings />
+      </Canvas>
+    </WebGLBoundary>
   )
 }
