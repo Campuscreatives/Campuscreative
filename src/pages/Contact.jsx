@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
 import PageHero from '../components/layout/PageHero.jsx'
 import PageTransition from '../components/layout/PageTransition.jsx'
@@ -56,9 +56,10 @@ export default function Contact() {
     ],
   })
 
-  // Canvas 2D is light enough for all tiers except 'none' (no canvas support / data-saver).
-  // The backdrop itself handles reduced-motion by drawing one static frame.
-  const [live] = useState(() => getTier() !== 'none')
+  // Start false (matches SSR output) then enable on client after hydration.
+  // Avoids React #418 hydration mismatch caused by getTier() returning 'none' on server.
+  const [live, setLive] = useState(false)
+  useEffect(() => { setLive(getTier() !== 'none') }, [])
 
   const breadcrumbs = [
     { label: 'Home', to: '/' },
