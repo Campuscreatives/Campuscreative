@@ -56,10 +56,9 @@ export default function Contact() {
     ],
   })
 
-  // Desktop only, and never for people who asked for less motion.
-  const [live] = useState(
-    () => getTier() === 'high' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  // Canvas 2D is light enough for all tiers except 'none' (no canvas support / data-saver).
+  // The backdrop itself handles reduced-motion by drawing one static frame.
+  const [live] = useState(() => getTier() !== 'none')
 
   const breadcrumbs = [
     { label: 'Home', to: '/' },
