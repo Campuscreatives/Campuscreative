@@ -2,14 +2,13 @@ import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ShoppingBag, Heart, Star, Search, Menu, X, ArrowRight, ChevronLeft, Minus, Plus, Check, ArrowUpRight } from 'lucide-react'
-import { PRODUCTS, CATEGORIES, TESTIMONIALS, BRAND } from './data.js'
+import { ShoppingBag, Heart, Star, Search, Menu, X, ArrowRight, Minus, Plus, Check, ArrowUpRight, Package } from 'lucide-react'
+import { PRODUCTS, CATEGORIES, TESTIMONIALS } from './data.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const AurelleScene = lazy(() => import('./Scene.jsx'))
 
-/* ---- Helpers ---- */
 const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
 const C = {
@@ -25,20 +24,28 @@ const C = {
   textFaint: '#6b6050',
 }
 
+function ImgWithFallback({ src, alt, className, style, fallbackBg = `linear-gradient(135deg, #1a1a24, #0d0d14)` }) {
+  const [err, setErr] = useState(false)
+  if (err) return <div className={className} style={{ ...style, background: fallbackBg }} />
+  return <img src={src} alt={alt} className={className} style={style} onError={() => setErr(true)} />
+}
+
 /* ---- Product card ---- */
 function ProductCard({ product, onAddToCart, onWishlist, isWishlisted, onView }) {
-  const [hovered, setHovered] = useState(false)
-
   return (
     <div
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl transition-all duration-500"
+      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1"
       style={{ background: C.surface, border: `1px solid ${C.border}` }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onClick={() => onView(product)}
     >
-      {/* Image placeholder */}
-      <div className="relative h-64 overflow-hidden" style={{ background: `linear-gradient(135deg, #1a1a24, #0d0d14)` }}>
+      <div className="relative h-64 overflow-hidden">
+        <ImgWithFallback
+          src={product.image}
+          alt={product.name}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(9,9,13,0.5) 0%, transparent 60%)' }} />
+
         {product.badge && (
           <div
             className="absolute top-3 left-3 z-10 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider"
@@ -52,24 +59,6 @@ function ProductCard({ product, onAddToCart, onWishlist, isWishlisted, onView })
           </div>
         )}
 
-        {/* Decorative shape */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            className="h-28 w-28 rounded-full transition-transform duration-700"
-            style={{
-              background: `radial-gradient(circle, ${C.gold}30, ${C.goldDark}10)`,
-              border: `1px solid ${C.gold}30`,
-              transform: hovered ? 'scale(1.15)' : 'scale(1)',
-              boxShadow: hovered ? `0 0 60px ${C.gold}20` : 'none',
-            }}
-          >
-            <div className="flex h-full items-center justify-center text-5xl opacity-60">
-              {product.category === 'Jewellery' ? '◈' : product.category === 'Fragrance' ? '◉' : product.category === 'Clothing' ? '◫' : '◧'}
-            </div>
-          </div>
-        </div>
-
-        {/* Wishlist */}
         <button
           className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full transition-all"
           style={{
@@ -89,15 +78,10 @@ function ProductCard({ product, onAddToCart, onWishlist, isWishlisted, onView })
         )}
       </div>
 
-      {/* Info */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          <p className="mb-1 text-[0.6875rem] uppercase tracking-widest" style={{ color: C.textFaint }}>
-            {product.subcategory}
-          </p>
-          <h3 className="font-serif text-base font-medium leading-snug" style={{ color: C.text }}>
-            {product.name}
-          </h3>
+          <p className="mb-1 text-[0.6875rem] uppercase tracking-widest" style={{ color: C.textFaint }}>{product.subcategory}</p>
+          <h3 className="font-serif text-base font-medium leading-snug" style={{ color: C.text }}>{product.name}</h3>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -136,7 +120,7 @@ function ProductCard({ product, onAddToCart, onWishlist, isWishlisted, onView })
 }
 
 /* ---- Cart drawer ---- */
-function CartDrawer({ open, onClose, cart, onRemove, onQty }) {
+function CartDrawer({ open, onClose, cart, onRemove, onQty, onCheckout }) {
   const total = cart.reduce((s, i) => s + i.product.price * i.qty, 0)
 
   return (
@@ -157,26 +141,27 @@ function CartDrawer({ open, onClose, cart, onRemove, onQty }) {
 
         <div className="flex-1 overflow-y-auto p-5">
           {cart.length === 0 ? (
-            <div className="flex h-full items-center justify-center">
+            <div className="flex h-full flex-col items-center justify-center gap-3">
+              <ShoppingBag className="h-10 w-10 opacity-20" style={{ color: C.textFaint }} />
               <p style={{ color: C.textFaint }}>Your bag is empty</p>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
               {cart.map(({ product, qty, selectedSize, selectedColor }) => (
-                <div key={product.id} className="flex gap-4 rounded-xl p-3" style={{ background: C.surface, border: `1px solid ${C.border}` }}>
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-2xl" style={{ background: `${C.gold}10` }}>
-                    {product.category === 'Jewellery' ? '◈' : product.category === 'Fragrance' ? '◉' : '◫'}
+                <div key={`${product.id}-${selectedSize}`} className="flex gap-3 rounded-xl p-3" style={{ background: C.surface, border: `1px solid ${C.border}` }}>
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg">
+                    <ImgWithFallback src={product.image} alt={product.name} className="h-full w-full object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col gap-1">
-                    <p className="text-sm font-medium" style={{ color: C.text }}>{product.name}</p>
+                    <p className="text-sm font-medium leading-snug" style={{ color: C.text }}>{product.name}</p>
                     {selectedSize && <p className="text-xs" style={{ color: C.textFaint }}>Size: {selectedSize}</p>}
                     {selectedColor && <p className="text-xs" style={{ color: C.textFaint }}>Colour: {selectedColor}</p>}
                     <p className="text-sm font-semibold" style={{ color: C.gold }}>{fmt(product.price * qty)}</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <button onClick={() => onQty(product.id, qty - 1)} className="flex h-6 w-6 items-center justify-center rounded" style={{ background: C.border, color: C.text }}><Minus className="h-3 w-3" /></button>
+                      <button onClick={() => onQty(product.id, selectedSize, qty - 1)} className="flex h-6 w-6 items-center justify-center rounded" style={{ background: C.border, color: C.text }}><Minus className="h-3 w-3" /></button>
                       <span className="text-xs" style={{ color: C.text }}>{qty}</span>
-                      <button onClick={() => onQty(product.id, qty + 1)} className="flex h-6 w-6 items-center justify-center rounded" style={{ background: C.border, color: C.text }}><Plus className="h-3 w-3" /></button>
-                      <button onClick={() => onRemove(product.id)} className="ml-auto text-xs" style={{ color: C.textFaint }}>Remove</button>
+                      <button onClick={() => onQty(product.id, selectedSize, qty + 1)} className="flex h-6 w-6 items-center justify-center rounded" style={{ background: C.border, color: C.text }}><Plus className="h-3 w-3" /></button>
+                      <button onClick={() => onRemove(product.id, selectedSize)} className="ml-auto text-xs" style={{ color: C.textFaint }}>Remove</button>
                     </div>
                   </div>
                 </div>
@@ -194,7 +179,7 @@ function CartDrawer({ open, onClose, cart, onRemove, onQty }) {
             <button
               className="w-full rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90"
               style={{ background: C.gold, color: '#0a0a0a' }}
-              onClick={() => alert('This is a demo — no real orders are processed. Want us to build the real thing? Contact CampusCreatives!')}
+              onClick={() => { onClose(); onCheckout() }}
             >
               Proceed to Checkout
             </button>
@@ -203,6 +188,145 @@ function CartDrawer({ open, onClose, cart, onRemove, onQty }) {
         )}
       </aside>
     </>
+  )
+}
+
+/* ---- Checkout modal ---- */
+function CheckoutModal({ cart, onClose, onOrderPlaced }) {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', city: '', state: '', pincode: '' })
+  const [errors, setErrors] = useState({})
+  const [loading, setLoading] = useState(false)
+  const total = cart.reduce((s, i) => s + i.product.price * i.qty, 0)
+
+  const validate = () => {
+    const e = {}
+    if (!form.name.trim()) e.name = 'Required'
+    if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) e.email = 'Valid email required'
+    if (!form.phone.match(/^\+?[0-9]{10,13}$/)) e.phone = 'Valid phone required'
+    if (!form.address.trim()) e.address = 'Required'
+    if (!form.city.trim()) e.city = 'Required'
+    if (!form.state.trim()) e.state = 'Required'
+    if (!form.pincode.match(/^[0-9]{6}$/)) e.pincode = '6-digit pincode required'
+    return e
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    const errs = validate()
+    if (Object.keys(errs).length > 0) { setErrors(errs); return }
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+      const orderId = 'AUR-' + Date.now().toString(36).toUpperCase()
+      onOrderPlaced({ orderId, form, total })
+    }, 1500)
+  }
+
+  const field = (key, label, type = 'text', placeholder = '') => (
+    <div>
+      <label className="mb-1 block text-xs font-medium" style={{ color: C.textFaint }}>{label}</label>
+      <input
+        type={type}
+        value={form[key]}
+        onChange={e => { setForm(f => ({ ...f, [key]: e.target.value })); setErrors(er => ({ ...er, [key]: undefined })) }}
+        placeholder={placeholder}
+        className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
+        style={{
+          background: '#0f0f18',
+          border: `1px solid ${errors[key] ? '#ef4444' : C.border}`,
+          color: C.text,
+        }}
+      />
+      {errors[key] && <p className="mt-0.5 text-xs" style={{ color: '#f87171' }}>{errors[key]}</p>}
+    </div>
+  )
+
+  return (
+    <>
+      <div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div
+        className="fixed left-1/2 top-1/2 z-50 w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl"
+        style={{ background: '#0f0f18', border: `1px solid ${C.border}`, maxHeight: '90vh' }}
+      >
+        <div className="flex items-center justify-between border-b p-5" style={{ borderColor: C.border }}>
+          <div>
+            <h2 className="font-serif text-xl font-bold" style={{ color: C.text }}>Checkout</h2>
+            <p className="text-xs" style={{ color: C.textFaint }}>This is a demo — no real order will be placed</p>
+          </div>
+          <button onClick={onClose} style={{ color: C.textMuted }}><X className="h-5 w-5" /></button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6">
+          <div className="mb-6 grid gap-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: C.textFaint }}>Delivery Information</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {field('name', 'Full Name', 'text', 'Your full name')}
+              {field('phone', 'Phone', 'tel', '+91 98765 43210')}
+            </div>
+            {field('email', 'Email Address', 'email', 'you@example.com')}
+            {field('address', 'Delivery Address', 'text', 'Street address, apartment, etc.')}
+            <div className="grid grid-cols-3 gap-3">
+              {field('city', 'City', 'text', 'Mumbai')}
+              {field('state', 'State', 'text', 'Maharashtra')}
+              {field('pincode', 'Pincode', 'text', '400001')}
+            </div>
+          </div>
+
+          {/* Order summary */}
+          <div className="mb-6 rounded-xl p-4" style={{ background: C.surface, border: `1px solid ${C.border}` }}>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider" style={{ color: C.textFaint }}>Order Summary</h3>
+            {cart.map(({ product, qty, selectedSize }) => (
+              <div key={`${product.id}-${selectedSize}`} className="flex items-center justify-between py-1.5 text-sm">
+                <span style={{ color: C.textMuted }}>{product.name} {selectedSize ? `(${selectedSize})` : ''} × {qty}</span>
+                <span style={{ color: C.text }}>{fmt(product.price * qty)}</span>
+              </div>
+            ))}
+            <div className="mt-3 flex items-center justify-between border-t pt-3 font-bold" style={{ borderColor: C.border }}>
+              <span style={{ color: C.text }}>Total</span>
+              <span style={{ color: C.gold }}>{fmt(total)}</span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl py-3.5 text-sm font-bold transition-all hover:opacity-90 disabled:opacity-60"
+            style={{ background: C.gold, color: '#0a0a0a' }}
+          >
+            {loading ? 'Placing Order…' : `Place Demo Order · ${fmt(total)}`}
+          </button>
+        </form>
+      </div>
+    </>
+  )
+}
+
+/* ---- Order confirmation ---- */
+function OrderConfirmation({ data, onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)' }}>
+      <div className="w-full max-w-md rounded-2xl p-8 text-center" style={{ background: '#0f0f18', border: `1px solid ${C.gold}` }}>
+        <div className="mb-5 flex items-center justify-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: `${C.gold}20`, border: `2px solid ${C.gold}` }}>
+            <Package className="h-8 w-8" style={{ color: C.gold }} />
+          </div>
+        </div>
+        <h2 className="mb-1 font-serif text-2xl font-bold" style={{ color: C.text }}>Order Placed!</h2>
+        <p className="mb-5 text-sm" style={{ color: C.textMuted }}>Thank you, {data.form.name}. Your demo order has been received.</p>
+
+        <div className="mb-6 rounded-xl p-4 text-left text-sm" style={{ background: C.surface, border: `1px solid ${C.border}` }}>
+          <div className="flex justify-between py-1.5"><span style={{ color: C.textFaint }}>Order ID</span><span className="font-mono font-semibold" style={{ color: C.gold }}>{data.orderId}</span></div>
+          <div className="flex justify-between py-1.5"><span style={{ color: C.textFaint }}>Delivery to</span><span style={{ color: C.text }}>{data.form.city}, {data.form.state}</span></div>
+          <div className="flex justify-between py-1.5"><span style={{ color: C.textFaint }}>Order Total</span><span className="font-semibold" style={{ color: C.text }}>₹{data.total.toLocaleString('en-IN')}</span></div>
+          <div className="flex justify-between py-1.5"><span style={{ color: C.textFaint }}>Est. Delivery</span><span style={{ color: C.text }}>5–7 business days</span></div>
+        </div>
+
+        <p className="mb-4 text-xs" style={{ color: C.textFaint }}>This is a frontend demo. No real payment or shipment was processed.</p>
+        <button onClick={onClose} className="w-full rounded-xl py-2.5 text-sm font-semibold hover:opacity-90" style={{ background: C.gold, color: '#0a0a0a' }}>
+          Continue Shopping
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -232,17 +356,15 @@ function ProductModal({ product, onClose, onAddToCart, onWishlist, isWishlisted 
         </button>
 
         <div className="grid gap-0 md:grid-cols-2">
-          {/* Visual */}
-          <div className="flex h-72 items-center justify-center rounded-tl-2xl rounded-bl-2xl md:h-auto" style={{ background: `linear-gradient(135deg, #1a1a24, #0d0d14)` }}>
-            <div
-              className="flex h-32 w-32 items-center justify-center rounded-full text-7xl"
-              style={{ background: `radial-gradient(circle, ${C.gold}25, transparent)`, border: `1px solid ${C.gold}30` }}
-            >
-              {product.category === 'Jewellery' ? '◈' : product.category === 'Fragrance' ? '◉' : product.category === 'Clothing' ? '◫' : '◧'}
-            </div>
+          <div className="relative h-72 overflow-hidden rounded-tl-2xl rounded-bl-2xl md:h-auto">
+            <ImgWithFallback
+              src={product.image}
+              alt={product.name}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.3), transparent)' }} />
           </div>
 
-          {/* Info */}
           <div className="flex flex-col gap-5 p-7">
             <div>
               <p className="mb-1 text-xs uppercase tracking-widest" style={{ color: C.textFaint }}>{product.subcategory}</p>
@@ -269,15 +391,9 @@ function ProductModal({ product, onClose, onAddToCart, onWishlist, isWishlisted 
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: C.textFaint }}>Size</p>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map(s => (
-                    <button
-                      key={s}
-                      onClick={() => setSize(s)}
+                    <button key={s} onClick={() => setSize(s)}
                       className="rounded-lg px-3 py-1.5 text-sm transition-all"
-                      style={{
-                        background: size === s ? `${C.gold}22` : 'transparent',
-                        border: `1px solid ${size === s ? C.gold : C.border}`,
-                        color: size === s ? C.goldLight : C.textMuted,
-                      }}
+                      style={{ background: size === s ? `${C.gold}22` : 'transparent', border: `1px solid ${size === s ? C.gold : C.border}`, color: size === s ? C.goldLight : C.textMuted }}
                     >{s}</button>
                   ))}
                 </div>
@@ -289,15 +405,9 @@ function ProductModal({ product, onClose, onAddToCart, onWishlist, isWishlisted 
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider" style={{ color: C.textFaint }}>Colour: <span style={{ color: C.text }}>{color}</span></p>
                 <div className="flex flex-wrap gap-2">
                   {product.colors.map(col => (
-                    <button
-                      key={col}
-                      onClick={() => setColor(col)}
+                    <button key={col} onClick={() => setColor(col)}
                       className="rounded-lg px-3 py-1.5 text-sm transition-all"
-                      style={{
-                        background: color === col ? `${C.gold}22` : 'transparent',
-                        border: `1px solid ${color === col ? C.gold : C.border}`,
-                        color: color === col ? C.goldLight : C.textMuted,
-                      }}
+                      style={{ background: color === col ? `${C.gold}22` : 'transparent', border: `1px solid ${color === col ? C.gold : C.border}`, color: color === col ? C.goldLight : C.textMuted }}
                     >{col}</button>
                   ))}
                 </div>
@@ -340,15 +450,28 @@ function ProductModal({ product, onClose, onAddToCart, onWishlist, isWishlisted 
 
 /* ---- Main component ---- */
 export default function AurelleDemo() {
-  const [cart, setCart] = useState([])
-  const [wishlist, setWishlist] = useState([])
+  const [cart, setCart] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('aurelle-cart') || '[]') } catch { return [] }
+  })
+  const [wishlist, setWishlist] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('aurelle-wishlist') || '[]') } catch { return [] }
+  })
   const [cartOpen, setCartOpen] = useState(false)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [orderConfirmation, setOrderConfirmation] = useState(null)
   const [activeCategory, setActiveCategory] = useState('All')
   const [search, setSearch] = useState('')
   const [viewProduct, setViewProduct] = useState(null)
   const [mobileMenu, setMobileMenu] = useState(false)
   const heroRef = useRef(null)
-  const sectionsRef = useRef(null)
+
+  useEffect(() => {
+    localStorage.setItem('aurelle-cart', JSON.stringify(cart))
+  }, [cart])
+
+  useEffect(() => {
+    localStorage.setItem('aurelle-wishlist', JSON.stringify(wishlist))
+  }, [wishlist])
 
   const filtered = PRODUCTS.filter(p =>
     (activeCategory === 'All' || p.category === activeCategory) &&
@@ -363,12 +486,8 @@ export default function AurelleDemo() {
       gsap.from('.aurelle-hero-title', { opacity: 0, y: 50, duration: 1.1, delay: 0.15, ease: 'power3.out' })
       gsap.from('.aurelle-hero-sub', { opacity: 0, y: 30, duration: 0.9, delay: 0.3, ease: 'power3.out' })
       gsap.from('.aurelle-hero-cta', { opacity: 0, y: 20, duration: 0.8, delay: 0.5, ease: 'power3.out' })
-
       gsap.utils.toArray('.aurelle-section').forEach((el) => {
-        gsap.from(el, {
-          opacity: 0, y: 40, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 80%', once: true },
-        })
+        gsap.from(el, { opacity: 0, y: 40, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
       })
     }, heroRef)
     return () => ctx.revert()
@@ -376,20 +495,29 @@ export default function AurelleDemo() {
 
   const addToCart = useCallback((product, size, color) => {
     setCart(prev => {
-      const idx = prev.findIndex(i => i.product.id === product.id && i.selectedSize === size)
-      if (idx >= 0) {
-        return prev.map((i, j) => j === idx ? { ...i, qty: i.qty + 1 } : i)
-      }
+      const key = `${product.id}-${size || ''}`
+      const idx = prev.findIndex(i => `${i.product.id}-${i.selectedSize || ''}` === key)
+      if (idx >= 0) return prev.map((i, j) => j === idx ? { ...i, qty: i.qty + 1 } : i)
       return [...prev, { product, qty: 1, selectedSize: size || product.sizes?.[0], selectedColor: color || product.colors?.[0] }]
     })
   }, [])
 
-  const removeFromCart = useCallback((id) => setCart(prev => prev.filter(i => i.product.id !== id)), [])
-  const updateQty = useCallback((id, qty) => {
-    if (qty <= 0) return removeFromCart(id)
-    setCart(prev => prev.map(i => i.product.id === id ? { ...i, qty } : i))
+  const removeFromCart = useCallback((id, size) => {
+    setCart(prev => prev.filter(i => !(i.product.id === id && (i.selectedSize || '') === (size || ''))))
+  }, [])
+
+  const updateQty = useCallback((id, size, qty) => {
+    if (qty <= 0) return removeFromCart(id, size)
+    setCart(prev => prev.map(i => (i.product.id === id && (i.selectedSize || '') === (size || '')) ? { ...i, qty } : i))
   }, [removeFromCart])
+
   const toggleWishlist = useCallback((id) => setWishlist(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]), [])
+
+  function handleOrderPlaced(data) {
+    setCheckoutOpen(false)
+    setCart([])
+    setOrderConfirmation(data)
+  }
 
   return (
     <div className="aurelle-root min-h-screen" style={{ background: C.bg, color: C.text, fontFamily: 'Georgia, serif' }}>
@@ -407,6 +535,11 @@ export default function AurelleDemo() {
         </div>
 
         <div className="flex items-center gap-3">
+          <button onClick={() => { if (wishlist.length > 0) {} }} className="relative flex h-9 w-9 items-center justify-center rounded-xl transition-all"
+            style={{ background: wishlist.length > 0 ? `${C.gold}18` : 'transparent', border: `1px solid ${wishlist.length > 0 ? C.goldDark : C.border}` }}>
+            <Heart className="h-4 w-4" style={{ color: wishlist.length > 0 ? C.gold : C.textFaint, fill: wishlist.length > 0 ? C.gold : 'none' }} />
+            {wishlist.length > 0 && <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold" style={{ background: C.gold, color: '#0a0a0a' }}>{wishlist.length}</span>}
+          </button>
           <button onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm transition-all hover:opacity-80"
             style={{ background: `${C.gold}18`, border: `1px solid ${C.goldDark}`, color: C.goldLight }}>
             <ShoppingBag className="h-4 w-4" />
@@ -422,7 +555,6 @@ export default function AurelleDemo() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {mobileMenu && (
         <div className="fixed inset-x-0 top-[65px] z-20 p-4 md:hidden" style={{ background: '#0f0f18', borderBottom: `1px solid ${C.border}` }}>
           {['All', 'Jewellery', 'Clothing', 'Fragrance', 'Accessories'].map(cat => (
@@ -489,7 +621,7 @@ export default function AurelleDemo() {
       </section>
 
       {/* PRODUCTS */}
-      <section id="aurelle-products" ref={sectionsRef} className="aurelle-section px-6 py-20 md:px-10 lg:px-16">
+      <section id="aurelle-products" className="aurelle-section px-6 py-20 md:px-10 lg:px-16">
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="mb-1 text-3xl font-bold tracking-tight" style={{ color: C.text }}>
@@ -508,11 +640,11 @@ export default function AurelleDemo() {
                 className="bg-transparent text-sm outline-none"
                 style={{ color: C.text, width: '160px' }}
               />
+              {search && <button onClick={() => setSearch('')} style={{ color: C.textFaint }}><X className="h-3.5 w-3.5" /></button>}
             </div>
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map(cat => (
-                <button key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                <button key={cat} onClick={() => setActiveCategory(cat)}
                   className="rounded-lg px-3 py-1.5 text-sm transition-all"
                   style={{
                     background: activeCategory === cat ? `${C.gold}18` : 'transparent',
@@ -525,22 +657,26 @@ export default function AurelleDemo() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map(product => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onAddToCart={addToCart}
-              onWishlist={toggleWishlist}
-              isWishlisted={wishlist.includes(product.id)}
-              onView={setViewProduct}
-            />
-          ))}
-        </div>
+        {filtered.length === 0 ? (
+          <div className="py-20 text-center" style={{ color: C.textFaint }}>No pieces found. <button onClick={() => { setSearch(''); setActiveCategory('All') }} style={{ color: C.gold }}>Clear filters</button></div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map(product => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={addToCart}
+                onWishlist={toggleWishlist}
+                isWishlisted={wishlist.includes(product.id)}
+                onView={setViewProduct}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="aurelle-section px-6 py-20 md:px-10" style={{ background: `${C.surface}` }}>
+      <section className="aurelle-section px-6 py-20 md:px-10" style={{ background: C.surface }}>
         <div className="mb-12 text-center">
           <p className="mb-3 text-[0.6875rem] uppercase tracking-[0.2em]" style={{ color: C.gold }}>From Our Clients</p>
           <h2 className="text-3xl font-bold" style={{ color: C.text }}>Words of Elegance</h2>
@@ -578,7 +714,6 @@ export default function AurelleDemo() {
         </Link>
       </section>
 
-      {/* Footer */}
       <footer className="px-8 py-10 text-center" style={{ borderTop: `1px solid ${C.border}` }}>
         <span className="text-lg font-bold tracking-[0.25em]" style={{ color: C.gold }}>AURELLE</span>
         <p className="mt-2 text-xs" style={{ color: C.textFaint }}>
@@ -588,10 +723,15 @@ export default function AurelleDemo() {
         </p>
       </footer>
 
-      {/* Cart */}
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} onRemove={removeFromCart} onQty={updateQty} />
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cart={cart}
+        onRemove={removeFromCart}
+        onQty={updateQty}
+        onCheckout={() => setCheckoutOpen(true)}
+      />
 
-      {/* Product modal */}
       {viewProduct && (
         <ProductModal
           product={viewProduct}
@@ -600,6 +740,18 @@ export default function AurelleDemo() {
           onWishlist={toggleWishlist}
           isWishlisted={wishlist.includes(viewProduct?.id)}
         />
+      )}
+
+      {checkoutOpen && (
+        <CheckoutModal
+          cart={cart}
+          onClose={() => setCheckoutOpen(false)}
+          onOrderPlaced={handleOrderPlaced}
+        />
+      )}
+
+      {orderConfirmation && (
+        <OrderConfirmation data={orderConfirmation} onClose={() => setOrderConfirmation(null)} />
       )}
     </div>
   )

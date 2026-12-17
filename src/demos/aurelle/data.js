@@ -1,3 +1,5 @@
+const U = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+
 export const BRAND = {
   name: 'AURELLE',
   tagline: 'Where Elegance Meets Desire',
@@ -21,7 +23,7 @@ export const PRODUCTS = [
     colors: ['Gold', 'Rose Gold', 'Platinum'],
     description: 'A timeless solitaire ring featuring a 1.2 carat brilliant-cut diamond set in 18k gold. Handcrafted by our master artisans in Paris.',
     features: ['1.2ct Brilliant-cut Diamond', '18k Recycled Gold', 'GIA Certified', 'Lifetime warranty'],
-    images: ['ring-1', 'ring-2'],
+    image: U('1515562141207-7a88fb7ce338'),
     inStock: true,
   },
   {
@@ -38,7 +40,7 @@ export const PRODUCTS = [
     colors: ['Midnight Black', 'Ivory', 'Deep Plum'],
     description: 'Impeccably tailored from Italian silk velour, this blazer moves with you while commanding every room.',
     features: ['100% Italian Silk Velour', 'Hand-stitched lapels', 'Fully lined', 'Dry clean only'],
-    images: ['blazer-1', 'blazer-2'],
+    image: U('1594938298603-c8148c4b4063'),
     inStock: true,
   },
   {
@@ -55,7 +57,7 @@ export const PRODUCTS = [
     colors: null,
     description: 'A rare composition of Madagascan vanilla, oud wood, and Bulgarian rose. The scent of unforgettable evenings.',
     features: ['Concentration: Eau de Parfum', 'Longevity: 12+ hours', 'Sillage: Moderate-Heavy', 'Free engraving available'],
-    images: ['parfum-1', 'parfum-2'],
+    image: U('1541643600914-78b084683702'),
     inStock: true,
   },
   {
@@ -72,7 +74,7 @@ export const PRODUCTS = [
     colors: ['Obsidian Black', 'Cognac', 'Champagne'],
     description: 'Crafted from full-grain Italian calfskin leather. Each clutch is individually numbered and comes with a certificate of authenticity.',
     features: ['Full-grain Italian calfskin', 'Gold-plated hardware', 'Suede interior', 'Dust bag included'],
-    images: ['clutch-1', 'clutch-2'],
+    image: U('1548036328-c9fa89d128fa'),
     inStock: true,
   },
   {
@@ -89,7 +91,7 @@ export const PRODUCTS = [
     colors: ['White Pearl', 'Champagne Pearl', 'Black Pearl'],
     description: 'South Sea pearls ranging 10–12mm, hand-selected for their extraordinary lustre and graduated perfectly on a strand of 18k gold.',
     features: ['South Sea Pearls 10–12mm', 'AAA Grade lustre', '18k Gold clasp', 'GIA pearl report included'],
-    images: ['necklace-1', 'necklace-2'],
+    image: U('1599643477877-530eb83abc8e'),
     inStock: true,
   },
   {
@@ -106,7 +108,7 @@ export const PRODUCTS = [
     colors: ['Camel', 'Charcoal', 'Blush'],
     description: 'Woven from Grade-A Mongolian cashmere. A masterpiece of minimalism that will outlive every trend it navigates.',
     features: ['Grade-A Mongolian Cashmere', 'Fully lined in silk', 'Button-through front', 'Dry clean only'],
-    images: ['coat-1', 'coat-2'],
+    image: U('1544923246-77307dd654cb'),
     inStock: false,
   },
 ]

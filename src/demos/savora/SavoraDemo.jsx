@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, useRef } from 'react'
+import React, { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -23,12 +23,17 @@ const C = {
 
 const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
+function ImgFallback({ src, alt, className, fallback }) {
+  const [err, setErr] = React.useState(false)
+  if (err) return <div className={className} style={{ background: fallback || `${C.amber}12` }} />
+  return <img src={src} alt={alt} className={className} onError={() => setErr(true)} />
+}
+
 function MenuCard({ item }) {
   return (
     <div className="group flex gap-5 rounded-xl p-4 transition-all" style={{ background: C.surface, border: `1px solid ${C.border}` }}>
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl"
-           style={{ background: `${C.amber}18`, border: `1px solid ${C.amber}30` }}>
-        {item.veg ? '🌿' : '🍖'}
+      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl">
+        <ImgFallback src={item.image} alt={item.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
       </div>
       <div className="flex flex-1 flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
@@ -320,8 +325,9 @@ export default function SavoraDemo() {
           {CHEFS.map(chef => (
             <div key={chef.name} className="rounded-2xl p-7" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
               <div className="mb-4 flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full text-3xl"
-                  style={{ background: `${C.amber}18`, border: `1px solid ${C.amber}30` }}>{chef.emoji}</div>
+                <div className="h-16 w-16 overflow-hidden rounded-full" style={{ border: `2px solid ${C.amber}40` }}>
+                  <ImgFallback src={chef.image} alt={chef.name} className="h-full w-full object-cover" fallback={`${C.amber}18`} />
+                </div>
                 <div>
                   <p className="font-bold" style={{ color: C.text }}>{chef.name}</p>
                   <p className="text-sm" style={{ color: C.amber }}>{chef.title}</p>

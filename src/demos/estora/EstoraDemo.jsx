@@ -1,4 +1,10 @@
-import { lazy, Suspense, useState, useEffect, useRef } from 'react'
+import React, { lazy, Suspense, useState, useEffect, useRef } from 'react'
+
+function ImgFallback({ src, alt, className }) {
+  const [err, setErr] = React.useState(false)
+  if (err) return <div className={className} style={{ background: 'linear-gradient(135deg, #1a2638, #0f1824)' }} />
+  return <img src={src} alt={alt} className={className} onError={() => setErr(true)} />
+}
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -34,15 +40,9 @@ function PropertyCard({ property, onView }) {
       style={{ background: C.surface, border: `1px solid ${C.border}` }}
       onClick={() => onView(property)}
     >
-      {/* Image placeholder */}
-      <div className="relative h-52 overflow-hidden" style={{ background: `linear-gradient(135deg, #1a2638, #0f1824)` }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.3">
-            <rect x="20" y="40" width="16" height="30" stroke={C.copper} strokeWidth="1.5" />
-            <path d="M12 48 L40 20 L68 48" stroke={C.copper} strokeWidth="1.5" />
-            <rect x="44" y="30" width="16" height="40" stroke={C.copper} strokeWidth="1.5" />
-          </svg>
-        </div>
+      <div className="relative h-52 overflow-hidden">
+        <ImgFallback src={property.image} alt={property.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,16,24,0.6), transparent)' }} />
         <div className="absolute top-3 left-3 flex gap-2">
           <span className="rounded-full px-2.5 py-1 text-xs font-semibold"
             style={{ background: property.status === 'For Sale' ? `${C.copper}22` : '#1a3a2e', color: property.status === 'For Sale' ? C.copperLight : '#6ee7b7', border: `1px solid ${property.status === 'For Sale' ? C.copperDark : '#065f46'}` }}>
@@ -109,14 +109,9 @@ function PropertyModal({ property, onClose }) {
 
         <div className="grid gap-0 md:grid-cols-5">
           {/* Visual */}
-          <div className="relative col-span-2 h-56 md:h-auto" style={{ background: `linear-gradient(135deg, #1a2638, #0d1824)` }}>
-            <div className="flex h-full items-center justify-center">
-              <svg width="100" height="100" viewBox="0 0 100 100" fill="none" opacity="0.4">
-                <rect x="25" y="50" width="20" height="40" stroke={C.copper} strokeWidth="1.5" />
-                <path d="M15 60 L50 25 L85 60" stroke={C.copper} strokeWidth="1.5" />
-                <rect x="55" y="38" width="20" height="52" stroke={C.copper} strokeWidth="1.5" />
-              </svg>
-            </div>
+          <div className="relative col-span-2 h-56 overflow-hidden md:h-auto">
+            <ImgFallback src={property.image} alt={property.name} className="h-full w-full object-cover" />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,16,24,0.5), transparent)' }} />
             <div className="absolute bottom-4 left-4 flex flex-wrap gap-1.5">
               {property.tags.map(t => (
                 <span key={t} className="rounded-full px-2 py-0.5 text-xs" style={{ background: 'rgba(0,0,0,0.6)', color: C.textMuted }}>✦ {t}</span>

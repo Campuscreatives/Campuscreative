@@ -8,6 +8,12 @@ import { BRAND, DESTINATIONS, REGIONS, CATEGORIES, HOTELS } from './data.js'
 gsap.registerPlugin(ScrollTrigger)
 const WayoraScene = lazy(() => import('./Scene.jsx'))
 
+function ImgFallback({ src, alt, className, style, fallbackStyle }) {
+  const [err, setErr] = useState(false)
+  if (err) return <div className={className} style={{ ...fallbackStyle, ...style }} />
+  return <img src={src} alt={alt} className={className} style={style} onError={() => setErr(true)} />
+}
+
 const C = {
   bg: '#030f1c',
   surface: '#071424',
@@ -31,10 +37,10 @@ function DestinationCard({ dest, onView }) {
       onClick={() => onView(dest)}>
       {/* Visual */}
       <div className="relative h-52 overflow-hidden" style={{ background: `linear-gradient(135deg, #071424, #0e1e30)` }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-6xl opacity-30 transition-transform duration-500 group-hover:scale-110">{dest.emoji}</div>
-        </div>
-        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.teal}15, ${C.sand}10)` }} />
+        {dest.image
+          ? <img src={dest.image} alt={dest.name} className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-110" />
+          : null}
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${C.bg}cc, transparent 60%)` }} />
         <div className="absolute top-3 left-3 flex gap-2">
           <span className="rounded-full px-2.5 py-1 text-xs font-semibold"
             style={{ background: `${C.teal}20`, color: C.tealLight, border: `1px solid ${C.teal}40` }}>{dest.region}</span>
@@ -106,8 +112,8 @@ function DestinationModal({ dest, onClose }) {
 
         <div className="grid gap-0 md:grid-cols-5">
           {/* Visual */}
-          <div className="relative col-span-2 h-56 md:h-auto" style={{ background: `linear-gradient(135deg, #0a1e30, #061018)` }}>
-            <div className="flex h-full items-center justify-center text-7xl opacity-40">{dest.emoji}</div>
+          <div className="relative col-span-2 h-56 md:h-auto overflow-hidden" style={{ background: `linear-gradient(135deg, #0a1e30, #061018)` }}>
+            {dest.image && <img src={dest.image} alt={dest.name} className="absolute inset-0 h-full w-full object-cover opacity-70" />}
             <div className="absolute bottom-4 left-4">
               <div className="text-xl font-bold" style={{ color: C.text }}>{dest.name}</div>
               <div className="text-sm" style={{ color: C.teal }}>{dest.country}</div>
@@ -314,8 +320,9 @@ export default function WayoraDemo() {
           {HOTELS.map(hotel => (
             <div key={hotel.id} className="flex flex-col gap-4 rounded-2xl p-5" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl text-2xl"
-                  style={{ background: `${C.teal}10` }}>{hotel.emoji}</div>
+                <ImgFallback src={hotel.image} alt={hotel.name}
+                  className="h-12 w-12 rounded-xl object-cover"
+                  fallbackStyle={{ background: `${C.teal}10` }} />
                 <div>
                   <p className="font-bold text-sm leading-tight" style={{ color: C.text }}>{hotel.name}</p>
                   <p className="text-xs flex items-center gap-0.5">

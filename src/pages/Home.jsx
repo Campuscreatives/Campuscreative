@@ -1,7 +1,7 @@
 import Experience from '../components/hero/Experience.jsx'
 import Intro from '../components/sections/Intro.jsx'
 import ServicesShowcase from '../components/sections/ServicesShowcase.jsx'
-import SoftwareProducts from '../components/sections/SoftwareProducts.jsx'
+import SeeOurWork from '../components/sections/SeeOurWork.jsx'
 import WorkShowcase from '../components/sections/WorkShowcase.jsx'
 import Process from '../components/sections/Process.jsx'
 import GlobalCoverage from '../components/sections/GlobalCoverage.jsx'
@@ -27,7 +27,7 @@ export default function Home() {
       <Experience />
       <Intro />
       <ServicesShowcase />
-      <SoftwareProducts />
+      <SeeOurWork />
       <WorkShowcase />
       <Process />
       <GlobalCoverage />

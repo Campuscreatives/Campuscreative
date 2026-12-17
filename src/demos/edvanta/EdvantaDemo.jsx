@@ -8,6 +8,12 @@ import { BRAND, COURSES, CATEGORIES, FACULTY } from './data.js'
 gsap.registerPlugin(ScrollTrigger)
 const EdvantaScene = lazy(() => import('./Scene.jsx'))
 
+function ImgFallback({ src, alt, className, style, fallbackStyle }) {
+  const [err, setErr] = useState(false)
+  if (err) return <div className={className} style={{ ...fallbackStyle, ...style }} />
+  return <img src={src} alt={alt} className={className} style={style} onError={() => setErr(true)} />
+}
+
 const C = {
   bg: '#09090f',
   surface: '#0f0f1a',
@@ -31,12 +37,10 @@ function CourseCard({ course, onView }) {
       onClick={() => onView(course)}>
       {/* Visual header */}
       <div className="relative h-40 overflow-hidden" style={{ background: `linear-gradient(135deg, #0f0f1a, #1a1a30)` }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-5xl opacity-20">
-            {course.category === 'Technology' ? '💻' : course.category === 'Business' ? '📊' : course.category === 'Design' ? '🎨' : course.category === 'Marketing' ? '📣' : '💰'}
-          </div>
-        </div>
-        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.indigo}20, ${C.amber}10)` }} />
+        {course.image
+          ? <img src={course.image} alt={course.title} className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" />
+          : null}
+        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.indigo}60, ${C.amber}20)` }} />
         {course.badge && (
           <div className="absolute top-3 left-3">
             <span className="rounded-full px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider"
@@ -274,8 +278,10 @@ export default function EdvantaDemo() {
           {FACULTY.map(f => (
             <div key={f.name} className="flex flex-col gap-4 rounded-2xl p-6" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
               <div className="flex items-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full text-3xl"
-                  style={{ background: `${C.amber}18`, border: `1px solid ${C.amber}40` }}>{f.emoji}</div>
+                <ImgFallback src={f.image} alt={f.name}
+                  className="h-14 w-14 rounded-full object-cover"
+                  style={{ border: `2px solid ${C.amber}40` }}
+                  fallbackStyle={{ background: `${C.amber}18` }} />
                 <div>
                   <p className="font-bold leading-tight text-sm" style={{ color: C.text }}>{f.name}</p>
                   <p className="text-xs" style={{ color: C.amber }}>{f.role}</p>

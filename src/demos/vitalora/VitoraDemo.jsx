@@ -8,6 +8,12 @@ import { BRAND, SERVICES, DOCTORS, TIMESLOTS_AM, TIMESLOTS_PM } from './data.js'
 gsap.registerPlugin(ScrollTrigger)
 const VitoraScene = lazy(() => import('./Scene.jsx'))
 
+function ImgFallback({ src, alt, className, style, fallbackStyle }) {
+  const [err, setErr] = useState(false)
+  if (err) return <div className={className} style={{ ...fallbackStyle, ...style }} />
+  return <img src={src} alt={alt} className={className} style={style} onError={() => setErr(true)} />
+}
+
 const C = {
   bg: '#f0f7ff',
   surface: '#ffffff',
@@ -266,8 +272,10 @@ export default function VitoraDemo() {
             <div key={doc.id} className="flex flex-col gap-4 rounded-2xl border p-5 transition-all hover:shadow-md"
               style={{ background: C.surface, borderColor: C.border }}>
               <div className="flex items-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full text-3xl"
-                  style={{ background: `${C.teal}12`, border: `2px solid ${C.tealLight}` }}>{doc.emoji}</div>
+                <ImgFallback src={doc.image} alt={doc.name}
+                  className="h-14 w-14 rounded-full object-cover"
+                  style={{ border: `2px solid ${C.tealLight}` }}
+                  fallbackStyle={{ background: `${C.teal}20` }} />
                 <div>
                   <p className="text-sm font-bold leading-tight" style={{ color: C.text }}>{doc.name}</p>
                   <p className="text-xs" style={{ color: C.teal }}>{doc.speciality}</p>

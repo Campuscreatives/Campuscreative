@@ -1,3 +1,5 @@
+const U = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+
 export const BRAND = {
   name: 'ESTORA',
   tagline: 'Find Your Perfect Space',
@@ -14,6 +16,7 @@ export const PROPERTIES = [
     description: 'A sky-high residence commanding 270° views of Bangalore. Featuring a private rooftop pool, 12-ft ceilings and curated art installations.',
     features: ['Private rooftop pool', '12ft floor-to-ceiling windows', 'Fully automated smart home', 'Dedicated concierge', 'Wine cellar'],
     furnished: 'Fully Furnished',
+    image: U('1512917774080-9991f1c4c750'),
   },
   {
     id: 2, name: 'Helix Towers – 4 BHK', type: 'Apartment', status: 'For Sale',
@@ -23,6 +26,7 @@ export const PROPERTIES = [
     description: 'An iconic tower residence with sea views from every room. Designed by Pritzker-winning architects with sustainability at its core.',
     features: ['Sea-facing balcony', 'Private gym & pool access', '24-hr concierge', 'Modular kitchen', 'Italian marble floors'],
     furnished: 'Semi Furnished',
+    image: U('1484154218962-a197022b5858'),
   },
   {
     id: 3, name: 'Cypress Grove Villa', type: 'Villa', status: 'For Sale',
@@ -32,6 +36,7 @@ export const PROPERTIES = [
     description: 'A grand gated villa on 1.2 acres of landscaped grounds. Classic European architecture with every modern comfort imaginable.',
     features: ['1.2-acre landscaped garden', 'Private pool & cabana', 'Home theatre', 'Guest cottage', 'Staff quarters'],
     furnished: 'Fully Furnished',
+    image: U('1583608205776-bfd35f0d9f83'),
   },
   {
     id: 4, name: 'Prism Loft Studio', type: 'Studio', status: 'For Rent',
@@ -41,6 +46,7 @@ export const PROPERTIES = [
     description: 'A light-flooded contemporary studio in the heart of Indiranagar. Industrial exposed concrete meets warm timber — perfect for creatives.',
     features: ['Exposed concrete + timber', 'Work-from-home nook', 'High-speed fibre internet', 'Pet friendly', 'Rooftop garden access'],
     furnished: 'Fully Furnished',
+    image: U('1502672260266-1c1ef2d93688'),
   },
   {
     id: 5, name: 'Citrine Heights – 3 BHK', type: 'Apartment', status: 'For Sale',
@@ -50,6 +56,7 @@ export const PROPERTIES = [
     description: 'Golf-course-facing residences in a master-planned township with world-class amenities. Ready to move in.',
     features: ['Golf course view', 'Olympic pool', 'International school nearby', 'Shopping promenade', 'EV charging points'],
     furnished: 'Unfurnished',
+    image: U('1613977257363-707ba9348227'),
   },
   {
     id: 6, name: 'The Foundry Loft', type: 'Apartment', status: 'For Rent',
@@ -59,6 +66,7 @@ export const PROPERTIES = [
     description: 'A converted mill heritage building with original brickwork, 20-ft ceilings and double-height windows. An address unlike any other.',
     features: ['Heritage mill conversion', '20ft ceilings', 'Original exposed brick', 'City skyline views', 'Private entrance'],
     furnished: 'Fully Furnished',
+    image: U('1486325212027-8081e485255e'),
   },
 ]
 

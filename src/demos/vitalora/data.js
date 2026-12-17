@@ -1,3 +1,5 @@
+const U = (id, w = 600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+
 export const BRAND = {
   name: 'VITALORA',
   tagline: 'Your Health, Expertly Guided',
@@ -20,9 +22,9 @@ export const DOCTORS = [
     id: 1, name: 'Dr. Ramesh Subramaniam', speciality: 'Cardiology', experience: '24 Years',
     education: 'MBBS, MD (Cardiology), FACC — AIIMS Delhi, Johns Hopkins Hospital',
     rating: 4.9, reviews: 312, nextSlot: 'Today 3:30 PM',
-    bio: 'India\'s foremost interventional cardiologist. Pioneer of robotic cardiac surgery at the National Heart Institute. Published 80+ research papers.',
+    bio: "India's foremost interventional cardiologist. Pioneer of robotic cardiac surgery at the National Heart Institute. Published 80+ research papers.",
     languages: ['Tamil', 'English', 'Hindi'],
-    emoji: '👨‍⚕️',
+    image: U('1612349317150-e413f6a5b16d'),
   },
   {
     id: 2, name: 'Dr. Anita Krishnan', speciality: 'Neurology', experience: '18 Years',
@@ -30,7 +32,7 @@ export const DOCTORS = [
     rating: 4.8, reviews: 198, nextSlot: 'Tomorrow 10:00 AM',
     bio: 'Leading neurologist specialising in stroke management and epilepsy. Director of the Vitalora Neuroscience Centre.',
     languages: ['Tamil', 'English'],
-    emoji: '👩‍⚕️',
+    image: U('1559839734-2b71ea197ec2'),
   },
   {
     id: 3, name: 'Dr. Vikram Patel', speciality: 'Orthopaedics', experience: '20 Years',
@@ -38,7 +40,7 @@ export const DOCTORS = [
     rating: 4.9, reviews: 256, nextSlot: 'Today 5:00 PM',
     bio: 'Renowned joint replacement and spine surgeon. First in Tamil Nadu to perform robotic knee replacement surgery.',
     languages: ['Tamil', 'English', 'Gujarati'],
-    emoji: '👨‍⚕️',
+    image: U('1622253692010-333f2da6031d'),
   },
   {
     id: 4, name: 'Dr. Preethi Nair', speciality: 'Dermatology', experience: '12 Years',
@@ -46,7 +48,7 @@ export const DOCTORS = [
     rating: 4.7, reviews: 445, nextSlot: 'Today 2:00 PM',
     bio: 'Award-winning dermatologist combining advanced clinical dermatology with the latest aesthetic treatments.',
     languages: ['Tamil', 'English', 'Malayalam'],
-    emoji: '👩‍⚕️',
+    image: U('1573496799652-408c2ac9fe98'),
   },
 ]
 
