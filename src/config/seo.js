@@ -110,7 +110,7 @@ export function websiteSchema() {
     url: SITE_URL,
     name: SITE.name,
     publisher: { '@id': `${SITE_URL}/#organization` },
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -162,7 +162,7 @@ export function articleSchema(post) {
     image: absoluteUrl(post.image || SITE.ogImage),
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': absoluteUrl(`/blog/${post.slug}`),

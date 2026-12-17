@@ -14,16 +14,6 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-brand-900 text-brand-100">
-      {/* Subtle grid texture so the dark block is not flat */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-        }}
-        aria-hidden="true"
-      />
       <div
         className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-brand-700/40 blur-3xl"
         aria-hidden="true"

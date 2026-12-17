@@ -50,7 +50,7 @@ export const SITE = {
   ogImage: '/og-cover.png',
   ogImageAlt:
     'CampusCreatives, website development and SEO services for businesses in Coimbatore and worldwide',
-  locale: 'en_IN',
+  locale: 'en',
   founded: '2024',
   founderExperience: 'One year of MERN Stack development experience',
 }

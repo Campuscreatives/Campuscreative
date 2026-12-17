@@ -24,15 +24,6 @@ export default function NotFound() {
     <PageTransition>
       <section className="relative overflow-hidden bg-brand-900">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-          }}
-          aria-hidden="true"
-        />
-        <div
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-700/40 blur-3xl"
           aria-hidden="true"
         />

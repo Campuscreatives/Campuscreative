@@ -19,16 +19,6 @@ export default function TechStack() {
 
   return (
     <Section tone="night" padding="md" id="stack" className="relative overflow-hidden">
-      {/* Light and texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.09]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-        aria-hidden="true"
-      />
       <div
         className="pointer-events-none absolute -left-24 top-0 h-[26rem] w-[26rem] rounded-full bg-brand-700/25 blur-[120px]"
         aria-hidden="true"

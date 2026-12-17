@@ -8,7 +8,7 @@ import PageTransition from '../components/layout/PageTransition.jsx'
 import { useSeo } from '../hooks/useSeo.js'
 import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react'
 
-gsap.registerPlugin(ScrollTrigger)
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
 /* ---- Brand preview thumbnails ---- */
 

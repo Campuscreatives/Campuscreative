@@ -46,9 +46,14 @@ const urls = [
     priority: '0.7',
   })),
   { loc: '/contact', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/demo/api', changefreq: 'monthly', priority: '0.7' },
-  { loc: '/demo/crm', changefreq: 'monthly', priority: '0.7' },
-  { loc: '/demo/hrm', changefreq: 'monthly', priority: '0.7' },
+  // Demo showcase and brand demo websites
+  { loc: '/demos', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/demos/aurelle', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/demos/savora', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/demos/estora', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/demos/vitalora', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/demos/edvanta', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/demos/wayora', changefreq: 'monthly', priority: '0.6' },
   { loc: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
   { loc: '/terms-and-conditions', changefreq: 'yearly', priority: '0.3' },
 ]

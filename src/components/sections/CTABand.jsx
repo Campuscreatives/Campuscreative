@@ -28,16 +28,6 @@ export default function CTABand({
         }}
         aria-hidden="true"
       />
-      {/* Dot texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, #93c4e8 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
-        aria-hidden="true"
-      />
       <div
         className="pointer-events-none absolute -left-24 top-0 h-[500px] w-[500px] rounded-full bg-brand-700/35 blur-[120px]"
         aria-hidden="true"
