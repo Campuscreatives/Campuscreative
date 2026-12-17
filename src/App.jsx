@@ -19,12 +19,21 @@ const Contact = lazy(() => import('./pages/Contact.jsx'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'))
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const Demos = lazy(() => import('./pages/Demos.jsx'))
 
 // The product demos. They sit outside the site layout on purpose: each one
 // opens as a full-screen application rather than as a page of the website.
 const ApiDemo = lazy(() => import('./demos/api/ApiDemo.jsx'))
 const CrmDemo = lazy(() => import('./demos/crm/CrmDemo.jsx'))
 const HrmDemo = lazy(() => import('./demos/hrm/HrmDemo.jsx'))
+
+// Brand website demos — six original demo websites, each a full-screen app.
+const AurelleDemo = lazy(() => import('./demos/aurelle/AurelleDemo.jsx'))
+const SavoraDemo = lazy(() => import('./demos/savora/SavoraDemo.jsx'))
+const EstoraDemo = lazy(() => import('./demos/estora/EstoraDemo.jsx'))
+const VitoraDemo = lazy(() => import('./demos/vitalora/VitoraDemo.jsx'))
+const EdvantaDemo = lazy(() => import('./demos/edvanta/EdvantaDemo.jsx'))
+const WayoraDemo = lazy(() => import('./demos/wayora/WayoraDemo.jsx'))
 
 function RouteFallback() {
   return (
@@ -57,15 +66,24 @@ export default function App() {
             <Route path="contact" element={<Contact />} />
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
             <Route path="terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="demos" element={<Demos />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 
           {/* The product demos. Outside the site layout on purpose: each one
-              opens as a full-screen application rather than a page of the
+              opens as a full-screen application rather than as a page of the
               website, with its own sidebar and its own navigation. */}
           <Route path="demo/api" element={<ApiDemo />} />
           <Route path="demo/crm" element={<CrmDemo />} />
           <Route path="demo/hrm" element={<HrmDemo />} />
+
+          {/* Brand website demos — full-screen, outside the site layout. */}
+          <Route path="demos/aurelle" element={<AurelleDemo />} />
+          <Route path="demos/savora" element={<SavoraDemo />} />
+          <Route path="demos/estora" element={<EstoraDemo />} />
+          <Route path="demos/vitalora" element={<VitoraDemo />} />
+          <Route path="demos/edvanta" element={<EdvantaDemo />} />
+          <Route path="demos/wayora" element={<WayoraDemo />} />
         </Routes>
       </Suspense>
     </>

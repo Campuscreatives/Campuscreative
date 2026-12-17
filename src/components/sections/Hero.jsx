@@ -62,14 +62,10 @@ export default function Hero({ stage3d = false }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {/* ---- Light and texture ---- */}
+      {/* ---- Ambient glow ---- */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.13]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+        style={{ background: 'radial-gradient(ellipse 80% 50% at 60% 0%, rgb(36 91 145 / 0.18), transparent)' }}
         aria-hidden="true"
       />
       <div

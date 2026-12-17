@@ -20,7 +20,13 @@ export default function PageHero({
 
   return (
     <section className={`relative overflow-hidden bg-brand-900 ${className}`}>
-      {backdrop ?? <div className="floor-grid" aria-hidden="true" />}
+      {backdrop ?? (
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse 70% 60% at 30% 0%, rgb(36 91 145 / 0.22), transparent)' }}
+          aria-hidden="true"
+        />
+      )}
 
       <Container className="relative">
         {aside ? (
