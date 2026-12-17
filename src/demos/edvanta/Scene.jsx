@@ -3,6 +3,8 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function ParticleGlobe() {
   const mesh = useRef(null)
   const count = 1200
@@ -27,7 +29,7 @@ function ParticleGlobe() {
   }, [])
 
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     mesh.current.rotation.y = state.clock.elapsedTime * 0.12
     mesh.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.08) * 0.1
   })
@@ -66,7 +68,7 @@ function ConnectionLines() {
   }, [])
 
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     mesh.current.rotation.y = state.clock.elapsedTime * 0.12
     mesh.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.08) * 0.1
   })

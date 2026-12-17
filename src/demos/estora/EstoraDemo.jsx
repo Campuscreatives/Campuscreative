@@ -8,8 +8,9 @@ function ImgFallback({ src, alt, className }) {
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Search, BedDouble, Bath, Car, MapPin, Maximize2, Menu, X, ArrowUpRight, ChevronRight, Check, Building2, Home } from 'lucide-react'
+import { Search, BedDouble, Bath, Car, MapPin, Maximize2, Menu, X, ArrowUpRight, ChevronRight, Check, Building2, Home, Loader2 } from 'lucide-react'
 import { PROPERTIES, PROPERTY_TYPES, STATUS_TYPES, CITIES, BRAND } from './data.js'
+import { bookDemo } from '../shared/bookDemo.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const EstoraScene = lazy(() => import('./Scene.jsx'))
@@ -90,11 +91,17 @@ function PropertyModal({ property, onClose }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [enquiryId, setEnquiryId] = useState('')
+  const [loading, setLoading] = useState(false)
 
   if (!property) return null
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    setLoading(true)
+    const result = await bookDemo('enquiry', { name: formData.name, email: formData.email, phone: formData.phone, property: property.name })
+    setLoading(false)
+    setEnquiryId(result.id)
     setSubmitted(true)
   }
 
@@ -181,8 +188,8 @@ function PropertyModal({ property, onClose }) {
                 className="rounded-xl px-4 py-2.5 text-sm outline-none" style={{ background: '#0b1018', border: `1px solid ${C.border}`, color: C.text }} />
               <input value={formData.phone} onChange={e => setFormData(f => ({ ...f, phone: e.target.value }))} placeholder="Phone (optional)"
                 className="rounded-xl px-4 py-2.5 text-sm outline-none" style={{ background: '#0b1018', border: `1px solid ${C.border}`, color: C.text }} />
-              <button type="submit" className="rounded-xl py-2.5 text-sm font-semibold hover:opacity-90" style={{ background: C.copper, color: '#0a0a0a' }}>
-                Submit Enquiry
+              <button type="submit" disabled={loading} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold hover:opacity-90 disabled:opacity-60" style={{ background: C.copper, color: '#0a0a0a' }}>
+                {loading ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />Sending…</> : 'Submit Enquiry'}
               </button>
             </form>
           </div>
@@ -192,7 +199,8 @@ function PropertyModal({ property, onClose }) {
           <div className="border-t p-6 text-center" style={{ borderColor: C.border }}>
             <Check className="mx-auto mb-2 h-8 w-8" style={{ color: '#6ee7b7' }} />
             <p className="font-semibold" style={{ color: C.text }}>Enquiry submitted!</p>
-            <p className="text-xs mt-1" style={{ color: C.textFaint }}>This is a demo — no real contact is made.</p>
+            {enquiryId && <p className="mt-1 font-mono text-xs font-bold tracking-widest" style={{ color: C.copper }}>#{enquiryId}</p>}
+            <p className="text-xs mt-1" style={{ color: C.textFaint }}>Demo only — no real contact was made.</p>
           </div>
         )}
       </div>

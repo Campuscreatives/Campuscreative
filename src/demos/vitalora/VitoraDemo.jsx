@@ -2,8 +2,9 @@ import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Phone, MapPin, Clock, Menu, X, Star, ChevronRight, ArrowUpRight, Check, Calendar } from 'lucide-react'
+import { Phone, MapPin, Clock, Menu, X, Star, ChevronRight, ArrowUpRight, Check, Calendar, Loader2 } from 'lucide-react'
 import { BRAND, SERVICES, DOCTORS, TIMESLOTS_AM, TIMESLOTS_PM } from './data.js'
+import { bookDemo } from '../shared/bookDemo.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const VitoraScene = lazy(() => import('./Scene.jsx'))
@@ -32,12 +33,19 @@ function AppointmentModal({ doctor, onClose }) {
   const [step, setStep] = useState(1)
   const [form, setForm] = useState({ name: '', email: '', phone: '', date: '', time: '', reason: '' })
   const [confirmed, setConfirmed] = useState(false)
+  const [confirmId, setConfirmId] = useState('')
+  const [loading, setLoading] = useState(false)
 
   if (!doctor) return null
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (step === 1) { setStep(2); return }
+    if (!form.time) return
+    setLoading(true)
+    const result = await bookDemo('appointment', { name: form.name, email: form.email, phone: form.phone, date: form.date, time: form.time, doctor: doctor.name })
+    setLoading(false)
+    setConfirmId(result.id)
     setConfirmed(true)
   }
 
@@ -123,8 +131,10 @@ function AppointmentModal({ doctor, onClose }) {
                     ))}
                   </div>
                 </div>
-                <button type="submit" disabled={!form.time} className="w-full rounded-xl py-3 text-sm font-bold text-white hover:opacity-90 disabled:opacity-40"
-                  style={{ background: C.teal }}>Confirm Appointment</button>
+                <button type="submit" disabled={!form.time || loading} className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white hover:opacity-90 disabled:opacity-40"
+                  style={{ background: C.teal }}>
+                  {loading ? <><Loader2 className="h-4 w-4 animate-spin" />Processing…</> : 'Confirm Appointment'}
+                </button>
               </div>
             )}
           </form>
@@ -134,8 +144,9 @@ function AppointmentModal({ doctor, onClose }) {
               <Check className="h-8 w-8" style={{ color: C.teal }} />
             </div>
             <h3 className="mb-2 text-lg font-bold" style={{ color: C.text }}>Appointment Booked!</h3>
-            <p className="mb-1 text-sm" style={{ color: C.textMuted }}>{doctor.name} on {form.date} at {form.time}</p>
-            <p className="text-xs" style={{ color: C.textFaint }}>This is a demo — no real appointment was made.</p>
+            <p className="mb-1 text-sm" style={{ color: C.textMuted }}>{doctor.name} · {form.date} at {form.time}</p>
+            {confirmId && <p className="mb-1 font-mono text-xs font-bold tracking-widest" style={{ color: C.teal }}>#{confirmId}</p>}
+            <p className="text-xs" style={{ color: C.textFaint }}>Demo only — no real appointment or payment was processed.</p>
             <button onClick={onClose} className="mt-5 rounded-xl px-6 py-2 text-sm font-semibold text-white hover:opacity-90" style={{ background: C.teal }}>Close</button>
           </div>
         )}

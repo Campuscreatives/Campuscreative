@@ -3,10 +3,12 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, MeshDistortMaterial, Environment, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function GoldOrb() {
   const mesh = useRef(null)
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     mesh.current.rotation.y = state.clock.elapsedTime * 0.18
     mesh.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.12) * 0.15
   })
@@ -30,7 +32,7 @@ function GoldOrb() {
 function RingGeometry() {
   const mesh = useRef(null)
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     mesh.current.rotation.x = state.clock.elapsedTime * 0.22
     mesh.current.rotation.z = state.clock.elapsedTime * 0.14
   })

@@ -3,10 +3,12 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, Environment, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function WineGlass() {
   const group = useRef(null)
   useFrame((state) => {
-    if (!group.current) return
+    if (!group.current || REDUCED) return
     group.current.rotation.y = state.clock.elapsedTime * 0.12
     group.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.08
   })
@@ -37,7 +39,7 @@ function WineGlass() {
 function FloatingPlate() {
   const mesh = useRef(null)
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     mesh.current.rotation.z = state.clock.elapsedTime * 0.08
   })
 
@@ -69,7 +71,7 @@ function SteamParticles() {
 
   const ref = useRef(null)
   useFrame((state) => {
-    if (!ref.current) return
+    if (!ref.current || REDUCED) return
     ref.current.children.forEach((mesh, i) => {
       mesh.position.y += positions[i].speed * 0.003
       mesh.material.opacity = Math.max(0, 1 - (mesh.position.y / 2))

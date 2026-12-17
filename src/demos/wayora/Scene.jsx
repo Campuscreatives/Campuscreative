@@ -3,12 +3,14 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function Earth() {
   const earthRef = useRef(null)
   const atmosphereRef = useRef(null)
 
   useFrame((state) => {
-    if (!earthRef.current) return
+    if (!earthRef.current || REDUCED) return
     earthRef.current.rotation.y = state.clock.elapsedTime * 0.08
     if (atmosphereRef.current) {
       atmosphereRef.current.rotation.y = state.clock.elapsedTime * 0.06
@@ -47,7 +49,7 @@ function DestinationPins() {
 
   const group = useRef(null)
   useFrame((state) => {
-    if (!group.current) return
+    if (!group.current || REDUCED) return
     group.current.rotation.y = state.clock.elapsedTime * 0.08
   })
 

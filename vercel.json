@@ -7,6 +7,42 @@
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "aurelle.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/aurelle",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "savora.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/savora",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "estora.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/estora",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "vitalora.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/vitalora",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "edvanta.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/edvanta",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "wayora.campuscreatives.in" }],
+      "destination": "https://campuscreatives.in/demos/wayora",
+      "permanent": false
+    },
+    {
       "source": "/services/business-website-development",
       "destination": "/services/website-development",
       "permanent": true

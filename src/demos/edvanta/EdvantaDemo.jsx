@@ -2,8 +2,9 @@ import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Star, Users, Clock, Award, ArrowUpRight, ChevronRight, Menu, X, BookOpen, Check } from 'lucide-react'
+import { Star, Users, Clock, Award, ArrowUpRight, ChevronRight, Menu, X, BookOpen, Check, Loader2 } from 'lucide-react'
 import { BRAND, COURSES, CATEGORIES, FACULTY } from './data.js'
+import { bookDemo } from '../shared/bookDemo.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const EdvantaScene = lazy(() => import('./Scene.jsx'))
@@ -94,8 +95,20 @@ function CourseCard({ course, onView }) {
 }
 
 function CourseModal({ course, onClose }) {
+  const [form, setForm] = useState({ name: '', email: '', phone: '' })
   const [enrolled, setEnrolled] = useState(false)
+  const [enrollId, setEnrollId] = useState('')
+  const [loading, setLoading] = useState(false)
   if (!course) return null
+
+  async function handleEnrol(e) {
+    e.preventDefault()
+    setLoading(true)
+    const result = await bookDemo('enrolment', { name: form.name, email: form.email, phone: form.phone, course: course.title })
+    setLoading(false)
+    setEnrollId(result.id)
+    setEnrolled(true)
+  }
 
   return (
     <>
@@ -138,17 +151,42 @@ function CourseModal({ course, onClose }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-5" style={{ borderTop: `1px solid ${C.border}` }}>
-            <div>
-              <div className="text-2xl font-bold" style={{ color: C.amber }}>{fmt(course.price)}</div>
-              {course.originalPrice && <div className="text-sm line-through" style={{ color: C.textFaint }}>{fmt(course.originalPrice)}</div>}
+          <div className="pt-5" style={{ borderTop: `1px solid ${C.border}` }}>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <div className="text-2xl font-bold" style={{ color: C.amber }}>{fmt(course.price)}</div>
+                {course.originalPrice && <div className="text-sm line-through" style={{ color: C.textFaint }}>{fmt(course.originalPrice)}</div>}
+              </div>
             </div>
-            <button
-              onClick={() => { setEnrolled(true); setTimeout(() => { setEnrolled(false); onClose() }, 2500) }}
-              className="flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-bold text-black hover:opacity-90"
-              style={{ background: enrolled ? '#16a34a' : C.amber, color: enrolled ? '#fff' : '#0a0a0a' }}>
-              {enrolled ? <><Check className="h-4 w-4" /> Enrolled! (Demo)</> : 'Enrol Now'}
-            </button>
+            {!enrolled ? (
+              <form onSubmit={handleEnrol} className="flex flex-col gap-3">
+                <p className="text-sm font-semibold" style={{ color: C.text }}>Enrol in this course</p>
+                <div className="grid grid-cols-2 gap-3">
+                  <input required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Your name"
+                    className="rounded-xl px-3 py-2.5 text-sm outline-none col-span-2"
+                    style={{ background: '#09090f', border: `1px solid ${C.border}`, color: C.text }} />
+                  <input required type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="Email address"
+                    className="rounded-xl px-3 py-2.5 text-sm outline-none"
+                    style={{ background: '#09090f', border: `1px solid ${C.border}`, color: C.text }} />
+                  <input required value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Phone number"
+                    className="rounded-xl px-3 py-2.5 text-sm outline-none"
+                    style={{ background: '#09090f', border: `1px solid ${C.border}`, color: C.text }} />
+                </div>
+                <button type="submit" disabled={loading} className="flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold hover:opacity-90 disabled:opacity-60"
+                  style={{ background: C.amber, color: '#0a0a0a' }}>
+                  {loading ? <><Loader2 className="h-4 w-4 animate-spin" />Processing…</> : 'Enrol Now'}
+                </button>
+              </form>
+            ) : (
+              <div className="rounded-2xl p-5 text-center" style={{ background: '#09090f', border: `1px solid #16a34a40` }}>
+                <Check className="mx-auto mb-2 h-8 w-8" style={{ color: '#4ade80' }} />
+                <p className="font-bold" style={{ color: C.text }}>Enrolled successfully!</p>
+                {enrollId && <p className="mt-1 font-mono text-xs tracking-widest" style={{ color: C.amber }}>#{enrollId}</p>}
+                <p className="mt-2 text-xs" style={{ color: C.textFaint }}>Demo only — no real payment was processed.</p>
+                <button onClick={onClose} className="mt-3 rounded-xl px-5 py-2 text-sm font-semibold"
+                  style={{ background: C.amber, color: '#0a0a0a' }}>Close</button>
+              </div>
+            )}
           </div>
         </div>
       </div>

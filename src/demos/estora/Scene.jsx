@@ -3,10 +3,12 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Box, Edges, Environment, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function Building({ position, height, width, delay = 0 }) {
   const mesh = useRef(null)
   useFrame((state) => {
-    if (!mesh.current) return
+    if (!mesh.current || REDUCED) return
     const t = (state.clock.elapsedTime + delay) * 0.5
     mesh.current.position.y = position[1] + Math.sin(t * 0.4) * 0.03
   })

@@ -2,8 +2,9 @@ import React, { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Clock, MapPin, Phone, Menu as MenuIcon, X, ChevronRight, Star, ArrowUpRight, Check } from 'lucide-react'
+import { Clock, MapPin, Phone, Menu as MenuIcon, X, ChevronRight, Star, ArrowUpRight, Check, Loader2 } from 'lucide-react'
 import { BRAND, MENU, CHEFS, TIMESLOTS } from './data.js'
+import { bookDemo } from '../shared/bookDemo.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const SavoraScene = lazy(() => import('./Scene.jsx'))
@@ -52,11 +53,16 @@ function MenuCard({ item }) {
 function ReservationForm({ onClose, onSuccess }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', date: '', time: '', guests: '2', occasion: '' })
   const [step, setStep] = useState(1)
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (step < 2) { setStep(2); return }
-    onSuccess(form)
+    if (!form.time) return
+    setLoading(true)
+    const result = await bookDemo('reservation', { name: form.name, email: form.email, phone: form.phone, date: form.date, time: form.time, guests: form.guests })
+    setLoading(false)
+    onSuccess({ ...form, id: result.id })
   }
 
   return (
@@ -142,9 +148,9 @@ function ReservationForm({ onClose, onSuccess }) {
               <div className="rounded-xl p-4 text-sm" style={{ background: '#0f0a07', border: `1px solid ${C.border}` }}>
                 <p style={{ color: C.textMuted }}>Confirming for: <span style={{ color: C.text }}>{form.name}</span> · {form.guests} guests · {form.time || 'No time selected'}</p>
               </div>
-              <button type="submit" disabled={!form.time} className="w-full rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 disabled:opacity-40"
+              <button type="submit" disabled={!form.time || loading} className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 disabled:opacity-40"
                 style={{ background: C.amber, color: '#0a0a0a' }}>
-                Confirm Reservation
+                {loading ? <><Loader2 className="h-4 w-4 animate-spin" />Processing…</> : 'Confirm Reservation'}
               </button>
             </div>
           )}
@@ -164,14 +170,15 @@ function ConfirmationScreen({ data, onDone }) {
           </div>
         </div>
         <h2 className="mb-2 text-xl font-bold" style={{ color: C.text }}>Reservation Confirmed</h2>
-        <p className="mb-5 text-sm" style={{ color: C.textMuted }}>We look forward to welcoming you, {data.name}.</p>
+        <p className="mb-1 text-sm" style={{ color: C.textMuted }}>We look forward to welcoming you, {data.name}.</p>
+        <p className="mb-5 font-mono text-xs font-bold tracking-widest" style={{ color: C.amber }}>#{data.id}</p>
         <div className="mb-6 rounded-xl p-4 text-left text-sm" style={{ background: '#0f0a07', border: `1px solid ${C.border}` }}>
           <div className="flex justify-between py-1"><span style={{ color: C.textFaint }}>Date</span><span style={{ color: C.text }}>{data.date}</span></div>
           <div className="flex justify-between py-1"><span style={{ color: C.textFaint }}>Time</span><span style={{ color: C.text }}>{data.time}</span></div>
           <div className="flex justify-between py-1"><span style={{ color: C.textFaint }}>Guests</span><span style={{ color: C.text }}>{data.guests}</span></div>
           {data.occasion && <div className="flex justify-between py-1"><span style={{ color: C.textFaint }}>Occasion</span><span style={{ color: C.text }}>{data.occasion}</span></div>}
         </div>
-        <p className="mb-4 text-xs" style={{ color: C.textFaint }}>This is a demo — no real reservation was made.</p>
+        <p className="mb-4 text-xs" style={{ color: C.textFaint }}>Demo only — no real reservation or payment was processed.</p>
         <button onClick={onDone} className="w-full rounded-xl py-2.5 text-sm font-semibold"
           style={{ background: C.amber, color: '#0a0a0a' }}>Close</button>
       </div>

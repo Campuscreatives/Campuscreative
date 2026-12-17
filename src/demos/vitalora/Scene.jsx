@@ -3,6 +3,8 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function DNAHelix() {
   const group = useRef(null)
   const count = 20
@@ -20,7 +22,7 @@ function DNAHelix() {
   }, [])
 
   useFrame((state) => {
-    if (!group.current) return
+    if (!group.current || REDUCED) return
     group.current.rotation.y = state.clock.elapsedTime * 0.2
   })
 
@@ -54,6 +56,7 @@ function DNAHelix() {
 function PulsingRings() {
   const rings = useRef([])
   useFrame((state) => {
+    if (REDUCED) return
     rings.current.forEach((ring, i) => {
       if (!ring) return
       const scale = 1 + Math.sin(state.clock.elapsedTime * 1.2 + i * 1.2) * 0.15

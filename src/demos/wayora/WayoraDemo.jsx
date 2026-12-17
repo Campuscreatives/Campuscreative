@@ -2,8 +2,9 @@ import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Star, Calendar, Users, MapPin, ArrowUpRight, ChevronRight, Menu, X, Search, Check, Globe, Compass } from 'lucide-react'
+import { Star, Calendar, Users, MapPin, ArrowUpRight, ChevronRight, Menu, X, Search, Check, Globe, Compass, Loader2 } from 'lucide-react'
 import { BRAND, DESTINATIONS, REGIONS, CATEGORIES, HOTELS } from './data.js'
+import { bookDemo } from '../shared/bookDemo.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const WayoraScene = lazy(() => import('./Scene.jsx'))
@@ -91,13 +92,19 @@ function DestinationCard({ dest, onView }) {
 }
 
 function DestinationModal({ dest, onClose }) {
-  const [form, setForm] = useState({ name: '', email: '', date: '', guests: '2', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', date: '', guests: '2 Guests', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [bookingId, setBookingId] = useState('')
+  const [loading, setLoading] = useState(false)
 
   if (!dest) return null
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    setLoading(true)
+    const result = await bookDemo('booking', { name: form.name, email: form.email, date: form.date, guests: form.guests, destination: dest.name })
+    setLoading(false)
+    setBookingId(result.id)
     setSubmitted(true)
   }
 
@@ -162,17 +169,20 @@ function DestinationModal({ dest, onClose }) {
                     <div className="text-xs" style={{ color: C.textFaint }}>Starting from</div>
                     <div className="text-xl font-bold" style={{ color: C.sand }}>{fmt(dest.price)}</div>
                   </div>
-                  <button type="submit" className="rounded-xl px-6 py-2.5 text-sm font-bold hover:opacity-90"
-                    style={{ background: C.teal, color: '#030f1c' }}>Send Enquiry</button>
+                  <button type="submit" disabled={loading} className="flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold hover:opacity-90 disabled:opacity-60"
+                    style={{ background: C.teal, color: '#030f1c' }}>
+                    {loading ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />Processing…</> : 'Send Enquiry'}
+                  </button>
                 </div>
               </form>
             ) : (
-              <div className="flex flex-col items-center gap-3 py-4">
+              <div className="flex flex-col items-center gap-3 py-4 text-center">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: `${C.teal}20` }}>
                   <Check className="h-6 w-6" style={{ color: C.teal }} />
                 </div>
                 <p className="font-semibold" style={{ color: C.text }}>Enquiry sent!</p>
-                <p className="text-xs" style={{ color: C.textFaint }}>This is a demo — no real booking is made.</p>
+                {bookingId && <p className="font-mono text-xs font-bold tracking-widest" style={{ color: C.sand }}>#{bookingId}</p>}
+                <p className="text-xs" style={{ color: C.textFaint }}>Demo only — no real booking or payment was processed.</p>
                 <button onClick={onClose} className="rounded-xl px-5 py-2 text-sm font-semibold"
                   style={{ background: C.teal, color: '#030f1c' }}>Close</button>
               </div>
