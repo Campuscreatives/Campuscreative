@@ -32,6 +32,8 @@
   --color-ink-soft: #4d5f75;
   --color-ink-faint: #62748a;
   --color-night: #070f1c;
+  --color-surface-dark: #0c1829;
+  --color-surface-deeper: #091221;
 
   /* ---- Semantic accents (used sparingly) ---- */
   --color-success: #12704f;
@@ -56,7 +58,8 @@
   /* ---- Elevation ---- */
   --shadow-soft: 0 1px 2px rgb(16 44 80 / 0.04), 0 10px 30px -18px rgb(16 44 80 / 0.28);
   --shadow-lift: 0 2px 4px rgb(16 44 80 / 0.04), 0 22px 48px -24px rgb(16 44 80 / 0.38);
-  --shadow-glow: 0 18px 40px -20px rgb(36 91 145 / 0.55);
+  --shadow-glow: 0 0 0 1px rgb(36 91 145 / 0.2), 0 18px 40px -20px rgb(36 91 145 / 0.65);
+  --shadow-glow-strong: 0 0 60px -10px rgb(36 91 145 / 0.5);
   /* Hardware shadows for the device mockups. */
   --shadow-device: 0 2px 6px rgb(7 15 28 / 0.14), 0 40px 80px -32px rgb(7 15 28 / 0.5);
   --shadow-device-deep: 0 4px 12px rgb(7 15 28 / 0.2), 0 80px 140px -50px rgb(7 15 28 / 0.7);
@@ -67,6 +70,8 @@
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-marquee: marquee 38s linear infinite;
   --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-counter-up: counter-up 0.6s ease-out forwards;
 }
 
 /* ==========================================================================
@@ -124,7 +129,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Lenis controls smooth scroll — native smooth causes double-smoothing */
+    scroll-behavior: auto;
     scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
   }
@@ -208,19 +214,50 @@
     color: var(--color-brand-700);
   }
 
-  /* Gradient text used sparingly on hero + section headings */
+  /* Gradient text — dark variant (on light bg) */
   .text-gradient {
-    background-image: linear-gradient(120deg, #102c50 0%, #245b91 55%, #65a9dd 100%);
+    background-image: linear-gradient(120deg, #102c50 0%, #245b91 50%, #65a9dd 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  .grid-texture {
-    background-image:
-      linear-gradient(to right, rgb(16 44 80 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(16 44 80 / 0.045) 1px, transparent 1px);
-    background-size: 56px 56px;
+  /* Electric gradient — on dark backgrounds */
+  .text-gradient-light {
+    background-image: linear-gradient(120deg, #93c4e8 0%, #65a9dd 45%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Eyebrow label for use on dark backgrounds */
+  .eyebrow-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand-400);
+  }
+
+  /* Glass surface — light panels on dark sections */
+  .surface-glass {
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Deeper glass for featured / highlighted panels */
+  .surface-glass-featured {
+    background: rgb(36 91 145 / 0.12);
+    border: 1px solid rgb(100 169 221 / 0.2);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-glow);
   }
 
   /* A select with a drawn chevron.

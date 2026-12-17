@@ -84,8 +84,59 @@ function buildWorld(invalidate) {
     world.add(shadow)
   })
 
-  world.add(...devices, stats, kit, mark)
-  return { world, floaters, mark }
+  // Abstract background geometries — wireframe/metallic shapes that float
+  // behind the main scene for visual depth.
+  const icoMat = new THREE.MeshStandardMaterial({
+    color: '#245b91',
+    emissive: '#102c50',
+    emissiveIntensity: 0.5,
+    roughness: 0.15,
+    metalness: 0.9,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.65,
+  })
+  const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85, 0), icoMat)
+  ico.position.set(5.8, 2.0, -2.8)
+  ico.userData.home = ico.position.clone()
+  ico.userData.rotSpeed = { x: 0.19, y: 0.13 }
+
+  const torusMat = new THREE.MeshStandardMaterial({
+    color: '#3e80b8',
+    emissive: '#1d4b7c',
+    emissiveIntensity: 0.4,
+    roughness: 0.2,
+    metalness: 0.95,
+    transparent: true,
+    opacity: 0.7,
+  })
+  const torus = new THREE.Mesh(new THREE.TorusKnotGeometry(0.5, 0.13, 80, 16), torusMat)
+  torus.position.set(-5.2, 1.6, -2.2)
+  torus.userData.home = torus.position.clone()
+  torus.userData.rotSpeed = { x: 0.11, y: 0.17 }
+
+  const octMat = new THREE.MeshStandardMaterial({
+    color: '#65a9dd',
+    emissive: '#245b91',
+    emissiveIntensity: 0.3,
+    roughness: 0.08,
+    metalness: 1.0,
+    transparent: true,
+    opacity: 0.55,
+    wireframe: true,
+  })
+  const oct = new THREE.Mesh(new THREE.OctahedronGeometry(0.7), octMat)
+  oct.position.set(0.8, 4.2, -3.8)
+  oct.userData.home = oct.position.clone()
+  oct.userData.rotSpeed = { x: 0.08, y: 0.22 }
+
+  const abstracts = [ico, torus, oct]
+  abstracts.forEach((obj) => {
+    obj.userData.home = obj.position.clone()
+  })
+
+  world.add(...devices, stats, kit, mark, ico, torus, oct)
+  return { world, floaters, mark, abstracts }
 }
 
 /** Slow dust with a soft focus, standing in for lens depth. */
@@ -117,7 +168,7 @@ function Studio({ progressRef, pointerRef, quality, still, onReady }) {
   const scene = useThree((state) => state.scene)
   const invalidate = useThree((state) => state.invalidate)
 
-  const { world, floaters, mark } = useMemo(() => buildWorld(invalidate), [invalidate])
+  const { world, floaters, mark, abstracts } = useMemo(() => buildWorld(invalidate), [invalidate])
   const particles = useMemo(() => dust(quality === 'high' ? 220 : 70), [quality])
   const smooth = useRef({ progress: 0, x: 0, y: 0 })
 
@@ -136,8 +187,9 @@ function Studio({ progressRef, pointerRef, quality, still, onReady }) {
     () => () => {
       disposeObject(world)
       disposeObject(particles)
+      abstracts.forEach(disposeObject)
     },
-    [world, particles],
+    [world, particles, abstracts],
   )
 
   const vectors = useMemo(
@@ -204,6 +256,13 @@ function Studio({ progressRef, pointerRef, quality, still, onReady }) {
       })
       mark.rotation.y = Math.sin(time * 0.35) * 0.45 + s.x * 0.25
       particles.rotation.y = time * 0.012
+      // Abstract background geometries — slow rotation and gentle bob
+      abstracts.forEach((obj, i) => {
+        const rs = obj.userData.rotSpeed
+        obj.rotation.x += rs.x * dt
+        obj.rotation.y += rs.y * dt
+        obj.position.y = obj.userData.home.y + Math.sin(time * 0.3 + i * 2.3) * 0.14
+      })
     }
   })
 

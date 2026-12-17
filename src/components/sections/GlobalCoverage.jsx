@@ -40,7 +40,7 @@ export default function GlobalCoverage() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <Section tone="white" padding="md" id="coverage">
+    <Section tone="canvas" padding="md" id="coverage">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* ---- Copy ---- */}
@@ -79,9 +79,9 @@ export default function GlobalCoverage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-card border border-line bg-canvas p-6 transition-colors duration-300 hover:border-brand-200 hover:bg-brand-50"
+                className="rounded-card border border-line bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-brand-700 shadow-soft">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
                   <point.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-[0.9375rem] font-bold text-ink">

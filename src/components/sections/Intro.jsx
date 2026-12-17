@@ -1,116 +1,144 @@
-import { ArrowRight, Handshake, Layers, UserRound } from 'lucide-react'
+import { ArrowRight, Layers, Handshake, UserRound, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'motion/react'
 import Section from '../ui/Section.jsx'
 import Container from '../ui/Container.jsx'
-import SectionHeading from '../ui/SectionHeading.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import Button from '../ui/Button.jsx'
-import Unfold from '../ui/Unfold.jsx'
 import { services } from '../../data/services.js'
 
 const PILLARS = [
   {
-    value: 'One year',
-    label: 'of hands on MERN Stack development experience',
+    value: '1+ Year',
+    label: 'of MERN Stack development',
     icon: Layers,
+    colour: '#65a9dd',
   },
   {
     value: String(services.length),
-    label: 'service areas, from websites to custom CRM and HRM systems',
+    label: 'service areas',
     icon: Handshake,
+    colour: '#93c4e8',
   },
   {
-    value: 'Hemalekha',
-    label: 'founder, and the developer working on your project',
+    value: 'Direct',
+    label: 'you talk to the builder',
     icon: UserRound,
+    colour: '#bbd8f0',
   },
   {
-    value: 'Coimbatore',
-    label: 'based in Tamil Nadu, working with clients worldwide',
-    icon: ArrowRight,
+    value: 'Global',
+    label: 'based in India, working worldwide',
+    icon: MapPin,
+    colour: '#65a9dd',
   },
 ]
 
 export default function Intro() {
-  return (
-    <Section tone="canvas" padding="md" id="about-intro">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <SectionHeading
-              eyebrow="Welcome to CampusCreatives"
-              title="A small studio that builds carefully."
-              description="CampusCreatives was started by Hemalekha, a MERN Stack developer in Coimbatore, to build websites and custom software for businesses, startups and individuals."
-            />
+  const reduceMotion = useReducedMotion()
 
-            <Reveal delay={0.08} className="mt-7 space-y-4">
-              <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                That shapes how we work. You talk to the person designing and building your
-                project. There is no account manager, nobody passing your requirements down a
-                chain of people who have never met you.
+  return (
+    <Section tone="night" padding="md" id="about-intro" className="relative overflow-hidden">
+      {/* Atmospheric background glows */}
+      <div
+        className="pointer-events-none absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-brand-700/20 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-32 bottom-0 h-[360px] w-[360px] rounded-full bg-brand-500/10 blur-[100px]"
+        aria-hidden="true"
+      />
+
+      <Container className="relative">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+
+          {/* ---- Left: copy ---- */}
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="eyebrow-light mb-5">About CampusCreatives</p>
+              <h2 className="font-display text-[2.1rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-white sm:text-[2.6rem] lg:text-[3rem]">
+                A{' '}
+                <span className="text-gradient-light">small studio</span>
+                {' '}that builds carefully.
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.07} className="mt-7 space-y-4">
+              <p className="text-[1.0625rem] leading-relaxed text-brand-100/70">
+                CampusCreatives was started by Hemalekha, a MERN Stack developer in
+                Coimbatore, to build websites and custom software for businesses, startups
+                and individuals.
               </p>
-              <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                We work with React, Node and MongoDB because it produces software that is
-                quick, modern and straightforward to improve later. And every project starts
-                from your business: what you sell, who you sell it to, and what you want the
-                website or system to actually do for you.
+              <p className="text-[1.0625rem] leading-relaxed text-brand-100/70">
+                You talk to the person designing and building your project. No account
+                manager, nobody passing your requirements down a chain. We work with React,
+                Node and MongoDB because it produces software that is quick, modern and
+                straightforward to improve later.
               </p>
-              <p className="text-[1.0625rem] leading-relaxed text-ink-soft">
-                We have not built a long list of completed projects yet, and we would rather
-                show you honest work than a wall of claims. What we can show you is how
-                carefully we build, how clearly we communicate, and a codebase that is
-                genuinely yours at the end of it.
+              <p className="text-[1.0625rem] leading-relaxed text-brand-100/70">
+                Every project starts from your business: what you sell, who you sell it to,
+                and what you want the website or system to actually do for you.
               </p>
             </Reveal>
 
-            <Reveal delay={0.14} className="mt-8">
+            <Reveal delay={0.13} className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 font-display text-[0.9375rem] font-semibold text-brand-700 transition-colors hover:text-brand-900"
+                className="inline-flex items-center gap-2 font-display text-[0.9375rem] font-semibold text-brand-300 transition-colors hover:text-white"
               >
                 More about how we work
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </Reveal>
-          </div>
 
-          <div className="lg:col-span-5">
-            <Unfold>
-              <div className="surface-card divide-y divide-line overflow-hidden shadow-lift">
-                {PILLARS.map((pillar) => (
-                  <div key={pillar.label} className="flex items-center gap-5 p-6">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                      <pillar.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="flex flex-col">
-                      <span className="font-display text-xl font-extrabold tracking-tight text-brand-900">
-                        {pillar.value}
-                      </span>
-                      <span className="mt-0.5 text-[0.875rem] leading-snug text-ink-soft">
-                        {pillar.label}
-                      </span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Unfold>
-
-            <Reveal delay={0.18} className="mt-6">
-              <div className="rounded-card border border-brand-100 bg-brand-50 p-6">
-                <p className="font-display text-[0.9375rem] leading-relaxed font-semibold text-brand-900">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 backdrop-blur-sm">
+                <p className="font-display text-[0.8125rem] font-semibold text-brand-300">
                   Not sure what you need yet?
                 </p>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-800/80">
-                  Tell us about your business and we will say which service fits, even if the
-                  answer is the smaller and cheaper one.
-                </p>
-                <Button to="/pricing" variant="secondary" size="sm" className="mt-5">
-                  See how we quote
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                <Link
+                  to="/pricing"
+                  className="mt-1 inline-flex items-center gap-1 font-display text-[0.8125rem] text-white/60 transition-colors hover:text-white"
+                >
+                  See how we quote <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
               </div>
             </Reveal>
           </div>
+
+          {/* ---- Right: stats grid ---- */}
+          <div className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-4">
+              {PILLARS.map((pillar, i) => (
+                <motion.div
+                  key={pillar.label}
+                  initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.08 + i * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="surface-glass group flex flex-col p-5 transition-all duration-300 hover:-translate-y-1"
+                >
+                  <span
+                    className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5"
+                    style={{ color: pillar.colour }}
+                  >
+                    <pillar.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span
+                    className="mt-4 font-display text-2xl font-extrabold tracking-tight"
+                    style={{ color: pillar.colour }}
+                  >
+                    {pillar.value}
+                  </span>
+                  <span className="mt-1 text-[0.8125rem] leading-snug text-brand-100/55">
+                    {pillar.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </Container>
     </Section>

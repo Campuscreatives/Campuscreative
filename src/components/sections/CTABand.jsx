@@ -18,22 +18,32 @@ export default function CTABand({
   const reduceMotion = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden bg-brand-900">
+    <section className="relative overflow-hidden bg-brand-950">
+      {/* Subtle diagonal gradient overlay */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% 0%, rgb(36 91 145 / 0.35) 0%, transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+      {/* Dot texture */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+            'radial-gradient(circle, #93c4e8 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
         }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-brand-700/40 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-0 h-[500px] w-[500px] rounded-full bg-brand-700/35 blur-[120px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-brand-500/25 blur-3xl"
+        className="pointer-events-none absolute -right-20 bottom-0 h-[400px] w-[400px] rounded-full bg-brand-500/20 blur-[100px]"
         aria-hidden="true"
       />
 
